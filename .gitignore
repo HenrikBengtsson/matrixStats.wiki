@@ -2,3 +2,10 @@
 *~
 **/*~
 .html
+allocMatrix*
+allocVector*
+meanOver*
+sumOver*
+x_OP_y*
+t_x_OP_y*
+
