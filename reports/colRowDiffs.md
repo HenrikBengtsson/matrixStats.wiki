@@ -25,16 +25,18 @@ This report benchmark the performance of colDiffs() and rowDiffs() against alter
 
 ### Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
-+     +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", 
++     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
 +         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }     else if (mode == "index") {
++     }
++     else if (mode == "index") {
 +         X <- seq_len(n)
 +         mode <- "integer"
-+     }     else {
++     }
++     else {
 +         X <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(X) <- mode
@@ -46,13 +48,18 @@ This report benchmark the performance of colDiffs() and rowDiffs() against alter
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
++         ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
++         ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
++         ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
++         ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
++         collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = mode)
@@ -66,56 +73,58 @@ This report benchmark the performance of colDiffs() and rowDiffs() against alter
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   652121 34.9    1168576  62.5  1168576  62.5
-Vcells 12127277 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 614579 32.9    1168576 62.5  1168576  62.5
+Vcells 826323  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651609 34.8    1168576  62.5  1168576  62.5
-Vcells 12126201 92.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613158 32.8    1168576 62.5  1168576  62.5
+Vcells 822678  6.3    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |colDiffs    | 0.0023| 0.0050| 0.0073| 0.0060| 0.0077| 0.1120|
-|4  |diff        | 0.0158| 0.0196| 0.0247| 0.0235| 0.0262| 0.0801|
-|3  |apply+diff2 | 0.0932| 0.0974| 0.1210| 0.1005| 0.1497| 0.6698|
-|2  |apply+diff  | 0.1871| 0.1952| 0.2284| 0.1984| 0.2931| 0.3110|
+|   |expr        |      min|        lq|      mean|   median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |colDiffs    | 0.007576| 0.0087585| 0.0098610| 0.009235| 0.0095650| 0.079707|
+|4  |diff        | 0.032334| 0.0343950| 0.0357651| 0.035288| 0.0360200| 0.072854|
+|3  |apply+diff2 | 0.173867| 0.1785110| 0.1842394| 0.179616| 0.1824455| 0.484957|
+|2  |apply+diff  | 0.310448| 0.3175820| 0.3216569| 0.319965| 0.3244285| 0.343847|
 
 
-|   |expr        |   min|     lq|   mean| median|    uq|    max|
-|:--|:-----------|-----:|------:|------:|------:|-----:|------:|
-|1  |colDiffs    |  1.00|  1.000|  1.000|  1.000|  1.00| 1.0000|
-|4  |diff        |  6.83|  3.922|  3.391|  3.935|  3.40| 0.7148|
-|3  |apply+diff2 | 40.31| 19.457| 16.608| 16.835| 19.45| 5.9794|
-|2  |apply+diff  | 80.96| 38.992| 31.336| 33.252| 38.07| 2.7766|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
+|4  |diff        |  4.267951|  3.927042|  3.626924|  3.821115|  3.765813| 0.9140226|
+|3  |apply+diff2 | 22.949710| 20.381458| 18.683623| 19.449486| 19.074281| 6.0842461|
+|2  |apply+diff  | 40.977825| 36.259862| 32.619063| 34.646995| 33.918296| 4.3138871|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |rowDiffs    | 0.0019| 0.0035| 0.0079| 0.0058| 0.0083| 0.1440|
-|4  |diff + t    | 0.0239| 0.0327| 0.0418| 0.0356| 0.0493| 0.1190|
-|3  |apply+diff2 | 0.0932| 0.0982| 0.1226| 0.1007| 0.1644| 0.2140|
-|2  |apply+diff  | 0.1863| 0.1952| 0.2456| 0.1977| 0.3239| 0.5466|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    | 0.007105| 0.0080390| 0.0101967| 0.0088655| 0.0094165| 0.147453|
+|4  |diff + t    | 0.044992| 0.0471085| 0.0495577| 0.0485000| 0.0493865| 0.116653|
+|3  |apply+diff2 | 0.173242| 0.1779310| 0.1814908| 0.1797780| 0.1822280| 0.256480|
+|2  |apply+diff  | 0.309273| 0.3175920| 0.3217552| 0.3207470| 0.3243320| 0.345918|
 
 
-|   |expr        |   min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|-----:|------:|------:|------:|------:|------:|
-|1  |rowDiffs    |  1.00|  1.000|  1.000|  1.000|  1.000| 1.0000|
-|4  |diff + t    | 12.39|  9.444|  5.291|  6.166|  5.953| 0.8262|
-|3  |apply+diff2 | 48.37| 28.330| 15.540| 17.431| 19.858| 1.4866|
-|2  |apply+diff  | 96.74| 56.327| 31.115| 34.229| 39.135| 3.7968|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
+|4  |diff + t    |  6.332442|  5.859995|  4.860166|  5.470645|  5.244677| 0.7911199|
+|3  |apply+diff2 | 24.383111| 22.133474| 17.798953| 20.278382| 19.351989| 1.7394017|
+|2  |apply+diff  | 43.528923| 39.506406| 31.554806| 36.179234| 34.442946| 2.3459543|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+10x10 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,integer,10x10,benchmark.png)
@@ -124,16 +133,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on integer+10x10 data (origina
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq| max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|---:|
-|2  |rowDiffs | 1.926| 3.465| 7.893|  5.775| 8.277| 144|
-|1  |colDiffs | 2.311| 5.005| 7.288|  5.968| 7.700| 112|
+|   |expr     |   min|     lq|     mean| median|     uq|     max|
+|:--|:--------|-----:|------:|--------:|------:|------:|-------:|
+|2  |rowDiffs | 7.105| 8.0390| 10.19671| 8.8655| 9.4165| 147.453|
+|1  |colDiffs | 7.576| 8.7585|  9.86101| 9.2350| 9.5650|  79.707|
 
 
-|   |expr     | min|    lq|   mean| median|     uq|    max|
-|:--|:--------|---:|-----:|------:|------:|------:|------:|
-|2  |rowDiffs | 1.0| 1.000| 1.0000|  1.000| 1.0000| 1.0000|
-|1  |colDiffs | 1.2| 1.445| 0.9234|  1.033| 0.9302| 0.7781|
+|   |expr     |      min|       lq|      mean|   median|      uq|       max|
+|:--|:--------|--------:|--------:|---------:|--------:|-------:|---------:|
+|2  |rowDiffs | 1.000000| 1.000000| 1.0000000| 1.000000| 1.00000| 1.0000000|
+|1  |colDiffs | 1.066291| 1.089501| 0.9670776| 1.041678| 1.01577| 0.5405587|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,integer,10x10,benchmark.png)
@@ -144,56 +153,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+10x10 data (origin
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651707 34.9    1168576  62.5  1168576  62.5
-Vcells 12127600 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613257 32.8    1168576 62.5  1168576  62.5
+Vcells 824077  6.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651701 34.9    1168576  62.5  1168576  62.5
-Vcells 12132643 92.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613251 32.8    1168576 62.5  1168576  62.5
+Vcells 829120  6.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|------:|------:|------:|------:|------:|-------:|
-|1  |colDiffs    | 0.0212| 0.0389| 0.0459| 0.0456| 0.0545|  0.0674|
-|4  |diff        | 0.1963| 0.2352| 0.2914| 0.2910| 0.3336|  0.4492|
-|3  |apply+diff2 | 0.7360| 0.8313| 1.2553| 1.2848| 1.3776| 12.5830|
-|2  |apply+diff  | 1.8878| 2.0122| 2.7597| 3.0379| 3.2109| 10.8445|
+|   |expr        |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colDiffs    | 0.105893| 0.107610| 0.1100122| 0.1095225| 0.1110220| 0.125266|
+|4  |diff        | 0.646492| 0.663740| 0.6717694| 0.6714000| 0.6789235| 0.702928|
+|3  |apply+diff2 | 1.802554| 1.815045| 1.9434414| 1.8238715| 1.8336490| 7.736787|
+|2  |apply+diff  | 3.755495| 3.792117| 3.9862490| 3.8055760| 3.8212635| 9.799405|
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|------:|------:|------:|------:|------:|-------:|
-|1  |colDiffs    |  1.000|  1.000|  1.000|   1.00|  1.000|   1.000|
-|4  |diff        |  9.273|  6.049|  6.354|   6.38|  6.124|   6.668|
-|3  |apply+diff2 | 34.763| 21.381| 27.365|  28.16| 25.290| 186.780|
-|2  |apply+diff  | 89.161| 51.752| 60.161|  66.59| 58.946| 160.975|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |diff        |  6.105144|  6.168014|  6.106315|  6.130247|  6.115216|  5.611483|
+|3  |apply+diff2 | 17.022409| 16.866880| 17.665683| 16.652939| 16.516087| 61.762865|
+|2  |apply+diff  | 35.464998| 35.239443| 36.234595| 34.746979| 34.418976| 78.228769|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|------:|------:|------:|------:|------:|-------:|
-|1  |rowDiffs    | 0.0208| 0.0416| 0.0508| 0.0527| 0.0602|  0.0716|
-|4  |diff + t    | 0.2275| 0.3199| 0.3680| 0.3759| 0.4275|  0.5436|
-|3  |apply+diff2 | 0.8165| 1.3289| 1.4804| 1.3960| 1.4732| 13.0218|
-|2  |apply+diff  | 2.0745| 3.1376| 3.3738| 3.3146| 3.4390| 14.8169|
+|   |expr        |      min|        lq|      mean|   median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowDiffs    | 0.094957| 0.0966855| 0.1003592| 0.098139| 0.1005485| 0.140976|
+|4  |diff + t    | 0.744693| 0.7592090| 0.7688319| 0.768353| 0.7755915| 0.846513|
+|3  |apply+diff2 | 1.807627| 1.8220220| 1.8346135| 1.830420| 1.8428770| 1.959294|
+|2  |apply+diff  | 3.764670| 3.8061615| 4.1156405| 3.819367| 3.8459930| 9.783396|
 
 
-|   |expr        |   min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|-----:|------:|------:|------:|------:|-------:|
-|1  |rowDiffs    |  1.00|  1.000|  1.000|  1.000|  1.000|   1.000|
-|4  |diff + t    | 10.94|  7.694|  7.245|  7.128|  7.096|   7.591|
-|3  |apply+diff2 | 39.28| 31.962| 29.148| 26.470| 24.453| 181.864|
-|2  |apply+diff  | 99.79| 75.466| 66.430| 62.849| 57.082| 206.934|
+|   |expr        |       min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|4  |diff + t    |  7.842423|  7.852356|  7.660798|  7.829232|  7.713606|  6.00466|
+|3  |apply+diff2 | 19.036269| 18.844832| 18.280465| 18.651296| 18.328240| 13.89807|
+|2  |apply+diff  | 39.646050| 39.366415| 41.009084| 38.917928| 38.250128| 69.39760|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+100x100 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,integer,100x100,benchmark.png)
@@ -202,16 +213,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on integer+100x100 data (origi
 
 
 
-|expr     |   min|    lq|  mean| median|    uq|   max|
-|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|colDiffs | 21.17| 38.88| 45.87|  45.62| 54.47| 67.37|
-|rowDiffs | 20.79| 41.58| 50.79|  52.74| 60.25| 71.60|
+|   |expr     |     min|       lq|     mean|   median|       uq|     max|
+|:--|:--------|-------:|--------:|--------:|--------:|--------:|-------:|
+|2  |rowDiffs |  94.957|  96.6855| 100.3592|  98.1390| 100.5485| 140.976|
+|1  |colDiffs | 105.893| 107.6100| 110.0122| 109.5225| 111.0220| 125.266|
 
 
-|expr     |    min|    lq|  mean| median|    uq|   max|
-|:--------|------:|-----:|-----:|------:|-----:|-----:|
-|colDiffs | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowDiffs | 0.9818| 1.069| 1.107|  1.156| 1.106| 1.063|
+|   |expr     |      min|      lq|     mean|   median|       uq|       max|
+|:--|:--------|--------:|-------:|--------:|--------:|--------:|---------:|
+|2  |rowDiffs | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colDiffs | 1.115168| 1.11299| 1.096184| 1.115994| 1.104164| 0.8885626|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,integer,100x100,benchmark.png)
@@ -222,56 +233,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+100x100 data (orig
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651746 34.9    1168576  62.5  1168576  62.5
-Vcells 12127838 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613293 32.8    1168576 62.5  1168576  62.5
+Vcells 824559  6.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651740 34.9    1168576  62.5  1168576  62.5
-Vcells 12132881 92.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613287 32.8    1168576 62.5  1168576  62.5
+Vcells 829602  6.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |colDiffs    | 0.0196| 0.0277| 0.0393| 0.0391| 0.0477| 0.0631|
-|4  |diff        | 0.2048| 0.2173| 0.3008| 0.3218| 0.3630| 0.5085|
-|3  |apply+diff2 | 0.3896| 0.4733| 0.6279| 0.6802| 0.7322| 1.2319|
-|2  |apply+diff  | 0.6775| 0.7674| 1.0440| 1.1435| 1.2093| 1.3585|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colDiffs    | 0.106118| 0.1075495| 0.1105566| 0.1088660| 0.1102850| 0.162003|
+|4  |diff        | 0.622679| 0.6463150| 0.6639884| 0.6617175| 0.6756575| 0.837073|
+|3  |apply+diff2 | 0.913309| 0.9278470| 1.0154995| 0.9350375| 0.9473605| 4.644258|
+|2  |apply+diff  | 1.686315| 1.7041075| 1.8339606| 1.7177040| 1.7327530| 5.455685|
 
 
-|   |expr        |   min|    lq|   mean| median|     uq|    max|
-|:--|:-----------|-----:|-----:|------:|------:|------:|------:|
-|1  |colDiffs    |  1.00|  1.00|  1.000|  1.000|  1.000|  1.000|
-|4  |diff        | 10.43|  7.84|  7.664|  8.236|  7.605|  8.055|
-|3  |apply+diff2 | 19.84| 17.08| 15.996| 17.409| 15.338| 19.512|
-|2  |apply+diff  | 34.51| 27.69| 26.597| 29.265| 25.334| 21.518|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |diff        |  5.867798|  6.009465|  6.005869|  6.078275|  6.126468|  5.167022|
+|3  |apply+diff2 |  8.606542|  8.627162|  9.185338|  8.588885|  8.590112| 28.667728|
+|2  |apply+diff  | 15.890942| 15.844867| 16.588435| 15.778149| 15.711593| 33.676444|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |rowDiffs    | 0.0239| 0.0308| 0.0408| 0.0431| 0.0485| 0.0685|
-|4  |diff + t    | 0.2360| 0.2572| 0.3070| 0.3124| 0.3430| 0.4912|
-|3  |apply+diff2 | 0.3884| 0.4702| 0.5599| 0.5951| 0.6406| 0.7484|
-|2  |apply+diff  | 0.6833| 0.7191| 0.9294| 0.9941| 1.0867| 1.2696|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    | 0.096350| 0.0982785| 0.1374678| 0.0994095| 0.1011310| 3.750577|
+|4  |diff + t    | 0.691614| 0.7401585| 0.7916538| 0.7551020| 0.7663110| 4.399601|
+|3  |apply+diff2 | 0.915391| 0.9505475| 0.9972467| 0.9555440| 0.9684845| 4.606723|
+|2  |apply+diff  | 1.704467| 1.7268145| 1.8144634| 1.7384955| 1.7542170| 5.436209|
 
 
-|   |expr        |    min|    lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|-----:|------:|------:|------:|------:|
-|1  |rowDiffs    |  1.000|  1.00|  1.000|  1.000|  1.000|  1.000|
-|4  |diff + t    |  9.887|  8.35|  7.527|  7.245|  7.071|  7.168|
-|3  |apply+diff2 | 16.274| 15.27| 13.728| 13.803| 13.206| 10.921|
-|2  |apply+diff  | 28.628| 23.35| 22.786| 23.057| 22.404| 18.528|
+|   |expr        |       min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|4  |diff + t    |  7.178142|  7.531235|  5.758832|  7.595874|  7.577409| 1.173046|
+|3  |apply+diff2 |  9.500685|  9.671978|  7.254404|  9.612200|  9.576534| 1.228271|
+|2  |apply+diff  | 17.690368| 17.570623| 13.199191| 17.488223| 17.345987| 1.449433|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+1000x10 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,integer,1000x10,benchmark.png)
@@ -280,16 +293,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on integer+1000x10 data (origi
 
 
 
-|expr     |   min|    lq|  mean| median|    uq|   max|
-|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|colDiffs | 19.63| 27.72| 39.25|  39.07| 47.73| 63.13|
-|rowDiffs | 23.87| 30.80| 40.79|  43.12| 48.51| 68.52|
+|   |expr     |     min|       lq|     mean|   median|      uq|      max|
+|:--|:--------|-------:|--------:|--------:|--------:|-------:|--------:|
+|2  |rowDiffs |  96.350|  98.2785| 137.4678|  99.4095| 101.131| 3750.577|
+|1  |colDiffs | 106.118| 107.5495| 110.5566| 108.8660| 110.285|  162.003|
 
 
-|expr     |   min|    lq|  mean| median|    uq|   max|
-|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|colDiffs | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowDiffs | 1.216| 1.111| 1.039|  1.103| 1.016| 1.085|
+|   |expr     |     min|       lq|      mean|   median|       uq|       max|
+|:--|:--------|-------:|--------:|---------:|--------:|--------:|---------:|
+|2  |rowDiffs | 1.00000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |colDiffs | 1.10138| 1.094334| 0.8042364| 1.095127| 1.090516| 0.0431942|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,integer,1000x10,benchmark.png)
@@ -300,56 +313,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+1000x10 data (orig
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651779 34.9    1168576  62.5  1168576  62.5
-Vcells 12128497 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613332 32.8    1168576 62.5  1168576  62.5
+Vcells 825241  6.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651773 34.9    1168576  62.5  1168576  62.5
-Vcells 12133540 92.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613326 32.8    1168576 62.5  1168576  62.5
+Vcells 830284  6.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|      lq|    mean|  median|      uq|      max|
-|:--|:-----------|-------:|-------:|-------:|-------:|-------:|--------:|
-|1  |colDiffs    |  0.0223|  0.0398|  0.0466|  0.0447|  0.0583|   0.0805|
-|4  |diff        |  0.1809|  0.2171|  0.2562|  0.2508|  0.2985|   0.4789|
-|3  |apply+diff2 |  4.0228|  4.4108|  7.3171|  6.2407|  7.4412| 119.2660|
-|2  |apply+diff  | 13.8972| 14.9422| 19.4433| 18.7034| 22.1824|  37.5157|
+|   |expr        |       min|         lq|       mean|     median|         uq|       max|
+|:--|:-----------|---------:|----------:|----------:|----------:|----------:|---------:|
+|1  |colDiffs    |  0.100370|  0.1036045|  0.1119366|  0.1088935|  0.1180060|  0.145011|
+|4  |diff        |  0.520315|  0.5342110|  0.5451021|  0.5421160|  0.5517325|  0.722439|
+|3  |apply+diff2 | 10.027769| 10.1615680| 10.4029370| 10.2262335| 10.2993785| 14.085264|
+|2  |apply+diff  | 23.342929| 23.6830945| 24.4411989| 23.8614840| 24.0563550| 28.349022|
 
 
-|   |expr        |     min|      lq|    mean|  median|      uq|      max|
-|:--|:-----------|-------:|-------:|-------:|-------:|-------:|--------:|
-|1  |colDiffs    |   1.000|   1.000|   1.000|   1.000|   1.000|    1.000|
-|4  |diff        |   8.103|   5.449|   5.497|   5.616|   5.119|    5.952|
-|3  |apply+diff2 | 180.167| 110.703| 157.009| 139.753| 127.589| 1482.376|
-|2  |apply+diff  | 622.412| 375.022| 417.207| 418.841| 380.347|  466.288|
+|   |expr        |        min|         lq|      mean|     median|         uq|       max|
+|:--|:-----------|----------:|----------:|---------:|----------:|----------:|---------:|
+|1  |colDiffs    |   1.000000|   1.000000|   1.00000|   1.000000|   1.000000|   1.00000|
+|4  |diff        |   5.183969|   5.156253|   4.86974|   4.978406|   4.675461|   4.98196|
+|3  |apply+diff2 |  99.908030|  98.080373|  92.93599|  93.910413|  87.278431|  97.13238|
+|2  |apply+diff  | 232.568785| 228.591369| 218.34863| 219.126798| 203.857050| 195.49567|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|      lq|    mean|  median|      uq|     max|
-|:--|:-----------|-------:|-------:|-------:|-------:|-------:|-------:|
-|1  |rowDiffs    |  0.0177|  0.0325|  0.0392|  0.0395|  0.0489|  0.0631|
-|4  |diff + t    |  0.2121|  0.2758|  0.3019|  0.2956|  0.3357|  0.4508|
-|3  |apply+diff2 |  4.1929|  4.5197|  6.1341|  5.5814|  7.3547| 12.0691|
-|2  |apply+diff  | 13.8668| 14.5501| 17.7744| 15.4222| 20.7244| 32.2541|
+|   |expr        |       min|        lq|       mean|    median|         uq|       max|
+|:--|:-----------|---------:|---------:|----------:|---------:|----------:|---------:|
+|1  |rowDiffs    |  0.087313|  0.089516|  0.0966089|  0.093021|  0.1040235|  0.116151|
+|4  |diff + t    |  0.603369|  0.624446|  0.6443703|  0.644045|  0.6614665|  0.689320|
+|3  |apply+diff2 | 10.046884| 10.169550| 10.6115692| 10.242300| 10.3473470| 27.623252|
+|2  |apply+diff  | 23.506438| 23.765845| 24.5109400| 23.910046| 24.2513550| 29.135349|
 
 
-|   |expr        |    min|      lq|    mean|  median|      uq|    max|
-|:--|:-----------|------:|-------:|-------:|-------:|-------:|------:|
-|1  |rowDiffs    |   1.00|   1.000|   1.000|   1.000|   1.000|   1.00|
-|4  |diff + t    |  11.98|   8.479|   7.707|   7.493|   6.866|   7.14|
-|3  |apply+diff2 | 236.78| 138.943| 156.571| 141.451| 150.434| 191.17|
-|2  |apply+diff  | 783.08| 447.289| 453.687| 390.846| 423.898| 510.88|
+|   |expr        |        min|         lq|       mean|     median|         uq|        max|
+|:--|:-----------|----------:|----------:|----------:|----------:|----------:|----------:|
+|1  |rowDiffs    |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|
+|4  |diff + t    |   6.910414|   6.975803|   6.669888|   6.923652|   6.358818|   5.934689|
+|3  |apply+diff2 | 115.067447| 113.605942| 109.840527| 110.107395|  99.471244| 237.821904|
+|2  |apply+diff  | 269.220368| 265.492705| 253.713143| 257.039228| 233.133427| 250.840277|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+10x1000 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,integer,10x1000,benchmark.png)
@@ -358,16 +373,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on integer+10x1000 data (origi
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|   max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowDiffs | 17.71| 32.53| 39.18|  39.46| 48.89| 63.13|
-|1  |colDiffs | 22.33| 39.84| 46.60|  44.66| 58.32| 80.46|
+|   |expr     |     min|       lq|      mean|   median|       uq|     max|
+|:--|:--------|-------:|--------:|---------:|--------:|--------:|-------:|
+|2  |rowDiffs |  87.313|  89.5160|  96.60887|  93.0210| 104.0235| 116.151|
+|1  |colDiffs | 100.370| 103.6045| 111.93658| 108.8935| 118.0060| 145.011|
 
 
-|   |expr     |   min|    lq| mean| median|    uq|   max|
-|:--|:--------|-----:|-----:|----:|------:|-----:|-----:|
-|2  |rowDiffs | 1.000| 1.000| 1.00|  1.000| 1.000| 1.000|
-|1  |colDiffs | 1.261| 1.225| 1.19|  1.132| 1.193| 1.274|
+|   |expr     |      min|       lq|     mean|   median|       uq|     max|
+|:--|:--------|--------:|--------:|--------:|--------:|--------:|-------:|
+|2  |rowDiffs | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|1  |colDiffs | 1.149542| 1.157385| 1.158657| 1.170634| 1.134417| 1.24847|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,integer,10x1000,benchmark.png)
@@ -378,56 +393,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+10x1000 data (orig
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651818 34.9    1168576  62.5  1168576  62.5
-Vcells 12128910 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613365 32.8    1168576 62.5  1168576  62.5
+Vcells 825692  6.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651812 34.9    1168576  62.5  1168576  62.5
-Vcells 12178953 93.0   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613359 32.8    1168576 62.5  1168576  62.5
+Vcells 875735  6.7    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|     lq|   mean|  median|      uq|     max|
-|:--|:-----------|-------:|------:|------:|-------:|-------:|-------:|
-|1  |colDiffs    |  0.1875|  0.225|  0.283|  0.2416|  0.3622|  0.4269|
-|4  |diff        |  2.1750|  2.340|  2.862|  2.5484|  3.3814|  4.5629|
-|3  |apply+diff2 |  7.1082|  7.572| 10.720|  9.7053| 12.5422| 29.5795|
-|2  |apply+diff  | 18.6753| 21.836| 27.337| 26.7275| 31.0019| 43.9205|
+|   |expr        |       min|        lq|      mean|    median|        uq|        max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |colDiffs    |  1.007334|  1.020631|  1.231409|  1.034188|  1.052910|   6.701593|
+|4  |diff        |  5.441811|  5.807434|  6.466987|  6.100475|  6.413773|  12.113993|
+|3  |apply+diff2 | 17.428060| 17.580779| 18.809500| 17.672049| 17.882644|  23.662002|
+|2  |apply+diff  | 37.208907| 37.577909| 42.507425| 38.063029| 43.221148| 151.711011|
 
 
-|   |expr        |   min|    lq|  mean| median|     uq|    max|
-|:--|:-----------|-----:|-----:|-----:|------:|------:|------:|
-|1  |colDiffs    |  1.00|  1.00|  1.00|   1.00|  1.000|   1.00|
-|4  |diff        | 11.60| 10.40| 10.11|  10.55|  9.335|  10.69|
-|3  |apply+diff2 | 37.92| 33.65| 37.87|  40.18| 34.624|  69.29|
-|2  |apply+diff  | 99.62| 97.04| 96.58| 110.65| 85.583| 102.88|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |diff        |  5.402191|  5.690042|  5.251699|  5.898807|  6.091473|  1.807629|
+|3  |apply+diff2 | 17.301173| 17.225402| 15.274784| 17.087850| 16.984019|  3.530803|
+|2  |apply+diff  | 36.938004| 36.818310| 34.519351| 36.804749| 41.049233| 22.638052|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|     lq|    mean|  median|      uq|     max|
-|:--|:-----------|-------:|------:|-------:|-------:|-------:|-------:|
-|1  |rowDiffs    |  0.1759|  0.231|  0.2781|  0.2421|  0.3572|  0.5039|
-|4  |diff + t    |  2.4645|  2.641|  2.9138|  2.6841|  3.2914|  3.9265|
-|3  |apply+diff2 |  7.3572|  8.879| 10.7272|  9.4393| 11.9757| 27.1173|
-|2  |apply+diff  | 19.5868| 21.590| 26.3636| 25.4653| 29.2603| 46.4524|
+|   |expr        |       min|         lq|      mean|    median|         uq|        max|
+|:--|:-----------|---------:|----------:|---------:|---------:|----------:|----------:|
+|1  |rowDiffs    |  0.884196|  0.8988275|  1.117802|  0.913055|  0.9304375|   6.709009|
+|4  |diff + t    |  6.294517|  6.5978950|  7.652817|  6.940680|  7.4327560|  13.224080|
+|3  |apply+diff2 | 17.561157| 17.7621555| 20.405324| 18.077583| 20.4164880| 127.306506|
+|2  |apply+diff  | 37.290378| 37.8464920| 40.342328| 38.484532| 43.1619515|  44.977489|
 
 
-|   |expr        |    min|    lq|  mean| median|     uq|    max|
-|:--|:-----------|------:|-----:|-----:|------:|------:|------:|
-|1  |rowDiffs    |   1.00|  1.00|  1.00|   1.00|  1.000|  1.000|
-|4  |diff + t    |  14.01| 11.43| 10.48|  11.09|  9.213|  7.792|
-|3  |apply+diff2 |  41.82| 38.44| 38.57|  38.98| 33.523| 53.814|
-|2  |apply+diff  | 111.34| 93.48| 94.79| 105.17| 81.907| 92.185|
+|   |expr        |       min|        lq|     mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|--------:|---------:|---------:|---------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|
+|4  |diff + t    |  7.118916|  7.340558|  6.84631|  7.601601|  7.988453|  1.971093|
+|3  |apply+diff2 | 19.861159| 19.761473| 18.25487| 19.799008| 21.942890| 18.975456|
+|2  |apply+diff  | 42.174335| 42.106513| 36.09077| 42.149193| 46.388878|  6.704044|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+100x1000 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,integer,100x1000,benchmark.png)
@@ -436,16 +453,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on integer+100x1000 data (orig
 
 
 
-|expr     |   min|  lq|  mean| median|    uq|   max|
-|:--------|-----:|---:|-----:|------:|-----:|-----:|
-|colDiffs | 187.5| 225| 283.0|  241.6| 362.2| 426.9|
-|rowDiffs | 175.9| 231| 278.1|  242.1| 357.2| 503.9|
+|   |expr     |      min|        lq|     mean|   median|        uq|      max|
+|:--|:--------|--------:|---------:|--------:|--------:|---------:|--------:|
+|2  |rowDiffs |  884.196|  898.8275| 1117.802|  913.055|  930.4375| 6709.009|
+|1  |colDiffs | 1007.334| 1020.6310| 1231.409| 1034.188| 1052.9100| 6701.593|
 
 
-|expr     |    min|    lq|   mean| median|     uq|  max|
-|:--------|------:|-----:|------:|------:|------:|----:|
-|colDiffs | 1.0000| 1.000| 1.0000|  1.000| 1.0000| 1.00|
-|rowDiffs | 0.9384| 1.026| 0.9826|  1.002| 0.9862| 1.18|
+|   |expr     |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowDiffs | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colDiffs | 1.139266| 1.135514| 1.101634| 1.132668| 1.131629| 0.9988946|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,integer,100x1000,benchmark.png)
@@ -456,56 +473,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+100x1000 data (ori
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651854 34.9    1168576  62.5  1168576  62.5
-Vcells 12129470 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613402 32.8    1168576 62.5  1168576  62.5
+Vcells 826276  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651848 34.9    1168576  62.5  1168576  62.5
-Vcells 12179513 93.0   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613396 32.8    1168576 62.5  1168576  62.5
+Vcells 876319  6.7    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|------:|------:|------:|------:|------:|-------:|
-|1  |colDiffs    | 0.1782| 0.2227| 0.2739|  0.241| 0.3459|  0.4242|
-|4  |diff        | 1.8974| 2.1779| 2.4874|  2.282| 2.7595|  4.1113|
-|3  |apply+diff2 | 3.4973| 3.5718| 4.5654|  4.277| 5.1853| 14.4731|
-|2  |apply+diff  | 6.4684| 6.6347| 8.1138|  7.354| 9.5434| 15.5883|
+|   |expr        |       min|        lq|      mean|    median|        uq|        max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |colDiffs    |  0.999117|  1.012468|  1.229006|  1.020938|  1.036312|   4.620435|
+|4  |diff        |  5.686588|  6.598655|  6.942639|  6.727313|  6.932298|  10.370180|
+|3  |apply+diff2 |  8.561503|  8.630417| 10.458688|  8.698498|  9.021708| 114.838980|
+|2  |apply+diff  | 16.421118| 16.529958| 19.280472| 16.801481| 20.040163| 125.496345|
 
 
-|   |expr        |   min|    lq|   mean| median|     uq|    max|
-|:--|:-----------|-----:|-----:|------:|------:|------:|------:|
-|1  |colDiffs    |  1.00|  1.00|  1.000|  1.000|  1.000|  1.000|
-|4  |diff        | 10.65|  9.78|  9.081|  9.469|  7.978|  9.691|
-|3  |apply+diff2 | 19.62| 16.04| 16.666| 17.748| 14.992| 34.117|
-|2  |apply+diff  | 36.29| 29.79| 29.620| 30.515| 27.591| 36.746|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |diff        |  5.691614|  6.517396|  5.648985|  6.589342|  6.689396|  2.244416|
+|3  |apply+diff2 |  8.569069|  8.524138|  8.509873|  8.520100|  8.705595| 24.854582|
+|2  |apply+diff  | 16.435631| 16.326400| 15.687852| 16.456898| 19.337972| 27.161154|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|  mean| median|     uq|     max|
-|:--|:-----------|------:|------:|-----:|------:|------:|-------:|
-|1  |rowDiffs    | 0.1882| 0.2381| 0.271| 0.2443| 0.2853|  0.4196|
-|4  |diff + t    | 2.1904| 2.2991| 2.551| 2.3282| 2.4814|  4.3404|
-|3  |apply+diff2 | 3.5131| 3.7225| 4.753| 4.4778| 5.6942| 11.3488|
-|2  |apply+diff  | 6.4980| 6.7209| 8.358| 7.5251| 9.7076| 20.5862|
+|   |expr        |       min|        lq|      mean|     median|         uq|        max|
+|:--|:-----------|---------:|---------:|---------:|----------:|----------:|----------:|
+|1  |rowDiffs    |  0.903582|  0.916979|  1.127826|  0.9264335|  0.9417775|   4.465495|
+|4  |diff + t    |  6.833858|  7.521131|  7.999343|  7.7159835|  8.0351040|  11.291857|
+|3  |apply+diff2 |  8.689100|  8.798702|  9.567139|  8.9268180|  9.2805585|  12.572390|
+|2  |apply+diff  | 16.573767| 16.696234| 19.559522| 19.5242245| 20.2308020| 122.635877|
 
 
-|   |expr        |   min|     lq|   mean| median|     uq|   max|
-|:--|:-----------|-----:|------:|------:|------:|------:|-----:|
-|1  |rowDiffs    |  1.00|  1.000|  1.000|  1.000|  1.000|  1.00|
-|4  |diff + t    | 11.64|  9.656|  9.413|  9.532|  8.699| 10.34|
-|3  |apply+diff2 | 18.66| 15.635| 17.541| 18.332| 19.962| 27.05|
-|2  |apply+diff  | 34.52| 28.228| 30.846| 30.808| 34.032| 49.06|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |diff + t    |  7.563074|  8.202075|  7.092708|  8.328697|  8.531850|  2.528691|
+|3  |apply+diff2 |  9.616283|  9.595315|  8.482812|  9.635681|  9.854301|  2.815453|
+|2  |apply+diff  | 18.342294| 18.207870| 17.342671| 21.074610| 21.481509| 27.462997|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on integer+1000x100 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,integer,1000x100,benchmark.png)
@@ -514,16 +533,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on integer+1000x100 data (orig
 
 
 
-|expr     |   min|    lq|  mean| median|    uq|   max|
-|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|colDiffs | 178.2| 222.7| 273.9|  241.0| 345.9| 424.2|
-|rowDiffs | 188.2| 238.1| 271.0|  244.3| 285.3| 419.6|
+|   |expr     |     min|       lq|     mean|    median|        uq|      max|
+|:--|:--------|-------:|--------:|--------:|---------:|---------:|--------:|
+|2  |rowDiffs | 903.582|  916.979| 1127.826|  926.4335|  941.7775| 4465.495|
+|1  |colDiffs | 999.117| 1012.468| 1229.006| 1020.9385| 1036.3115| 4620.435|
 
 
-|expr     |   min|    lq|   mean| median|     uq|    max|
-|:--------|-----:|-----:|------:|------:|------:|------:|
-|colDiffs | 1.000| 1.000| 1.0000|  1.000| 1.0000| 1.0000|
-|rowDiffs | 1.056| 1.069| 0.9892|  1.014| 0.8247| 0.9891|
+|   |expr     |      min|       lq|     mean|  median|       uq|      max|
+|:--|:--------|--------:|--------:|--------:|-------:|--------:|--------:|
+|2  |rowDiffs | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|1  |colDiffs | 1.105729| 1.104134| 1.089713| 1.10201| 1.100378| 1.034697|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,integer,1000x100,benchmark.png)
@@ -534,16 +553,18 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+1000x100 data (ori
 
 ### Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
-+     +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", 
++     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
 +         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }     else if (mode == "index") {
++     }
++     else if (mode == "index") {
 +         X <- seq_len(n)
 +         mode <- "integer"
-+     }     else {
++     }
++     else {
 +         X <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(X) <- mode
@@ -555,13 +576,18 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+1000x100 data (ori
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
++         ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
++         ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
++         ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
++         ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
++         collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = mode)
@@ -575,56 +601,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on integer+1000x100 data (ori
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651900 34.9    1168576  62.5  1168576  62.5
-Vcells 12245170 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613444 32.8    1168576 62.5  1168576  62.5
+Vcells 942835  7.2    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651885 34.9    1168576  62.5  1168576  62.5
-Vcells 12245298 93.5   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613429 32.8    1168576 62.5  1168576  62.5
+Vcells 942963  7.2    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |colDiffs    | 0.0027| 0.0058| 0.0081| 0.0075| 0.0094| 0.0227|
-|4  |diff        | 0.0166| 0.0244| 0.0318| 0.0320| 0.0354| 0.0885|
-|3  |apply+diff2 | 0.0928| 0.1440| 0.1443| 0.1492| 0.1519| 0.3434|
-|2  |apply+diff  | 0.1848| 0.2874| 0.2917| 0.2933| 0.2999| 0.6637|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colDiffs    | 0.007451| 0.0084585| 0.0089732| 0.0088540| 0.0092570| 0.022354|
+|4  |diff        | 0.030455| 0.0331800| 0.0348176| 0.0342895| 0.0348815| 0.065622|
+|3  |apply+diff2 | 0.174512| 0.1777705| 0.1830314| 0.1797730| 0.1823330| 0.325995|
+|2  |apply+diff  | 0.307724| 0.3150655| 0.3184878| 0.3173735| 0.3203995| 0.345927|
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |colDiffs    |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |diff        |  6.143|  4.233|  3.928|  4.256|  3.755|  3.898|
-|3  |apply+diff2 | 34.425| 24.930| 17.843| 19.868| 16.101| 15.118|
-|2  |apply+diff  | 68.564| 49.761| 36.075| 39.070| 31.794| 29.219|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |diff        |  4.087371|  3.922681|  3.880155|  3.872769|  3.768121|  2.935582|
+|3  |apply+diff2 | 23.421286| 21.016788| 20.397450| 20.304156| 19.696770| 14.583296|
+|2  |apply+diff  | 41.299691| 37.248389| 35.493023| 35.845211| 34.611591| 15.474949|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |rowDiffs    | 0.0023| 0.0035| 0.0057| 0.0054| 0.0062| 0.0535|
-|4  |diff + t    | 0.0243| 0.0285| 0.0357| 0.0341| 0.0366| 0.1259|
-|3  |apply+diff2 | 0.0928| 0.0974| 0.1073| 0.0993| 0.1028| 0.1794|
-|2  |apply+diff  | 0.1871| 0.1950| 0.2042| 0.1973| 0.2017| 0.3314|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    | 0.007156| 0.0077825| 0.0087915| 0.0085505| 0.0091405| 0.040644|
+|4  |diff + t    | 0.043567| 0.0457465| 0.0479185| 0.0473025| 0.0481600| 0.121020|
+|3  |apply+diff2 | 0.174286| 0.1783890| 0.1818815| 0.1799395| 0.1819335| 0.247434|
+|2  |apply+diff  | 0.306198| 0.3153075| 0.3208268| 0.3195550| 0.3244400| 0.339255|
 
 
-|   |expr        |   min|     lq|   mean| median|     uq|   max|
-|:--|:-----------|-----:|------:|------:|------:|------:|-----:|
-|1  |rowDiffs    |  1.00|  1.000|  1.000|  1.000|  1.000| 1.000|
-|4  |diff + t    | 10.50|  8.221|  6.264|  6.321|  5.936| 2.353|
-|3  |apply+diff2 | 40.16| 28.108| 18.805| 18.427| 16.683| 3.353|
-|2  |apply+diff  | 80.99| 56.271| 35.794| 36.603| 32.741| 6.194|
+|   |expr        |       min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|4  |diff + t    |  6.088178|  5.878124|  5.450547|  5.532133|  5.268858| 2.977561|
+|3  |apply+diff2 | 24.355226| 22.921812| 20.688316| 21.044325| 19.904108| 6.087836|
+|2  |apply+diff  | 42.788988| 40.514937| 36.492800| 37.372668| 35.494776| 8.346989|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+10x10 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,double,10x10,benchmark.png)
@@ -633,16 +661,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on double+10x10 data (original
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|   max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowDiffs | 2.310| 3.465| 5.706|  5.390| 6.161| 53.51|
-|1  |colDiffs | 2.695| 5.775| 8.085|  7.508| 9.432| 22.71|
+|   |expr     |   min|     lq|    mean| median|     uq|    max|
+|:--|:--------|-----:|------:|-------:|------:|------:|------:|
+|2  |rowDiffs | 7.156| 7.7825| 8.79151| 8.5505| 9.1405| 40.644|
+|1  |colDiffs | 7.451| 8.4585| 8.97325| 8.8540| 9.2570| 22.354|
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|    max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowDiffs | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|1  |colDiffs | 1.167| 1.667| 1.417|  1.393| 1.531| 0.4245|
+|   |expr     |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowDiffs | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colDiffs | 1.041224| 1.086861| 1.020672| 1.035495| 1.012746| 0.5499951|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,double,10x10,benchmark.png)
@@ -653,56 +681,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on double+10x10 data (origina
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651923 34.9    1168576  62.5  1168576  62.5
-Vcells 12245964 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613473 32.8    1168576 62.5  1168576  62.5
+Vcells 942846  7.2    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651917 34.9    1168576  62.5  1168576  62.5
-Vcells 12256007 93.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613467 32.8    1168576 62.5  1168576  62.5
+Vcells 952889  7.3    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|------:|------:|------:|------:|------:|-------:|
-|1  |colDiffs    | 0.0200| 0.0335| 0.0460| 0.0464| 0.0579|  0.0758|
-|4  |diff        | 0.1424| 0.2271| 0.2707| 0.2602| 0.3422|  0.3780|
-|3  |apply+diff2 | 0.7507| 1.2303| 1.2811| 1.3169| 1.3774|  3.8992|
-|2  |apply+diff  | 1.8920| 2.1965| 3.1496| 3.1135| 3.2292| 16.7012|
+|   |expr        |      min|        lq|      mean|    median|        uq|        max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|----------:|
+|1  |colDiffs    | 0.066138| 0.0677765| 0.0714358| 0.0707935| 0.0728025|   0.088014|
+|4  |diff        | 0.566571| 0.5853985| 0.7104829| 0.6026765| 0.6237650|   5.933303|
+|3  |apply+diff2 | 1.740318| 1.7661175| 2.0427309| 1.7741055| 1.7848320|   7.272480|
+|2  |apply+diff  | 3.611237| 3.6411185| 4.7888700| 3.6495960| 3.6704340| 111.605135|
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|------:|------:|------:|------:|------:|-------:|
-|1  |colDiffs    |  1.000|  1.000|  1.000|   1.00|  1.000|   1.000|
-|4  |diff        |  7.115|  6.781|  5.886|   5.61|  5.907|   4.985|
-|3  |apply+diff2 | 37.499| 36.734| 27.860|  28.39| 23.774|  51.416|
-|2  |apply+diff  | 94.517| 65.584| 68.493|  67.12| 55.737| 220.225|
+|   |expr        |       min|       lq|      mean|    median|        uq|        max|
+|:--|:-----------|---------:|--------:|---------:|---------:|---------:|----------:|
+|1  |colDiffs    |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|    1.00000|
+|4  |diff        |  8.566497|  8.63719|  9.945752|  8.513162|  8.567906|   67.41317|
+|3  |apply+diff2 | 26.313436| 26.05796| 28.595334| 25.060288| 24.516081|   82.62867|
+|2  |apply+diff  | 54.601545| 53.72243| 67.037386| 51.552699| 50.416318| 1268.03844|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|------:|------:|------:|------:|------:|-------:|
-|1  |rowDiffs    | 0.0192| 0.0212| 0.0361| 0.0333| 0.0516|  0.0666|
-|4  |diff + t    | 0.1721| 0.1807| 0.2240| 0.2281| 0.2392|  0.3630|
-|3  |apply+diff2 | 0.7510| 0.8300| 1.0368| 0.8819| 0.9722| 10.9681|
-|2  |apply+diff  | 1.8651| 2.0175| 2.2546| 2.0730| 2.1783| 12.2207|
+|   |expr        |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    | 0.068620| 0.070391| 0.1230490| 0.0723735| 0.0745375| 5.008458|
+|4  |diff + t    | 0.615659| 0.659557| 0.6803103| 0.6725765| 0.6980960| 0.799243|
+|3  |apply+diff2 | 1.758545| 1.772948| 1.9868659| 1.7827815| 1.7901195| 7.199584|
+|2  |apply+diff  | 3.601146| 3.642202| 3.9667280| 3.6568220| 3.6760160| 9.096804|
 
 
-|   |expr        |   min|     lq|   mean| median|     uq|     max|
-|:--|:-----------|-----:|------:|------:|------:|------:|-------:|
-|1  |rowDiffs    |  1.00|  1.000|  1.000|  1.000|  1.000|   1.000|
-|4  |diff + t    |  8.94|  8.536|  6.197|  6.849|  4.638|   5.451|
-|3  |apply+diff2 | 39.02| 39.197| 28.681| 26.485| 18.847| 164.691|
-|2  |apply+diff  | 96.90| 95.284| 62.372| 62.252| 42.227| 183.500|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
+|4  |diff + t    |  8.972005|  9.369905|  5.528775|  9.293132|  9.365702| 0.1595787|
+|3  |apply+diff2 | 25.627295| 25.187140| 16.146948| 24.633070| 24.016361| 1.4374852|
+|2  |apply+diff  | 52.479540| 51.742439| 32.236976| 50.527085| 49.317672| 1.8162884|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+100x100 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,double,100x100,benchmark.png)
@@ -711,16 +741,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on double+100x100 data (origin
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|   max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowDiffs | 19.25| 21.17| 36.15|  33.30| 51.58| 66.60|
-|1  |colDiffs | 20.02| 33.49| 45.98|  46.39| 57.94| 75.84|
+|expr     |    min|      lq|      mean|  median|      uq|      max|
+|:--------|------:|-------:|---------:|-------:|-------:|--------:|
+|colDiffs | 66.138| 67.7765|  71.43581| 70.7935| 72.8025|   88.014|
+|rowDiffs | 68.620| 70.3910| 123.04901| 72.3735| 74.5375| 5008.458|
 
 
-|   |expr     |  min|    lq|  mean| median|    uq|   max|
-|:--|:--------|----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowDiffs | 1.00| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |colDiffs | 1.04| 1.582| 1.272|  1.393| 1.123| 1.139|
+|expr     |      min|       lq|     mean|   median|       uq|      max|
+|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
+|colDiffs | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|rowDiffs | 1.037528| 1.038575| 1.722512| 1.022318| 1.023832| 56.90524|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,double,100x100,benchmark.png)
@@ -731,56 +761,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on double+100x100 data (origi
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651949 34.9    1168576  62.5  1168576  62.5
-Vcells 12246811 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613509 32.8    1168576 62.5  1168576  62.5
+Vcells 943790  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651952 34.9    1168576  62.5  1168576  62.5
-Vcells 12256869 93.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613503 32.8    1168576 62.5  1168576  62.5
+Vcells 953833  7.3    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |colDiffs    | 0.0208| 0.0327| 0.0384| 0.0371| 0.0431| 0.0566|
-|4  |diff        | 0.1528| 0.2433| 0.2561| 0.2587| 0.2851| 0.3288|
-|3  |apply+diff2 | 0.3980| 0.6361| 0.6614| 0.6812| 0.7243| 0.8931|
-|2  |apply+diff  | 0.6479| 1.0375| 1.0505| 1.0800| 1.1327| 1.3077|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colDiffs    | 0.065809| 0.0673265| 0.1044476| 0.0689445| 0.0709140| 3.549191|
+|4  |diff        | 0.484338| 0.5309445| 0.5632307| 0.5622355| 0.5903915| 0.764459|
+|3  |apply+diff2 | 0.854346| 0.8649325| 0.9399190| 0.8698365| 0.8757700| 4.340166|
+|2  |apply+diff  | 1.516896| 1.5310430| 1.7859935| 1.5416760| 1.5527240| 5.061637|
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |colDiffs    |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |diff        |  7.351|  7.435|  6.662|  6.964|  6.612|  5.809|
-|3  |apply+diff2 | 19.147| 19.441| 17.203| 18.336| 16.799| 15.782|
-|2  |apply+diff  | 31.165| 31.705| 27.323| 29.072| 26.272| 23.108|
+|   |expr        |       min|        lq|      mean|   median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|--------:|---------:|---------:|
+|1  |colDiffs    |  1.000000|  1.000000|  1.000000|  1.00000|  1.000000| 1.0000000|
+|4  |diff        |  7.359753|  7.886115|  5.392471|  8.15490|  8.325458| 0.2153896|
+|3  |apply+diff2 | 12.982206| 12.846836|  8.998950| 12.61647| 12.349748| 1.2228606|
+|2  |apply+diff  | 23.049978| 22.740570| 17.099418| 22.36112| 21.895874| 1.4261382|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |rowDiffs    | 0.0192| 0.0246| 0.0310| 0.0295| 0.0366| 0.0693|
-|4  |diff + t    | 0.1836| 0.1952| 0.2230| 0.2140| 0.2306| 0.3646|
-|3  |apply+diff2 | 0.3923| 0.4244| 0.4934| 0.4806| 0.5230| 0.7499|
-|2  |apply+diff  | 0.6444| 0.7064| 0.7840| 0.7470| 0.8063| 1.1091|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowDiffs    | 0.069196| 0.0706315| 0.1078752| 0.0723220| 0.0750255| 3.515577|
+|4  |diff + t    | 0.525876| 0.5910655| 0.7698751| 0.6384935| 0.6701745| 4.198202|
+|3  |apply+diff2 | 0.855754| 0.8669570| 0.8756306| 0.8714635| 0.8792850| 0.952898|
+|2  |apply+diff  | 1.515468| 1.5353030| 1.7529357| 1.5464315| 1.5600450| 5.033650|
 
 
-|   |expr        |    min|     lq|  mean| median|     uq|    max|
-|:--|:-----------|------:|------:|-----:|------:|------:|------:|
-|1  |rowDiffs    |  1.000|  1.000|  1.00|  1.000|  1.000|  1.000|
-|4  |diff + t    |  9.539|  7.922|  7.19|  7.268|  6.305|  5.261|
-|3  |apply+diff2 | 20.379| 17.226| 15.91| 16.319| 14.300| 10.822|
-|2  |apply+diff  | 33.478| 28.671| 25.28| 25.365| 22.047| 16.005|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowDiffs    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
+|4  |diff + t    |  7.599804|  8.368299|  7.136719|  8.828482|  8.932623| 1.1941715|
+|3  |apply+diff2 | 12.367102| 12.274368|  8.117070| 12.049770| 11.719815| 0.2710502|
+|2  |apply+diff  | 21.901093| 21.736803| 16.249662| 21.382588| 20.793530| 1.4318133|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+1000x10 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,double,1000x10,benchmark.png)
@@ -789,16 +821,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on double+1000x10 data (origin
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|   max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowDiffs | 19.25| 24.64| 31.01|  29.45| 36.57| 69.29|
-|1  |colDiffs | 20.79| 32.72| 38.45|  37.15| 43.12| 56.59|
+|expr     |    min|      lq|     mean|  median|      uq|      max|
+|:--------|------:|-------:|--------:|-------:|-------:|--------:|
+|colDiffs | 65.809| 67.3265| 104.4476| 68.9445| 70.9140| 3549.191|
+|rowDiffs | 69.196| 70.6315| 107.8752| 72.3220| 75.0255| 3515.577|
 
 
-|   |expr     |  min|    lq| mean| median|    uq|    max|
-|:--|:--------|----:|-----:|----:|------:|-----:|------:|
-|2  |rowDiffs | 1.00| 1.000| 1.00|  1.000| 1.000| 1.0000|
-|1  |colDiffs | 1.08| 1.328| 1.24|  1.261| 1.179| 0.8167|
+|expr     |      min|       lq|     mean|   median|       uq|       max|
+|:--------|--------:|--------:|--------:|--------:|--------:|---------:|
+|colDiffs | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|rowDiffs | 1.051467| 1.049089| 1.032816| 1.048989| 1.057979| 0.9905291|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,double,1000x10,benchmark.png)
@@ -809,56 +841,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on double+1000x10 data (origi
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   652000 34.9    1168576  62.5  1168576  62.5
-Vcells 12246856 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613548 32.8    1168576 62.5  1168576  62.5
+Vcells 944923  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   651994 34.9    1168576  62.5  1168576  62.5
-Vcells 12256899 93.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613542 32.8    1168576 62.5  1168576  62.5
+Vcells 954966  7.3    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|      lq|    mean|  median|      uq|     max|
-|:--|:-----------|-------:|-------:|-------:|-------:|-------:|-------:|
-|1  |colDiffs    |  0.0185|  0.0339|  0.0464|  0.0508|  0.0587|  0.0720|
-|4  |diff        |  0.1582|  0.2008|  0.2332|  0.2212|  0.2724|  0.4489|
-|3  |apply+diff2 |  4.2965|  4.6662|  6.5428|  6.9925|  7.5439| 22.4528|
-|2  |apply+diff  | 13.9034| 15.0863| 19.0904| 17.8191| 22.2090| 31.2763|
+|   |expr        |       min|         lq|       mean|     median|         uq|       max|
+|:--|:-----------|---------:|----------:|----------:|----------:|----------:|---------:|
+|1  |colDiffs    |  0.062952|  0.0649755|  0.0739123|  0.0705410|  0.0810745|  0.102438|
+|4  |diff        |  0.383183|  0.3987805|  0.4081714|  0.4081805|  0.4178995|  0.443685|
+|3  |apply+diff2 | 10.136125| 10.2689135| 10.4944323| 10.3258235| 10.4159105| 15.559473|
+|2  |apply+diff  | 23.195981| 23.6567375| 24.3904367| 23.7939155| 24.0044365| 27.909642|
 
 
-|   |expr        |     min|      lq|    mean|  median|      uq|     max|
-|:--|:-----------|-------:|-------:|-------:|-------:|-------:|-------:|
-|1  |colDiffs    |   1.000|   1.000|   1.000|   1.000|   1.000|   1.000|
-|4  |diff        |   8.562|   5.926|   5.023|   4.352|   4.639|   6.235|
-|3  |apply+diff2 | 232.506| 137.740| 140.917| 137.608| 128.503| 311.901|
-|2  |apply+diff  | 752.388| 445.327| 411.164| 350.670| 378.305| 434.472|
+|   |expr        |        min|         lq|       mean|     median|         uq|        max|
+|:--|:-----------|----------:|----------:|----------:|----------:|----------:|----------:|
+|1  |colDiffs    |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|
+|4  |diff        |   6.086907|   6.137398|   5.522376|   5.786429|   5.154512|   4.331254|
+|3  |apply+diff2 | 161.013550| 158.042855| 141.984962| 146.380452| 128.473324| 151.891613|
+|2  |apply+diff  | 368.470914| 364.087041| 329.991670| 337.306184| 296.078749| 272.453992|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|      lq|    mean|  median|      uq|     max|
-|:--|:-----------|-------:|-------:|-------:|-------:|-------:|-------:|
-|1  |rowDiffs    |  0.0173|  0.0296|  0.0429|  0.0448|  0.0554|  0.1105|
-|4  |diff + t    |  0.1913|  0.2558|  0.2801|  0.2662|  0.3160|  0.4612|
-|3  |apply+diff2 |  4.0817|  4.5700|  6.1980|  5.9098|  7.5210| 14.2406|
-|2  |apply+diff  | 13.8279| 14.8917| 18.9992| 18.0859| 22.1860| 34.2963|
+|   |expr        |       min|        lq|       mean|     median|        uq|       max|
+|:--|:-----------|---------:|---------:|----------:|----------:|---------:|---------:|
+|1  |rowDiffs    |  0.062944|  0.064884|  0.0736041|  0.0687735|  0.081009|  0.107253|
+|4  |diff + t    |  0.459085|  0.474814|  0.5369666|  0.4957855|  0.523591|  4.227527|
+|3  |apply+diff2 | 10.071799| 10.264383| 10.6131240| 10.3522190| 10.422977| 16.105766|
+|2  |apply+diff  | 23.274949| 23.683727| 24.5245699| 23.7925995| 24.067335| 43.103496|
 
 
-|   |expr        |    min|     lq|    mean|  median|      uq|     max|
-|:--|:-----------|------:|------:|-------:|-------:|-------:|-------:|
-|1  |rowDiffs    |   1.00|   1.00|   1.000|   1.000|   1.000|   1.000|
-|4  |diff + t    |  11.04|   8.63|   6.529|   5.936|   5.701|   4.174|
-|3  |apply+diff2 | 235.61| 154.17| 144.461| 131.773| 135.674| 128.894|
-|2  |apply+diff  | 798.19| 502.38| 442.829| 403.267| 400.221| 310.422|
+|   |expr        |        min|        lq|      mean|     median|         uq|      max|
+|:--|:-----------|----------:|---------:|---------:|----------:|----------:|--------:|
+|1  |rowDiffs    |   1.000000|   1.00000|   1.00000|   1.000000|   1.000000|   1.0000|
+|4  |diff + t    |   7.293547|   7.31789|   7.29533|   7.208961|   6.463368|  39.4164|
+|3  |apply+diff2 | 160.012058| 158.19590| 144.19192| 150.526278| 128.664432| 150.1661|
+|2  |apply+diff  | 369.772321| 365.01645| 333.19548| 345.955920| 297.094576| 401.8862|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+10x1000 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,double,10x1000,benchmark.png)
@@ -867,16 +901,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on double+10x1000 data (origin
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|    max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowDiffs | 17.32| 29.64| 42.90|  44.85| 55.43| 110.48|
-|1  |colDiffs | 18.48| 33.88| 46.43|  50.81| 58.71|  71.99|
+|   |expr     |    min|      lq|     mean|  median|      uq|     max|
+|:--|:--------|------:|-------:|--------:|-------:|-------:|-------:|
+|2  |rowDiffs | 62.944| 64.8840| 73.60415| 68.7735| 81.0090| 107.253|
+|1  |colDiffs | 62.952| 64.9755| 73.91228| 70.5410| 81.0745| 102.438|
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|    max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowDiffs | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|1  |colDiffs | 1.067| 1.143| 1.082|  1.133| 1.059| 0.6516|
+|   |expr     |      min|      lq|     mean| median|       uq|       max|
+|:--|:--------|--------:|-------:|--------:|------:|--------:|---------:|
+|2  |rowDiffs | 1.000000| 1.00000| 1.000000| 1.0000| 1.000000| 1.0000000|
+|1  |colDiffs | 1.000127| 1.00141| 1.004186| 1.0257| 1.000809| 0.9551062|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,double,10x1000,benchmark.png)
@@ -887,56 +921,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on double+10x1000 data (origi
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   652033 34.9    1168576  62.5  1168576  62.5
-Vcells 12247891 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613581 32.8    1168576 62.5  1168576  62.5
+Vcells 944944  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   652027 34.9    1168576  62.5  1168576  62.5
-Vcells 12347934 94.3   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  613575 32.8    1168576 62.5  1168576  62.5
+Vcells 1044987  8.0    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|      lq|    mean|  median|      uq|    max|
-|:--|:-----------|-------:|-------:|-------:|-------:|-------:|------:|
-|1  |colDiffs    |  0.1786|  0.2847|  0.3489|  0.3638|  0.3734|  1.687|
-|4  |diff        |  2.1011|  2.6652|  3.1360|  2.8827|  3.6598|  4.719|
-|3  |apply+diff2 |  7.3934|  8.6341| 11.2506| 10.9654| 12.8413| 25.931|
-|2  |apply+diff  | 19.0575| 21.4077| 27.4937| 25.6127| 31.6163| 46.958|
+|   |expr        |       min|         lq|      mean|     median|         uq|        max|
+|:--|:-----------|---------:|----------:|---------:|----------:|----------:|----------:|
+|1  |colDiffs    |  0.606774|  0.6305825|  1.137215|  0.6550095|  0.6822685|   6.640518|
+|4  |diff        |  5.709659|  6.5018655|  8.577197|  6.8267330|  7.1368695| 113.549205|
+|3  |apply+diff2 | 17.041601| 17.2493475| 20.280489| 17.5282080| 21.3750290| 125.287424|
+|2  |apply+diff  | 35.985705| 40.1282665| 44.550765| 40.7551315| 41.4368745| 148.856396|
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |colDiffs    |   1.00|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |diff        |  11.76|  9.362|  8.989|  7.924|  9.801|  2.798|
-|3  |apply+diff2 |  41.39| 30.330| 32.249| 30.143| 34.390| 15.376|
-|2  |apply+diff  | 106.69| 75.201| 78.810| 70.407| 84.670| 27.844|
+|   |expr        |       min|       lq|      mean|   median|       uq|      max|
+|:--|:-----------|---------:|--------:|---------:|--------:|--------:|--------:|
+|1  |colDiffs    |  1.000000|  1.00000|  1.000000|  1.00000|  1.00000|  1.00000|
+|4  |diff        |  9.409861| 10.31089|  7.542283| 10.42234| 10.46050| 17.09945|
+|3  |apply+diff2 | 28.085582| 27.35462| 17.833470| 26.76023| 31.32935| 18.86712|
+|2  |apply+diff  | 59.306603| 63.63682| 39.175324| 62.22067| 60.73397| 22.41638|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |     min|     lq|    mean| median|      uq|     max|
-|:--|:-----------|-------:|------:|-------:|------:|-------:|-------:|
-|1  |rowDiffs    |  0.1775|  0.308|  0.3305|  0.357|  0.3667|  0.4785|
-|4  |diff + t    |  2.4933|  2.723|  3.0462|  2.823|  3.3662|  4.6826|
-|3  |apply+diff2 |  7.7537| 10.111| 12.1467| 10.654| 13.3417| 32.7014|
-|2  |apply+diff  | 19.4848| 22.295| 26.9076| 25.571| 30.6418| 46.9913|
+|   |expr        |       min|         lq|      mean|     median|         uq|        max|
+|:--|:-----------|---------:|----------:|---------:|----------:|----------:|----------:|
+|1  |rowDiffs    |  0.623788|  0.6577915|  1.163975|  0.6811445|  0.7021195|   5.637078|
+|4  |diff + t    |  6.501728|  7.6532120| 11.004606|  8.0160865| 10.7379000| 114.983056|
+|3  |apply+diff2 | 17.416869| 18.4816405| 23.823930| 21.5200055| 22.8906895| 126.367585|
+|2  |apply+diff  | 36.499426| 40.4608745| 43.179654| 41.4500845| 42.5889870| 146.142196|
 
 
-|   |expr        |    min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|------:|------:|------:|------:|------:|------:|
-|1  |rowDiffs    |   1.00|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |diff + t    |  14.05|  8.841|  9.216|  7.907|  9.181|  9.786|
-|3  |apply+diff2 |  43.69| 32.831| 36.750| 29.839| 36.386| 68.342|
-|2  |apply+diff  | 109.80| 72.395| 81.409| 71.619| 83.568| 98.206|
+|   |expr        |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowDiffs    |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|4  |diff + t    | 10.42298| 11.63471|  9.45433| 11.76855| 15.29355| 20.39763|
+|3  |apply+diff2 | 27.92114| 28.09650| 20.46773| 31.59389| 32.60227| 22.41721|
+|2  |apply+diff  | 58.51255| 61.51018| 37.09671| 60.85358| 60.65775| 25.92517|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+100x1000 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,double,100x1000,benchmark.png)
@@ -945,16 +981,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on double+100x1000 data (origi
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|    max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowDiffs | 177.5| 308.0| 330.5|  357.0| 366.7|  478.5|
-|1  |colDiffs | 178.6| 284.7| 348.9|  363.8| 373.4| 1686.5|
+|expr     |     min|       lq|     mean|   median|       uq|      max|
+|:--------|-------:|--------:|--------:|--------:|--------:|--------:|
+|colDiffs | 606.774| 630.5825| 1137.215| 655.0095| 682.2685| 6640.518|
+|rowDiffs | 623.788| 657.7915| 1163.975| 681.1445| 702.1195| 5637.078|
 
 
-|   |expr     |   min|     lq|  mean| median|    uq|   max|
-|:--|:--------|-----:|------:|-----:|------:|-----:|-----:|
-|2  |rowDiffs | 1.000| 1.0000| 1.000|  1.000| 1.000| 1.000|
-|1  |colDiffs | 1.006| 0.9244| 1.056|  1.019| 1.018| 3.525|
+|expr     |     min|       lq|     mean| median|       uq|       max|
+|:--------|-------:|--------:|--------:|------:|--------:|---------:|
+|colDiffs | 1.00000| 1.000000| 1.000000| 1.0000| 1.000000| 1.0000000|
+|rowDiffs | 1.02804| 1.043149| 1.023532| 1.0399| 1.029096| 0.8488913|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,double,100x1000,benchmark.png)
@@ -965,56 +1001,58 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on double+100x1000 data (orig
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   652068 34.9    1168576  62.5  1168576  62.5
-Vcells 12247914 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colDiffs = colDiffs(X), `apply+diff` = apply(X, MARGIN = 2L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 2L, FUN = diff2), diff = diff(X), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 613618 32.8    1168576 62.5  1168576  62.5
+Vcells 946295  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colDiffs = colDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 2, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 2, FUN = diff2), diff = diff(X), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   652062 34.9    1168576  62.5  1168576  62.5
-Vcells 12347957 94.3   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), `apply+diff` = apply(X, MARGIN = 1L, FUN = diff), 
-+     `apply+diff2` = apply(X, MARGIN = 1L, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  613612 32.8    1168576 62.5  1168576  62.5
+Vcells 1046338  8.0    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowDiffs = rowDiffs(X), 
++     `apply+diff` = apply(X, MARGIN = 1, FUN = diff), `apply+diff2` = apply(X, 
++         MARGIN = 1, FUN = diff2), `diff + t` = diff(t(X)), unit = "ms")
 ```
 
 _Table: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|      uq|     max|
-|:--|:-----------|------:|------:|------:|------:|-------:|-------:|
-|1  |colDiffs    | 0.1786| 0.2758| 0.3995| 0.3692|  0.4458|  0.8954|
-|4  |diff        | 1.5518| 1.9740| 2.8880| 2.2114|  3.5845| 13.8699|
-|3  |apply+diff2 | 3.6959| 4.1153| 5.4097| 5.5884|  6.2940| 10.0434|
-|2  |apply+diff  | 6.3182| 7.3878| 9.4272| 9.6958| 10.8253| 15.2954|
+|   |expr        |       min|         lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|----------:|---------:|---------:|---------:|---------:|
+|1  |colDiffs    |  0.598916|  0.6201145|  2.001772|  0.639213|  0.669169| 106.18985|
+|4  |diff        |  5.570540|  6.8951300|  8.678865|  7.236968|  7.714023| 113.02922|
+|3  |apply+diff2 |  8.072698|  8.1716975|  9.971195| 10.947428| 11.480605|  13.41949|
+|2  |apply+diff  | 14.761574| 15.1823035| 21.558056| 18.168472| 18.367062| 120.82715|
 
 
-|   |expr        |    min|     lq|  mean| median|     uq|   max|
-|:--|:-----------|------:|------:|-----:|------:|------:|-----:|
-|1  |colDiffs    |  1.000|  1.000|  1.00|   1.00|  1.000|  1.00|
-|4  |diff        |  8.687|  7.157|  7.23|   5.99|  8.041| 15.49|
-|3  |apply+diff2 | 20.692| 14.920| 13.54|  15.14| 14.119| 11.22|
-|2  |apply+diff  | 35.373| 26.785| 23.60|  26.26| 24.284| 17.08|
+|   |expr        |       min|       lq|      mean|   median|       uq|       max|
+|:--|:-----------|---------:|--------:|---------:|--------:|--------:|---------:|
+|1  |colDiffs    |  1.000000|  1.00000|  1.000000|  1.00000|  1.00000| 1.0000000|
+|4  |diff        |  9.301037| 11.11912|  4.335591| 11.32168| 11.52777| 1.0644070|
+|3  |apply+diff2 | 13.478848| 13.17772|  4.981183| 17.12642| 17.15651| 0.1263726|
+|2  |apply+diff  | 24.647153| 24.48306| 10.769485| 28.42319| 27.44757| 1.1378409|
 _Table: Benchmarking of rowDiffs(), apply+diff(), apply+diff2() and diff + t() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |    min|     lq|   mean| median|      uq|    max|
-|:--|:-----------|------:|------:|------:|------:|-------:|------:|
-|1  |rowDiffs    | 0.1836| 0.3374| 0.4164| 0.3674|  0.3826|  7.341|
-|4  |diff + t    | 1.9579| 2.2749| 2.9718| 3.0140|  3.4453|  4.567|
-|3  |apply+diff2 | 3.8268| 5.8088| 6.4758| 6.3787|  7.7231| 11.845|
-|2  |apply+diff  | 6.5792| 8.2859| 9.8003| 9.4483| 10.7860| 18.800|
+|   |expr        |       min|         lq|       mean|     median|        uq|        max|
+|:--|:-----------|---------:|----------:|----------:|----------:|---------:|----------:|
+|1  |rowDiffs    |  0.638982|  0.6637205|  0.9987251|  0.6882415|  0.712574|   4.132854|
+|4  |diff + t    |  6.277340|  7.9001565|  9.5926528|  8.1064575|  8.527684| 113.563394|
+|3  |apply+diff2 |  8.477937|  8.6878500| 12.5980373| 11.5672175| 11.947193| 114.404285|
+|2  |apply+diff  | 15.226801| 18.1735040| 21.2557406| 18.6271345| 18.790187| 123.594435|
 
 
-|   |expr        |   min|     lq|   mean| median|     uq|    max|
-|:--|:-----------|-----:|------:|------:|------:|------:|------:|
-|1  |rowDiffs    |  1.00|  1.000|  1.000|  1.000|  1.000| 1.0000|
-|4  |diff + t    | 10.66|  6.742|  7.136|  8.203|  9.004| 0.6221|
-|3  |apply+diff2 | 20.84| 17.216| 15.551| 17.360| 20.184| 1.6135|
-|2  |apply+diff  | 35.83| 24.557| 23.535| 25.714| 28.188| 2.5608|
+|   |expr        |      min|       lq|      mean|   median|       uq|      max|
+|:--|:-----------|--------:|--------:|---------:|--------:|--------:|--------:|
+|1  |rowDiffs    |  1.00000|  1.00000|  1.000000|  1.00000|  1.00000|  1.00000|
+|4  |diff + t    |  9.82397| 11.90284|  9.604898| 11.77851| 11.96744| 27.47820|
+|3  |apply+diff2 | 13.26788| 13.08962| 12.614119| 16.80692| 16.76625| 27.68167|
+|2  |apply+diff  | 23.82978| 27.38126| 21.282874| 27.06482| 26.36945| 29.90535|
 _Figure: Benchmarking of colDiffs(), apply+diff(), apply+diff2() and diff() on double+1000x100 data  as well as rowDiffs(), apply+diff(), apply+diff2() and diff + t() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colDiffs,double,1000x100,benchmark.png)
@@ -1023,16 +1061,16 @@ _Table: Benchmarking of colDiffs() and rowDiffs() on double+1000x100 data (origi
 
 
 
-|   |expr     |   min|    lq|  mean| median|    uq|    max|
-|:--|:--------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowDiffs | 183.6| 337.4| 416.4|  367.4| 382.6| 7341.5|
-|1  |colDiffs | 178.6| 275.8| 399.5|  369.2| 445.8|  895.4|
+|expr     |     min|       lq|      mean|   median|      uq|        max|
+|:--------|-------:|--------:|---------:|--------:|-------:|----------:|
+|colDiffs | 598.916| 620.1145| 2001.7723| 639.2130| 669.169| 106189.851|
+|rowDiffs | 638.982| 663.7205|  998.7251| 688.2415| 712.574|   4132.854|
 
 
-|   |expr     |    min|     lq|   mean| median|    uq|   max|
-|:--|:--------|------:|------:|------:|------:|-----:|-----:|
-|2  |rowDiffs | 1.0000| 1.0000| 1.0000|  1.000| 1.000| 1.000|
-|1  |colDiffs | 0.9727| 0.8175| 0.9593|  1.005| 1.165| 0.122|
+|expr     |      min|       lq|      mean|   median|       uq|       max|
+|:--------|--------:|--------:|---------:|--------:|--------:|---------:|
+|colDiffs | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|rowDiffs | 1.066898| 1.070319| 0.4989204| 1.076701| 1.064864| 0.0389195|
 _Figure: Benchmarking of colDiffs() and rowDiffs() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colDiffs_vs_rowDiffs,double,1000x100,benchmark.png)
@@ -1043,38 +1081,29 @@ _Figure: Benchmarking of colDiffs() and rowDiffs() on double+1000x100 data (orig
 
 ### Session information
 ```r
-R Under development (unstable) (2015-02-27 r67909)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 7 x64 (build 7601) Service Pack 1
+R version 3.2.2 Patched (2015-10-26 r69575)
+Platform: x86_64-pc-linux-gnu (64-bit)
 
 locale:
-[1] LC_COLLATE=English_United States.1252 
-[2] LC_CTYPE=English_United States.1252   
-[3] LC_MONETARY=English_United States.1252
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.1252    
+[1] C
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] methods   stats     graphics  grDevices utils     datasets  base     
 
 other attached packages:
-[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
-[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
-[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
+[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
+[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
+[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.11.4         splines_3.2.0       MASS_7.3-39        
- [4] munsell_0.4.2       lattice_0.20-30     colorspace_1.2-4   
- [7] R.cache_0.11.1-9000 multcomp_1.3-9      stringr_0.6.2      
-[10] plyr_1.8.1          tools_3.2.0         grid_3.2.0         
-[13] gtable_0.1.2        TH.data_1.0-6       survival_2.38-1    
-[16] digest_0.6.8        R.rsp_0.20.0        reshape2_1.4.1     
-[19] formatR_1.0.3       base64enc_0.1-3     mime_0.2.1         
-[22] evaluate_0.5.7      labeling_0.3        sandwich_2.3-2     
-[25] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
-[28] Cairo_1.5-6         proto_0.3-10       
+ [1] Rcpp_0.12.1      magrittr_1.5     MASS_7.3-44      munsell_0.4.2   
+ [5] colorspace_1.2-6 R.cache_0.11.0   stringr_1.0.0    highr_0.5.1     
+ [9] plyr_1.8.3       tools_3.2.2      grid_3.2.2       gtable_0.1.2    
+[13] digest_0.6.8     R.rsp_0.20.0     reshape2_1.4.1   base64enc_0.1-3 
+[17] mime_0.4         labeling_0.3     stringi_1.0-1    scales_0.3.0    
+[21] proto_0.3-10    
 ```
-Total processing time was 1.25 mins.
+Total processing time was 1.41 mins.
 
 
 ### Reproducibility
@@ -1091,12 +1120,12 @@ html <- matrixStats:::benchmark('colDiffs')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:02:54 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-10-27 11:34:18 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAADFBMVEX9/v0AAP/9/v3//wBEQjoBAAAABHRSTlP//wD//gy7CwAAAGJJREFUOI3N0rESwCAIA9Ag///PXdoiBk0HhmbNO49DMETQCexNCSyFgdlGoO5DYOr9ThLgPosA7osIQP0sHuDOog8UI/ALa988wzdwXJRctf4s+d36YPTJ6aMd8ux3+QO4ABTtB85yDAh9AAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

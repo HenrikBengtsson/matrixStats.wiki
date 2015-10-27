@@ -28,16 +28,18 @@ See also [StackOverflow:colMins?].
 
 ### Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
-+     +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", 
++     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
 +         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }     else if (mode == "index") {
++     }
++     else if (mode == "index") {
 +         X <- seq_len(n)
 +         mode <- "integer"
-+     }     else {
++     }
++     else {
 +         X <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(X) <- mode
@@ -49,13 +51,18 @@ See also [StackOverflow:colMins?].
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
++         ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
++         ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
++         ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
++         ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
++         collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = mode)
@@ -69,58 +76,62 @@ See also [StackOverflow:colMins?].
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   657452 35.2    1168576  62.5  1168576  62.5
-Vcells 12137829 92.7   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617705 33.0    1168576 62.5  1168576  62.5
+Vcells 828551  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655366 35.1    1168576  62.5  1168576  62.5
-Vcells 12131878 92.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 616867 33.0    1168576 62.5  1168576  62.5
+Vcells 826754  6.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.0062| 0.0096| 0.0110| 0.0102| 0.0104| 0.1263|
-|4  |lapply+pmin.int | 0.0516| 0.0562| 0.0581| 0.0570| 0.0581| 0.1301|
-|3  |lapply+pmin     | 0.0832| 0.0874| 0.0914| 0.0885| 0.0905| 0.1967|
-|2  |apply+min       | 0.1043| 0.1086| 0.1114| 0.1101| 0.1122| 0.1909|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         | 0.008293| 0.0091500| 0.0109224| 0.0097010| 0.0100245| 0.136702|
+|4  |lapply+pmin.int | 0.050457| 0.0530965| 0.0551476| 0.0542590| 0.0551405| 0.129224|
+|3  |lapply+pmin     | 0.082299| 0.0842885| 0.0870378| 0.0856555| 0.0878270| 0.149479|
+|2  |apply+min       | 0.094020| 0.0964410| 0.0989712| 0.0981110| 0.0993505| 0.156391|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|   max|
-|:--|:---------------|------:|------:|------:|------:|------:|-----:|
-|1  |colMins         |  1.000|  1.000|  1.000|  1.000|  1.000| 1.000|
-|4  |lapply+pmin.int |  8.373|  5.839|  5.286|  5.585|  5.592| 1.030|
-|3  |lapply+pmin     | 13.496|  9.079|  8.313|  8.679|  8.703| 1.558|
-|2  |apply+min       | 16.933| 11.279| 10.135| 10.792| 10.795| 1.512|
+|   |expr            |       min|        lq|     mean|    median|       uq|       max|
+|:--|:---------------|---------:|---------:|--------:|---------:|--------:|---------:|
+|1  |colMins         |  1.000000|  1.000000| 1.000000|  1.000000| 1.000000| 1.0000000|
+|4  |lapply+pmin.int |  6.084288|  5.802896| 5.049047|  5.593135| 5.500574| 0.9452971|
+|3  |lapply+pmin     |  9.923912|  9.211858| 7.968759|  8.829554| 8.761235| 1.0934661|
+|2  |apply+min       | 11.337272| 10.540000| 9.061324| 10.113494| 9.910769| 1.1440286|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |rowMins         | 0.0027| 0.0042| 0.0082| 0.0062| 0.0071| 0.1848|
-|4  |lapply+pmin.int | 0.0231| 0.0298| 0.0391| 0.0321| 0.0556| 0.0670|
-|3  |lapply+pmin     | 0.0431| 0.0470| 0.0615| 0.0497| 0.0866| 0.0935|
-|2  |apply+min       | 0.0550| 0.0602| 0.0748| 0.0631| 0.1059| 0.1332|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         | 0.008419| 0.0091860| 0.0115267| 0.0098630| 0.0104305| 0.167846|
+|4  |lapply+pmin.int | 0.050511| 0.0529215| 0.0547818| 0.0543475| 0.0555615| 0.079618|
+|3  |lapply+pmin     | 0.082075| 0.0856625| 0.0872469| 0.0869265| 0.0884245| 0.103643|
+|2  |apply+min       | 0.092659| 0.0958230| 0.0982512| 0.0973890| 0.0987715| 0.156756|
 
 
-|   |expr            |    min|     lq|  mean| median|    uq|    max|
-|:--|:---------------|------:|------:|-----:|------:|-----:|------:|
-|1  |rowMins         |  1.000|  1.000| 1.000|  1.000|  1.00| 1.0000|
-|4  |lapply+pmin.int |  8.568|  7.043| 4.744|  5.217|  7.81| 0.3625|
-|3  |lapply+pmin     | 15.993| 11.087| 7.460|  8.060| 12.16| 0.5063|
-|2  |apply+min       | 20.419| 14.222| 9.079| 10.247| 14.86| 0.7208|
+|   |expr            |       min|        lq|     mean|   median|       uq|       max|
+|:--|:---------------|---------:|---------:|--------:|--------:|--------:|---------:|
+|1  |rowMins         |  1.000000|  1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|4  |lapply+pmin.int |  5.999644|  5.761104| 4.752600| 5.510240| 5.326830| 0.4743515|
+|3  |lapply+pmin     |  9.748783|  9.325332| 7.569115| 8.813394| 8.477494| 0.6174887|
+|2  |apply+min       | 11.005939| 10.431417| 8.523790| 9.874176| 9.469489| 0.9339275|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+10x10 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,integer,10x10,benchmark.png)
@@ -129,16 +140,16 @@ _Table: Benchmarking of colMins() and rowMins() on integer+10x10 data (original 
 
 
 
-|   |expr    |   min|    lq|   mean| median|     uq|   max|
-|:--|:-------|-----:|-----:|------:|------:|------:|-----:|
-|2  |rowMins | 2.696| 4.236|  8.239|  6.161|  7.122| 184.8|
-|1  |colMins | 6.161| 9.625| 10.995| 10.202| 10.395| 126.3|
+|expr    |   min|    lq|     mean| median|      uq|     max|
+|:-------|-----:|-----:|--------:|------:|-------:|-------:|
+|colMins | 8.293| 9.150| 10.92238|  9.701| 10.0245| 136.702|
+|rowMins | 8.419| 9.186| 11.52670|  9.863| 10.4305| 167.846|
 
 
-|   |expr    |   min|    lq|  mean| median|   uq|    max|
-|:--|:-------|-----:|-----:|-----:|------:|----:|------:|
-|2  |rowMins | 1.000| 1.000| 1.000|  1.000| 1.00| 1.0000|
-|1  |colMins | 2.285| 2.272| 1.335|  1.656| 1.46| 0.6833|
+|expr    |      min|       lq|     mean|   median|       uq|      max|
+|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|colMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|rowMins | 1.015194| 1.003934| 1.055329| 1.016699| 1.040501| 1.227824|
 _Figure: Benchmarking of colMins() and rowMins() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,integer,10x10,benchmark.png)
@@ -149,58 +160,62 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+10x10 data (original
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655473 35.1    1168576  62.5  1168576  62.5
-Vcells 12133218 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 616975 33.0    1168576 62.5  1168576  62.5
+Vcells 828094  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655467 35.1    1168576  62.5  1168576  62.5
-Vcells 12138325 92.7   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 616969 33.0    1168576 62.5  1168576  62.5
+Vcells 833201  6.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |colMins         | 0.0246| 0.0383| 0.0506| 0.0487| 0.0599|  0.1132|
-|4  |lapply+pmin.int | 0.3622| 0.6028| 0.6400| 0.6444| 0.6970|  1.3504|
-|2  |apply+min       | 0.4161| 0.7085| 0.9151| 0.7886| 0.8635| 11.9982|
-|3  |lapply+pmin     | 0.4696| 0.6246| 0.7723| 0.8288| 0.8802|  1.1202|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         | 0.072836| 0.0742355| 0.0766237| 0.0759495| 0.0777590| 0.101417|
+|4  |lapply+pmin.int | 0.744027| 0.7564255| 0.7649739| 0.7610095| 0.7690925| 0.803427|
+|3  |lapply+pmin     | 0.949991| 0.9620350| 1.0521040| 0.9694050| 0.9826875| 8.620789|
+|2  |apply+min       | 0.978325| 0.9902445| 1.0011698| 0.9955270| 1.0093725| 1.139332|
 
 
-|   |expr            |   min|    lq|  mean| median|    uq|     max|
-|:--|:---------------|-----:|-----:|-----:|------:|-----:|-------:|
-|1  |colMins         |  1.00|  1.00|  1.00|   1.00|  1.00|   1.000|
-|4  |lapply+pmin.int | 14.70| 15.74| 12.65|  13.23| 11.64|  11.932|
-|2  |apply+min       | 16.89| 18.50| 18.09|  16.19| 14.42| 106.013|
-|3  |lapply+pmin     | 19.06| 16.31| 15.26|  17.02| 14.70|   9.898|
+|   |expr            |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colMins         |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.000000|
+|4  |lapply+pmin.int | 10.21510| 10.18954|  9.98352| 10.01994|  9.89072|  7.922015|
+|3  |lapply+pmin     | 13.04288| 12.95923| 13.73080| 12.76381| 12.63760| 85.003392|
+|2  |apply+min       | 13.43189| 13.33923| 13.06607| 13.10775| 12.98078| 11.234132|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.0300| 0.0470| 0.0571| 0.0539| 0.0699|  0.1055|
-|4  |lapply+pmin.int | 0.4011| 0.6629| 0.6841| 0.6975| 0.7253|  2.1869|
-|2  |apply+min       | 0.3977| 0.5884| 0.8893| 0.8061| 0.8702| 12.4325|
-|3  |lapply+pmin     | 0.5039| 0.5805| 0.8195| 0.8731| 0.9077|  2.1442|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         | 0.077500| 0.0789190| 0.0810210| 0.0799900| 0.0817050| 0.111615|
+|4  |lapply+pmin.int | 0.788739| 0.8072505| 0.8216361| 0.8130765| 0.8288015| 1.112168|
+|2  |apply+min       | 0.978490| 0.9960205| 1.0815264| 1.0028085| 1.0169955| 8.396518|
+|3  |lapply+pmin     | 0.996194| 1.0139260| 1.0294811| 1.0218925| 1.0389260| 1.146358|
 
 
-|   |expr            |   min|    lq|  mean| median|    uq|    max|
-|:--|:---------------|-----:|-----:|-----:|------:|-----:|------:|
-|1  |rowMins         |  1.00|  1.00|  1.00|   1.00|  1.00|   1.00|
-|4  |lapply+pmin.int | 13.36| 14.11| 11.97|  12.94| 10.38|  20.73|
-|2  |apply+min       | 13.24| 12.53| 15.56|  14.96| 12.45| 117.87|
-|3  |lapply+pmin     | 16.78| 12.36| 14.34|  16.20| 12.99|  20.33|
+|   |expr            |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |rowMins         |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.000000|
+|4  |lapply+pmin.int | 10.17728| 10.22885| 10.14103| 10.16473| 10.14383|  9.964324|
+|2  |apply+min       | 12.62568| 12.62079| 13.34872| 12.53667| 12.44716| 75.227505|
+|3  |lapply+pmin     | 12.85412| 12.84768| 12.70635| 12.77525| 12.71557| 10.270645|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+100x100 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,integer,100x100,benchmark.png)
@@ -209,16 +224,16 @@ _Table: Benchmarking of colMins() and rowMins() on integer+100x100 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 24.64| 38.30| 50.60|  48.70| 59.86| 113.2|
-|rowMins | 30.03| 46.97| 57.15|  53.89| 69.87| 105.5|
+|expr    |    min|      lq|     mean|  median|     uq|     max|
+|:-------|------:|-------:|--------:|-------:|------:|-------:|
+|colMins | 72.836| 74.2355| 76.62366| 75.9495| 77.759| 101.417|
+|rowMins | 77.500| 78.9190| 81.02100| 79.9900| 81.705| 111.615|
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowMins | 1.219| 1.226| 1.129|  1.107| 1.167| 0.932|
+|expr    |      min|      lq|     mean| median|       uq|      max|
+|:-------|--------:|-------:|--------:|------:|--------:|--------:|
+|colMins | 1.000000| 1.00000| 1.000000| 1.0000| 1.000000| 1.000000|
+|rowMins | 1.064034| 1.06309| 1.057389| 1.0532| 1.050747| 1.100555|
 _Figure: Benchmarking of colMins() and rowMins() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,integer,100x100,benchmark.png)
@@ -229,58 +244,62 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+100x100 data (origin
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655508 35.1    1168576  62.5  1168576  62.5
-Vcells 12133706 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617011 33.0    1168576 62.5  1168576  62.5
+Vcells 828585  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655502 35.1    1168576  62.5  1168576  62.5
-Vcells 12138813 92.7   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617005 33.0    1168576 62.5  1168576  62.5
+Vcells 833692  6.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.0181| 0.0329| 0.0457| 0.0470| 0.0581| 0.0678|
-|2  |apply+min       | 0.2364| 0.4127| 0.5263| 0.4941| 0.5366| 3.8634|
-|4  |lapply+pmin.int | 2.0680| 3.1077| 3.3700| 3.4894| 3.8203| 7.3788|
-|3  |lapply+pmin     | 2.8814| 4.7134| 5.1891| 5.3114| 5.8492| 9.2304|
+|   |expr            |      min|        lq|      mean|    median|        uq|       max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colMins         | 0.068054| 0.0709955| 0.0788628| 0.0751525| 0.0842605|  0.111925|
+|2  |apply+min       | 0.605457| 0.6213710| 0.6532855| 0.6425200| 0.6755755|  0.981540|
+|4  |lapply+pmin.int | 3.655417| 3.7452455| 4.1607797| 3.7860055| 3.8688675| 18.473585|
+|3  |lapply+pmin     | 5.598785| 5.6690115| 5.8796495| 5.6990175| 5.8216110|  9.418960|
 
 
-|   |expr            |    min|     lq|   mean| median|      uq|    max|
-|:--|:---------------|------:|------:|------:|------:|-------:|------:|
-|1  |colMins         |   1.00|   1.00|   1.00|   1.00|   1.000|   1.00|
-|2  |apply+min       |  13.06|  12.54|  11.52|  10.52|   9.232|  57.02|
-|4  |lapply+pmin.int | 114.29|  94.42|  73.79|  74.30|  65.721| 108.91|
-|3  |lapply+pmin     | 159.25| 143.20| 113.62| 113.09| 100.624| 136.24|
+|   |expr            |       min|        lq|     mean|    median|        uq|        max|
+|:--|:---------------|---------:|---------:|--------:|---------:|---------:|----------:|
+|1  |colMins         |  1.000000|  1.000000|  1.00000|  1.000000|  1.000000|   1.000000|
+|2  |apply+min       |  8.896714|  8.752259|  8.28382|  8.549549|  8.017701|   8.769623|
+|4  |lapply+pmin.int | 53.713478| 52.753280| 52.75971| 50.377639| 45.915554| 165.053250|
+|3  |lapply+pmin     | 82.269742| 79.850293| 74.55540| 75.832707| 69.090630|  84.154210|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.0362| 0.0566| 0.0661| 0.0654| 0.0781|  0.0959|
-|2  |apply+min       | 0.2367| 0.4109| 0.5043| 0.4887| 0.5676|  1.2603|
-|4  |lapply+pmin.int | 1.9094| 2.1394| 3.2388| 3.3553| 3.6782| 10.5608|
-|3  |lapply+pmin     | 2.8698| 4.2127| 5.6684| 5.0835| 5.4690| 67.6880|
+|   |expr            |      min|       lq|      mean|    median|       uq|      max|
+|:--|:---------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |rowMins         | 0.081399| 0.084579| 0.0924758| 0.0902015| 0.097390| 0.113949|
+|2  |apply+min       | 0.615432| 0.632582| 0.6580603| 0.6457345| 0.681554| 0.738395|
+|4  |lapply+pmin.int | 3.617520| 3.709986| 3.8099177| 3.7346370| 3.778433| 7.212455|
+|3  |lapply+pmin     | 5.494200| 5.645409| 6.0106366| 5.7119240| 5.789232| 9.476266|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000|  1.000|   1.00|
-|2  |apply+min       |  6.543|  7.262|  7.631|  7.468|  7.263|  13.15|
-|4  |lapply+pmin.int | 52.766| 37.806| 49.015| 51.270| 47.069| 110.18|
-|3  |lapply+pmin     | 79.308| 74.445| 85.783| 77.678| 69.984| 706.16|
+|   |expr            |       min|        lq|      mean|   median|        uq|       max|
+|:--|:---------------|---------:|---------:|---------:|--------:|---------:|---------:|
+|1  |rowMins         |  1.000000|  1.000000|  1.000000|  1.00000|  1.000000|  1.000000|
+|2  |apply+min       |  7.560683|  7.479185|  7.116027|  7.15880|  6.998193|  6.480048|
+|4  |lapply+pmin.int | 44.441824| 43.864151| 41.199079| 41.40327| 38.796930| 63.295465|
+|3  |lapply+pmin     | 67.497144| 66.747165| 64.996860| 63.32405| 59.443808| 83.162345|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+1000x10 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,integer,1000x10,benchmark.png)
@@ -289,16 +308,16 @@ _Table: Benchmarking of colMins() and rowMins() on integer+1000x10 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 18.09| 32.91| 45.67|  46.97| 58.13| 67.75|
-|rowMins | 36.19| 56.59| 66.08|  65.44| 78.15| 95.85|
+|expr    |    min|      lq|     mean|  median|      uq|     max|
+|:-------|------:|-------:|--------:|-------:|-------:|-------:|
+|colMins | 68.054| 70.9955| 78.86283| 75.1525| 84.2605| 111.925|
+|rowMins | 81.399| 84.5790| 92.47580| 90.2015| 97.3900| 113.949|
 
 
-|expr    | min|    lq|  mean| median|    uq|   max|
-|:-------|---:|-----:|-----:|------:|-----:|-----:|
-|colMins |   1| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowMins |   2| 1.719| 1.447|  1.393| 1.344| 1.415|
+|expr    |      min|       lq|     mean|   median|      uq|      max|
+|:-------|--------:|--------:|--------:|--------:|-------:|--------:|
+|colMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|rowMins | 1.196094| 1.191329| 1.172616| 1.200246| 1.15582| 1.018083|
 _Figure: Benchmarking of colMins() and rowMins() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,integer,1000x10,benchmark.png)
@@ -309,58 +328,62 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+1000x10 data (origin
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655550 35.1    1168576  62.5  1168576  62.5
-Vcells 12134396 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617050 33.0    1168576 62.5  1168576  62.5
+Vcells 829361  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655544 35.1    1168576  62.5  1168576  62.5
-Vcells 12139503 92.7   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617044 33.0    1168576 62.5  1168576  62.5
+Vcells 834468  6.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.0539| 0.0616| 0.0739| 0.0747| 0.0824| 0.1201|
-|4  |lapply+pmin.int | 0.2267| 0.2366| 0.2919| 0.2652| 0.3424| 0.4431|
-|3  |lapply+pmin     | 0.2483| 0.2589| 0.3232| 0.2955| 0.3763| 0.4874|
-|2  |apply+min       | 1.9413| 2.1344| 2.9921| 2.9676| 3.6507| 7.0986|
+|   |expr            |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colMins         | 0.113361| 0.1157570| 0.1197115| 0.1193420| 0.122293| 0.145158|
+|4  |lapply+pmin.int | 0.441679| 0.4478945| 0.4519392| 0.4505005| 0.454351| 0.474660|
+|3  |lapply+pmin     | 0.473494| 0.4812390| 0.4859882| 0.4845660| 0.489395| 0.508981|
+|2  |apply+min       | 4.177690| 4.2843425| 4.4687552| 4.3526695| 4.425282| 8.298095|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |lapply+pmin.int |  4.207|  3.841|  3.949|  3.551|  4.157|  3.689|
-|3  |lapply+pmin     |  4.607|  4.203|  4.372|  3.956|  4.568|  4.058|
-|2  |apply+min       | 36.021| 34.653| 40.469| 39.737| 44.315| 59.102|
+|   |expr            |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |lapply+pmin.int |  3.896216|  3.869265|  3.775237|  3.774870|  3.715266|  3.269954|
+|3  |lapply+pmin     |  4.176869|  4.157321|  4.059662|  4.060314|  4.001824|  3.506393|
+|2  |apply+min       | 36.852974| 37.011520| 37.329376| 36.472235| 36.185898| 57.165950|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.0581| 0.0730| 0.0855| 0.0882| 0.0962|  0.1032|
-|4  |lapply+pmin.int | 0.3876| 0.4233| 0.4459| 0.4311| 0.4469|  1.5494|
-|3  |lapply+pmin     | 0.4288| 0.4573| 0.4815| 0.4700| 0.4877|  1.3508|
-|2  |apply+min       | 3.3660| 3.5418| 4.2500| 3.6241| 3.7377| 44.0125|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         | 0.104724| 0.1100085| 0.1145826| 0.1122745| 0.1155895| 0.206855|
+|4  |lapply+pmin.int | 0.491112| 0.4980040| 0.5031358| 0.5009800| 0.5057280| 0.543059|
+|3  |lapply+pmin     | 0.525037| 0.5316300| 0.5410389| 0.5389400| 0.5456030| 0.614671|
+|2  |apply+min       | 4.157398| 4.2735310| 4.4569273| 4.3440195| 4.4542795| 8.381434|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000|  1.000|   1.00|
-|4  |lapply+pmin.int |  6.669|  5.802|  5.216|  4.891|  4.644|  15.02|
-|3  |lapply+pmin     |  7.377|  6.269|  5.632|  5.332|  5.068|  13.09|
-|2  |apply+min       | 57.906| 48.551| 49.710| 41.111| 38.838| 426.61|
+|   |expr            |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |lapply+pmin.int |  4.689584|  4.526959|  4.391032|  4.462100|  4.375207|  2.625312|
+|3  |lapply+pmin     |  5.013531|  4.832627|  4.721825|  4.800199|  4.720178|  2.971507|
+|2  |apply+min       | 39.698617| 38.847280| 38.897073| 38.691061| 38.535330| 40.518402|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+10x1000 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,integer,10x1000,benchmark.png)
@@ -369,16 +392,16 @@ _Table: Benchmarking of colMins() and rowMins() on integer+10x1000 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 53.89| 61.59| 73.94|  74.68| 82.38| 120.1|
-|rowMins | 58.13| 72.95| 85.50|  88.16| 96.24| 103.2|
+|   |expr    |     min|       lq|     mean|   median|       uq|     max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
+|2  |rowMins | 104.724| 110.0085| 114.5826| 112.2745| 115.5895| 206.855|
+|1  |colMins | 113.361| 115.7570| 119.7115| 119.3420| 122.2930| 145.158|
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 1.000| 1.000| 1.000|   1.00| 1.000| 1.000|
-|rowMins | 1.079| 1.184| 1.156|   1.18| 1.168| 0.859|
+|   |expr    |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colMins | 1.082474| 1.052255| 1.044762| 1.062948| 1.057994| 0.7017379|
 _Figure: Benchmarking of colMins() and rowMins() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,integer,10x1000,benchmark.png)
@@ -389,58 +412,62 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+10x1000 data (origin
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655583 35.1    1168576  62.5  1168576  62.5
-Vcells 12134853 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617083 33.0    1168576 62.5  1168576  62.5
+Vcells 829837  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655577 35.1    1168576  62.5  1168576  62.5
-Vcells 12184960 93.0   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617077 33.0    1168576 62.5  1168576  62.5
+Vcells 879944  6.8    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |   min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|-----:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.221| 0.2766| 0.3471| 0.3257| 0.3528|  3.235|
-|4  |lapply+pmin.int | 2.054| 3.0619| 3.4148| 3.7483| 3.9181|  4.337|
-|3  |lapply+pmin     | 2.192| 3.0742| 3.7925| 3.9879| 4.1687| 17.319|
-|2  |apply+min       | 3.616| 4.8381| 6.2682| 6.4539| 6.9376| 19.813|
+|   |expr            |      min|       lq|       mean|    median|        uq|       max|
+|:--|:---------------|--------:|--------:|----------:|---------:|---------:|---------:|
+|1  |colMins         | 0.671675| 0.677518|  0.7447835| 0.6892625| 0.7039575|  5.925697|
+|4  |lapply+pmin.int | 4.010558| 4.046428|  4.2899707| 4.0658805| 4.0842060| 10.136085|
+|3  |lapply+pmin     | 4.232613| 4.260542|  4.5132753| 4.2742860| 4.2959905| 10.595230|
+|2  |apply+min       | 9.297034| 9.430620| 10.1340774| 9.5011180| 9.5778035| 15.380838|
 
 
-|   |expr            |    min|    lq|   mean| median|    uq|   max|
-|:--|:---------------|------:|-----:|------:|------:|-----:|-----:|
-|1  |colMins         |  1.000|  1.00|  1.000|   1.00|  1.00| 1.000|
-|4  |lapply+pmin.int |  9.296| 11.07|  9.838|  11.51| 11.11| 1.341|
-|3  |lapply+pmin     |  9.920| 11.11| 10.927|  12.25| 11.82| 5.354|
-|2  |apply+min       | 16.364| 17.49| 18.059|  19.82| 19.66| 6.125|
+|   |expr            |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|4  |lapply+pmin.int |  5.970980|  5.972429|  5.760024|  5.898885|  5.801779| 1.710530|
+|3  |lapply+pmin     |  6.301579|  6.288456|  6.059849|  6.201245|  6.102628| 1.788014|
+|2  |apply+min       | 13.841566| 13.919365| 13.606743| 13.784470| 13.605656| 2.595617|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.2737| 0.3467| 0.3881| 0.3811| 0.4294|  0.5232|
-|4  |lapply+pmin.int | 2.4160| 3.0286| 3.6768| 3.8026| 3.9254| 16.4957|
-|3  |lapply+pmin     | 2.5519| 3.7822| 3.9756| 4.0316| 4.1800| 17.2432|
-|2  |apply+min       | 3.8530| 6.6281| 7.4773| 7.0289| 7.5060| 32.6372|
+|   |expr            |      min|        lq|      mean|   median|        uq|        max|
+|:--|:---------------|--------:|---------:|---------:|--------:|---------:|----------:|
+|1  |rowMins         | 0.695580| 0.7108905| 0.7780843| 0.720644| 0.7346925|   6.150554|
+|4  |lapply+pmin.int | 4.675524| 4.7042855| 6.2092927| 4.718171| 4.7384080| 113.277494|
+|3  |lapply+pmin     | 4.879682| 4.9113850| 5.3594316| 4.931987| 4.9511680|  10.528582|
+|2  |apply+min       | 9.419568| 9.5027085| 9.8542717| 9.570680| 9.6380700|  15.074301|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|   max|
-|:--|:---------------|------:|------:|------:|------:|------:|-----:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000|  1.000|  1.00|
-|4  |lapply+pmin.int |  8.827|  8.737|  9.474|  9.978|  9.141| 31.53|
-|3  |lapply+pmin     |  9.323| 10.911| 10.244| 10.579|  9.734| 32.96|
-|2  |apply+min       | 14.077| 19.120| 19.267| 18.443| 17.480| 62.39|
+|   |expr            |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|4  |lapply+pmin.int |  6.721763|  6.617454|  7.980231|  6.547159|  6.449512| 18.417446|
+|3  |lapply+pmin     |  7.015271|  6.908779|  6.887983|  6.843860|  6.739102|  1.711810|
+|2  |apply+min       | 13.542034| 13.367331| 12.664786| 13.280731| 13.118509|  2.450885|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+100x1000 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,integer,100x1000,benchmark.png)
@@ -449,16 +476,16 @@ _Table: Benchmarking of colMins() and rowMins() on integer+100x1000 data (origin
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|    max|
-|:-------|-----:|-----:|-----:|------:|-----:|------:|
-|colMins | 221.0| 276.6| 347.1|  325.7| 352.8| 3234.8|
-|rowMins | 273.7| 346.7| 388.1|  381.1| 429.4|  523.2|
+|expr    |     min|       lq|     mean|   median|       uq|      max|
+|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
+|colMins | 671.675| 677.5180| 744.7835| 689.2625| 703.9575| 5925.697|
+|rowMins | 695.580| 710.8905| 778.0843| 720.6440| 734.6925| 6150.554|
 
 
-|expr    |   min|    lq|  mean| median|    uq|    max|
-|:-------|-----:|-----:|-----:|------:|-----:|------:|
-|colMins | 1.000| 1.000| 1.000|   1.00| 1.000| 1.0000|
-|rowMins | 1.239| 1.253| 1.118|   1.17| 1.217| 0.1617|
+|expr    |     min|       lq|     mean|   median|      uq|      max|
+|:-------|-------:|--------:|--------:|--------:|-------:|--------:|
+|colMins | 1.00000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|rowMins | 1.03559| 1.049257| 1.044712| 1.045529| 1.04366| 1.037946|
 _Figure: Benchmarking of colMins() and rowMins() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,integer,100x1000,benchmark.png)
@@ -469,58 +496,62 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+100x1000 data (origi
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655618 35.1    1168576  62.5  1168576  62.5
-Vcells 12135397 92.6   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617120 33.0    1168576 62.5  1168576  62.5
+Vcells 830514  6.4    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655612 35.1    1168576  62.5  1168576  62.5
-Vcells 12185504 93.0   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617114 33.0    1168576 62.5  1168576  62.5
+Vcells 880621  6.8    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.1497| 0.1963| 0.2475| 0.2604| 0.2822|  0.390|
-|2  |apply+min       | 2.0195| 2.1523| 3.1422| 3.1547| 3.7689|  4.508|
-|4  |lapply+pmin.int | 4.0235| 4.9024| 6.3955| 6.7523| 7.0052| 16.811|
-|3  |lapply+pmin     | 5.0972| 6.7398| 8.6340| 8.5308| 8.8566| 34.428|
+|   |expr            |      min|       lq|       mean|    median|        uq|       max|
+|:--|:---------------|--------:|--------:|----------:|---------:|---------:|---------:|
+|1  |colMins         | 0.615973| 0.625358|  0.6391735| 0.6372475| 0.6516755|  0.689209|
+|2  |apply+min       | 5.596525| 5.653669|  5.9808257| 5.7152070| 5.8097150| 12.734653|
+|4  |lapply+pmin.int | 7.310447| 7.455236|  7.9620890| 7.5013535| 7.5548195| 14.921107|
+|3  |lapply+pmin     | 9.268297| 9.383634| 10.2257632| 9.4261510| 9.4917135| 17.709892|
 
 
-|   |expr            |   min|    lq|  mean| median|    uq|   max|
-|:--|:---------------|-----:|-----:|-----:|------:|-----:|-----:|
-|1  |colMins         |  1.00|  1.00|  1.00|   1.00|  1.00|  1.00|
-|2  |apply+min       | 13.49| 10.96| 12.70|  12.11| 13.36| 11.56|
-|4  |lapply+pmin.int | 26.87| 24.97| 25.84|  25.93| 24.83| 43.11|
-|3  |lapply+pmin     | 34.04| 34.33| 34.88|  32.76| 31.39| 88.29|
+|   |expr            |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|2  |apply+min       |  9.085666|  9.040692|  9.357124|  8.968583|  8.915043| 18.47720|
+|4  |lapply+pmin.int | 11.868129| 11.921549| 12.456851| 11.771491| 11.592916| 21.64961|
+|3  |lapply+pmin     | 15.046596| 15.005220| 15.998416| 14.791978| 14.565092| 25.69597|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.2267| 0.2635| 0.2854| 0.2745| 0.2897|  0.4596|
-|2  |apply+min       | 2.1111| 3.0076| 3.4112| 3.1520| 3.9537| 10.2521|
-|4  |lapply+pmin.int | 4.0039| 4.2514| 5.5956| 4.4822| 6.6805| 18.4520|
-|3  |lapply+pmin     | 4.9786| 5.3768| 6.7722| 5.7978| 8.2282| 19.1942|
+|   |expr            |      min|        lq|       mean|   median|       uq|      max|
+|:--|:---------------|--------:|---------:|----------:|--------:|--------:|--------:|
+|1  |rowMins         | 0.652393| 0.6612875|  0.6750683| 0.677038| 0.687510|  0.70854|
+|2  |apply+min       | 5.667130| 5.7390530|  6.3838888| 5.794804| 5.893206| 13.38524|
+|4  |lapply+pmin.int | 7.826625| 7.9114085|  8.3821918| 7.939673| 8.000248| 14.83018|
+|3  |lapply+pmin     | 9.721058| 9.8580450| 10.5391994| 9.906667| 9.974276| 21.38528|
 
 
-|   |expr            |    min|    lq|  mean| median|    uq|   max|
-|:--|:---------------|------:|-----:|-----:|------:|-----:|-----:|
-|1  |rowMins         |  1.000|  1.00|  1.00|   1.00|  1.00|  1.00|
-|2  |apply+min       |  9.311| 11.41| 11.95|  11.48| 13.65| 22.30|
-|4  |lapply+pmin.int | 17.659| 16.13| 19.61|  16.33| 23.06| 40.14|
-|3  |lapply+pmin     | 21.957| 20.41| 23.73|  21.12| 28.40| 41.76|
+|   |expr            |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|2  |apply+min       |  8.686681|  8.678605|  9.456656|  8.559052|  8.571811| 18.89129|
+|4  |lapply+pmin.int | 11.996795| 11.963644| 12.416806| 11.727071| 11.636556| 20.93061|
+|3  |lapply+pmin     | 14.900617| 14.907351| 15.612049| 14.632365| 14.507827| 30.18218|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on integer+1000x100 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,integer,1000x100,benchmark.png)
@@ -529,16 +560,16 @@ _Table: Benchmarking of colMins() and rowMins() on integer+1000x100 data (origin
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 149.7| 196.3| 247.5|  260.4| 282.2| 390.0|
-|rowMins | 226.7| 263.5| 285.4|  274.5| 289.7| 459.6|
+|expr    |     min|       lq|     mean|   median|       uq|     max|
+|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
+|colMins | 615.973| 625.3580| 639.1735| 637.2475| 651.6755| 689.209|
+|rowMins | 652.393| 661.2875| 675.0683| 677.0380| 687.5100| 708.540|
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowMins | 1.514| 1.342| 1.153|  1.054| 1.027| 1.179|
+|expr    |      min|       lq|     mean|   median|       uq|      max|
+|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|colMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|rowMins | 1.059126| 1.057454| 1.056158| 1.062441| 1.054988| 1.028048|
 _Figure: Benchmarking of colMins() and rowMins() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,integer,1000x100,benchmark.png)
@@ -549,16 +580,18 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+1000x100 data (origi
 
 ### Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
-+     +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", 
++     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
 +         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }     else if (mode == "index") {
++     }
++     else if (mode == "index") {
 +         X <- seq_len(n)
 +         mode <- "integer"
-+     }     else {
++     }
++     else {
 +         X <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(X) <- mode
@@ -570,13 +603,18 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+1000x100 data (origi
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
++         ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
++         ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
++         ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
++         ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
++         collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = mode)
@@ -590,58 +628,62 @@ _Figure: Benchmarking of colMins() and rowMins() on integer+1000x100 data (origi
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655668 35.1    1168576  62.5  1168576  62.5
-Vcells 12251116 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617162 33.0    1168576 62.5  1168576  62.5
+Vcells 946345  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655653 35.1    1168576  62.5  1168576  62.5
-Vcells 12251308 93.5   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617147 33.0    1168576 62.5  1168576  62.5
+Vcells 946537  7.3    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.0031| 0.0046| 0.0058| 0.0058| 0.0065| 0.0200|
-|4  |lapply+pmin.int | 0.0281| 0.0304| 0.0320| 0.0316| 0.0339| 0.0373|
-|3  |lapply+pmin     | 0.0420| 0.0466| 0.0502| 0.0489| 0.0510| 0.1332|
-|2  |apply+min       | 0.0577| 0.0608| 0.0647| 0.0635| 0.0662| 0.1417|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         | 0.008726| 0.0095805| 0.0103383| 0.0102780| 0.0105835| 0.036828|
+|4  |lapply+pmin.int | 0.051799| 0.0540785| 0.0556940| 0.0553285| 0.0562930| 0.086536|
+|3  |lapply+pmin     | 0.082146| 0.0855735| 0.0881779| 0.0872370| 0.0894890| 0.132188|
+|2  |apply+min       | 0.094909| 0.0975160| 0.1004025| 0.0993990| 0.1009255| 0.167961|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|   max|
-|:--|:---------------|------:|------:|------:|------:|------:|-----:|
-|1  |colMins         |  1.000|  1.000|  1.000|  1.000|  1.000| 1.000|
-|4  |lapply+pmin.int |  9.124|  6.583|  5.508|  5.465|  5.176| 1.865|
-|3  |lapply+pmin     | 13.624| 10.082|  8.649|  8.464|  7.793| 6.653|
-|2  |apply+min       | 18.748| 13.165| 11.134| 10.997| 10.117| 7.077|
+|   |expr            |       min|        lq|     mean|   median|       uq|      max|
+|:--|:---------------|---------:|---------:|--------:|--------:|--------:|--------:|
+|1  |colMins         |  1.000000|  1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|4  |lapply+pmin.int |  5.936168|  5.644643| 5.387146| 5.383197| 5.318940| 2.349734|
+|3  |lapply+pmin     |  9.413935|  8.932049| 8.529226| 8.487741| 8.455520| 3.589334|
+|2  |apply+min       | 10.876576| 10.178592| 9.711680| 9.671045| 9.536117| 4.560688|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |rowMins         | 0.0031| 0.0039| 0.0062| 0.0058| 0.0069| 0.0593|
-|4  |lapply+pmin.int | 0.0273| 0.0308| 0.0341| 0.0321| 0.0339| 0.1205|
-|3  |lapply+pmin     | 0.0431| 0.0472| 0.0498| 0.0489| 0.0516| 0.0959|
-|2  |apply+min       | 0.0566| 0.0612| 0.0641| 0.0631| 0.0654| 0.1420|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         | 0.008712| 0.0095190| 0.0105357| 0.0103375| 0.0107765| 0.044534|
+|4  |lapply+pmin.int | 0.051283| 0.0535505| 0.0551277| 0.0549405| 0.0558735| 0.081272|
+|3  |lapply+pmin     | 0.082488| 0.0856485| 0.0876292| 0.0872210| 0.0888540| 0.104578|
+|2  |apply+min       | 0.095112| 0.0976310| 0.1002727| 0.0990435| 0.1008450| 0.159091|
 
 
-|   |expr            |    min|     lq|   mean| median|    uq|   max|
-|:--|:---------------|------:|------:|------:|------:|-----:|-----:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000| 1.000| 1.000|
-|4  |lapply+pmin.int |  8.874|  7.997|  5.468|  5.566| 4.888| 2.033|
-|3  |lapply+pmin     | 13.998| 12.246|  7.971|  8.466| 7.443| 1.617|
-|2  |apply+min       | 18.373| 15.894| 10.272| 10.932| 9.443| 2.396|
+|   |expr            |       min|        lq|     mean|   median|       uq|      max|
+|:--|:---------------|---------:|---------:|--------:|--------:|--------:|--------:|
+|1  |rowMins         |  1.000000|  1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|4  |lapply+pmin.int |  5.886478|  5.625643| 5.232453| 5.314680| 5.184754| 1.824943|
+|3  |lapply+pmin     |  9.468320|  8.997636| 8.317338| 8.437340| 8.245163| 2.348273|
+|2  |apply+min       | 10.917355| 10.256434| 9.517398| 9.580991| 9.357862| 3.572349|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+10x10 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,double,10x10,benchmark.png)
@@ -650,16 +692,16 @@ _Table: Benchmarking of colMins() and rowMins() on double+10x10 data (original a
 
 
 
-|   |expr    |  min|    lq|  mean| median|    uq|   max|
-|:--|:-------|----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowMins | 3.08| 3.851| 6.245|  5.775| 6.931| 59.28|
-|1  |colMins | 3.08| 4.620| 5.810|  5.776| 6.545| 20.02|
+|expr    |   min|     lq|     mean|  median|      uq|    max|
+|:-------|-----:|------:|--------:|-------:|-------:|------:|
+|colMins | 8.726| 9.5805| 10.33832| 10.2780| 10.5835| 36.828|
+|rowMins | 8.712| 9.5190| 10.53573| 10.3375| 10.7765| 44.534|
 
 
-|   |expr    | min|  lq|   mean| median|     uq|    max|
-|:--|:-------|---:|---:|------:|------:|------:|------:|
-|2  |rowMins |   1| 1.0| 1.0000|      1| 1.0000| 1.0000|
-|1  |colMins |   1| 1.2| 0.9303|      1| 0.9444| 0.3377|
+|expr    |       min|        lq|     mean|   median|       uq|      max|
+|:-------|---------:|---------:|--------:|--------:|--------:|--------:|
+|colMins | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|rowMins | 0.9983956| 0.9935807| 1.019095| 1.005789| 1.018236| 1.209243|
 _Figure: Benchmarking of colMins() and rowMins() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,double,10x10,benchmark.png)
@@ -670,58 +712,62 @@ _Figure: Benchmarking of colMins() and rowMins() on double+10x10 data (original 
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655689 35.1    1168576  62.5  1168576  62.5
-Vcells 12251904 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617191 33.0    1168576 62.5  1168576  62.5
+Vcells 947290  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655683 35.1    1168576  62.5  1168576  62.5
-Vcells 12262011 93.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617185 33.0    1168576 62.5  1168576  62.5
+Vcells 957397  7.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |colMins         | 0.0393| 0.0593| 0.0763| 0.0776| 0.0878|  0.2479|
-|4  |lapply+pmin.int | 0.4311| 0.4916| 0.6419| 0.6968| 0.7174|  0.8504|
-|2  |apply+min       | 0.4235| 0.5443| 0.8142| 0.7509| 0.8321| 11.6872|
-|3  |lapply+pmin     | 0.5270| 0.5974| 0.8020| 0.8636| 0.8919|  1.2103|
+|   |expr            |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colMins         | 0.101349| 0.1026125| 0.1053230| 0.1037610| 0.105977| 0.129521|
+|4  |lapply+pmin.int | 0.815906| 0.8260765| 0.8309644| 0.8292495| 0.834621| 0.870917|
+|2  |apply+min       | 0.996584| 1.0084540| 1.2278144| 1.0164050| 1.026784| 8.108887|
+|3  |lapply+pmin     | 1.018011| 1.0340995| 1.0441048| 1.0377900| 1.048269| 1.215323|
 
 
-|   |expr            |   min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|-----:|------:|------:|------:|------:|------:|
-|1  |colMins         |  1.00|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |lapply+pmin.int | 10.98|  8.292|  8.412|  8.983|  8.173|  3.430|
-|2  |apply+min       | 10.78|  9.182| 10.671|  9.680|  9.480| 47.143|
-|3  |lapply+pmin     | 13.42| 10.078| 10.511| 11.134| 10.162|  4.882|
+|   |expr            |       min|        lq|      mean|    median|       uq|       max|
+|:--|:---------------|---------:|---------:|---------:|---------:|--------:|---------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|  1.000000|
+|4  |lapply+pmin.int |  8.050459|  8.050447|  7.889673|  7.991919| 7.875492|  6.724137|
+|2  |apply+min       |  9.833190|  9.827789| 11.657604|  9.795636| 9.688744| 62.606736|
+|3  |lapply+pmin     | 10.044608| 10.077715|  9.913355| 10.001735| 9.891472|  9.383212|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.0427| 0.0679| 0.0798| 0.0795| 0.0939|  0.1047|
-|4  |lapply+pmin.int | 0.4627| 0.7305| 0.6951| 0.7451| 0.7711|  0.8246|
-|2  |apply+min       | 0.4131| 0.4839| 0.8004| 0.7659| 0.8504| 10.6825|
-|3  |lapply+pmin     | 0.5578| 0.5834| 0.8222| 0.9110| 0.9406|  1.1506|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         | 0.111740| 0.1134505| 0.1166955| 0.1148355| 0.1178015| 0.149373|
+|4  |lapply+pmin.int | 0.848393| 0.8617970| 0.8683644| 0.8662995| 0.8732285| 0.931971|
+|2  |apply+min       | 1.000674| 1.0167950| 1.1652043| 1.0208315| 1.0316995| 8.002387|
+|3  |lapply+pmin     | 1.048258| 1.0685400| 1.1467863| 1.0751215| 1.0813415| 8.197534|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000|  1.000|   1.000|
-|4  |lapply+pmin.int | 10.829| 10.751|  8.707|  9.373|  8.209|   7.875|
-|2  |apply+min       |  9.666|  7.122| 10.025|  9.634|  9.053| 102.021|
-|3  |lapply+pmin     | 13.054|  8.586| 10.299| 11.460| 10.014|  10.989|
+|   |expr            |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMins         | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|4  |lapply+pmin.int | 7.592563| 7.596238| 7.441287| 7.543830| 7.412711|  6.23922|
+|2  |apply+min       | 8.955379| 8.962455| 9.985001| 8.889511| 8.757949| 53.57318|
+|3  |lapply+pmin     | 9.381224| 9.418557| 9.827172| 9.362275| 9.179353| 54.87962|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+100x100 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,double,100x100,benchmark.png)
@@ -730,16 +776,16 @@ _Table: Benchmarking of colMins() and rowMins() on double+100x100 data (original
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMins | 39.27| 59.28| 76.30|  77.57| 87.77| 247.9|
-|rowMins | 42.73| 67.95| 79.83|  79.49| 93.93| 104.7|
+|expr    |     min|       lq|     mean|   median|       uq|     max|
+|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
+|colMins | 101.349| 102.6125| 105.3230| 103.7610| 105.9770| 129.521|
+|rowMins | 111.740| 113.4505| 116.6955| 114.8355| 117.8015| 149.373|
 
 
-|expr    |   min|    lq|  mean| median|   uq|    max|
-|:-------|-----:|-----:|-----:|------:|----:|------:|
-|colMins | 1.000| 1.000| 1.000|  1.000| 1.00| 1.0000|
-|rowMins | 1.088| 1.146| 1.046|  1.025| 1.07| 0.4224|
+|expr    |      min|       lq|     mean|   median|       uq|      max|
+|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|colMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|rowMins | 1.102527| 1.105621| 1.107976| 1.106731| 1.111576| 1.153272|
 _Figure: Benchmarking of colMins() and rowMins() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,double,100x100,benchmark.png)
@@ -750,58 +796,62 @@ _Figure: Benchmarking of colMins() and rowMins() on double+100x100 data (origina
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655715 35.1    1168576  62.5  1168576  62.5
-Vcells 12252822 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617227 33.0    1168576 62.5  1168576  62.5
+Vcells 948326  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655718 35.1    1168576  62.5  1168576  62.5
-Vcells 12262944 93.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617221 33.0    1168576 62.5  1168576  62.5
+Vcells 958433  7.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |colMins         | 0.0354| 0.0549| 0.0676| 0.0679| 0.0835|  0.0982|
-|2  |apply+min       | 0.2552| 0.3569| 0.4184| 0.4129| 0.4997|  0.7087|
-|4  |lapply+pmin.int | 2.2443| 2.3773| 3.1566| 2.6306| 3.7127|  8.1183|
-|3  |lapply+pmin     | 3.1043| 3.3972| 4.3337| 3.6086| 5.3497| 10.8145|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         | 0.093179| 0.0949125| 0.1036920| 0.0997405| 0.1090135| 0.128357|
+|2  |apply+min       | 0.605019| 0.6197800| 0.6433141| 0.6336560| 0.6679835| 0.704026|
+|4  |lapply+pmin.int | 3.711666| 3.7706655| 4.0571263| 3.7928140| 3.8484660| 7.501936|
+|3  |lapply+pmin     | 5.593438| 5.6852695| 5.8650706| 5.7281045| 5.7865310| 9.521501|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         |  1.000|  1.000|  1.000|  1.000|  1.000|   1.00|
-|2  |apply+min       |  7.207|  6.505|  6.185|  6.076|  5.981|   7.22|
-|4  |lapply+pmin.int | 63.369| 43.336| 46.667| 38.716| 44.444|  82.70|
-|3  |lapply+pmin     | 87.652| 61.929| 64.069| 53.110| 64.041| 110.17|
+|   |expr            |       min|        lq|      mean|    median|       uq|       max|
+|:--|:---------------|---------:|---------:|---------:|---------:|--------:|---------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|  1.000000|
+|2  |apply+min       |  6.493083|  6.530015|  6.204087|  6.353046|  6.12753|  5.484905|
+|4  |lapply+pmin.int | 39.833718| 39.727807| 39.126713| 38.026820| 35.30266| 58.445866|
+|3  |lapply+pmin     | 60.028955| 59.900113| 56.562432| 57.430076| 53.08087| 74.179834|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.0404| 0.0464| 0.0672| 0.0708| 0.0762|  0.1028|
-|2  |apply+min       | 0.2521| 0.3532| 0.4205| 0.4202| 0.4639|  0.6113|
-|4  |lapply+pmin.int | 2.0476| 2.1904| 2.6553| 2.2645| 3.2981|  7.1324|
-|3  |lapply+pmin     | 2.9911| 3.1845| 4.1502| 3.3037| 5.0650| 15.3643|
+|   |expr            |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |rowMins         | 0.117593| 0.1215735| 0.1298844| 0.1268680| 0.136674| 0.152245|
+|2  |apply+min       | 0.612044| 0.6240855| 0.6470352| 0.6351395| 0.669192| 0.726906|
+|4  |lapply+pmin.int | 3.716981| 3.7853255| 3.8900816| 3.8135165| 3.860696| 7.225895|
+|3  |lapply+pmin     | 5.622137| 5.7187145| 6.0746038| 5.7562965| 5.860290| 9.528496|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000|  1.000|   1.000|
-|2  |apply+min       |  6.238|  7.614|  6.254|  5.932|  6.086|   5.947|
-|4  |lapply+pmin.int | 50.656| 47.219| 39.492| 31.970| 43.270|  69.392|
-|3  |lapply+pmin     | 73.999| 68.651| 61.725| 46.641| 66.451| 149.481|
+|   |expr            |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|2  |apply+min       |  5.204766|  5.133401|  4.981623|  5.006302|  4.896264|  4.77458|
+|4  |lapply+pmin.int | 31.608863| 31.136107| 29.950331| 30.058931| 28.247483| 47.46228|
+|3  |lapply+pmin     | 47.810133| 47.039153| 46.769300| 45.372328| 42.877870| 62.58659|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+1000x10 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,double,1000x10,benchmark.png)
@@ -810,16 +860,16 @@ _Table: Benchmarking of colMins() and rowMins() on double+1000x10 data (original
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|    max|
-|:-------|-----:|-----:|-----:|------:|-----:|------:|
-|colMins | 35.42| 54.86| 67.64|  67.95| 83.54|  98.16|
-|rowMins | 40.42| 46.39| 67.24|  70.83| 76.22| 102.78|
+|expr    |     min|       lq|     mean|   median|       uq|     max|
+|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
+|colMins |  93.179|  94.9125| 103.6920|  99.7405| 109.0135| 128.357|
+|rowMins | 117.593| 121.5735| 129.8844| 126.8680| 136.6740| 152.245|
 
 
-|expr    |   min|     lq|  mean| median|     uq|   max|
-|:-------|-----:|------:|-----:|------:|------:|-----:|
-|colMins | 1.000| 1.0000| 1.000|  1.000| 1.0000| 1.000|
-|rowMins | 1.141| 0.8456| 0.994|  1.042| 0.9124| 1.047|
+|expr    |      min|       lq|     mean|   median|       uq|      max|
+|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|colMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|rowMins | 1.262012| 1.280901| 1.252599| 1.271981| 1.253735| 1.186106|
 _Figure: Benchmarking of colMins() and rowMins() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,double,1000x10,benchmark.png)
@@ -830,58 +880,62 @@ _Figure: Benchmarking of colMins() and rowMins() on double+1000x10 data (origina
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655766 35.1    1168576  62.5  1168576  62.5
-Vcells 12252867 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617266 33.0    1168576 62.5  1168576  62.5
+Vcells 948353  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655760 35.1    1168576  62.5  1168576  62.5
-Vcells 12262974 93.6   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617260 33.0    1168576 62.5  1168576  62.5
+Vcells 958460  7.4    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.0658| 0.0914| 0.1022| 0.1009| 0.1172| 0.1578|
-|4  |lapply+pmin.int | 0.2849| 0.3016| 0.3859| 0.4196| 0.4371| 0.4835|
-|3  |lapply+pmin     | 0.3006| 0.3411| 0.4494| 0.4587| 0.4833| 2.1804|
-|2  |apply+min       | 2.0456| 2.7482| 3.6310| 3.7620| 4.0547| 7.9782|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         | 0.143670| 0.1530820| 0.1956373| 0.1575695| 0.1670440| 3.701830|
+|4  |lapply+pmin.int | 0.480240| 0.4887545| 0.5419757| 0.4961810| 0.5072170| 4.022677|
+|3  |lapply+pmin     | 0.515121| 0.5247105| 0.5872503| 0.5314325| 0.5571515| 4.142042|
+|2  |apply+min       | 4.336546| 4.4816655| 4.7272176| 4.5598445| 4.8224580| 7.990948|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |lapply+pmin.int |  4.327|  3.299|  3.777|  4.160|  3.729|  3.063|
-|3  |lapply+pmin     |  4.567|  3.731|  4.398|  4.548|  4.123| 13.815|
-|2  |apply+min       | 31.076| 30.059| 35.532| 37.299| 34.591| 50.548|
+|   |expr            |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|4  |lapply+pmin.int |  3.342660|  3.192763|  2.770308|  3.148966|  3.036427| 1.086672|
+|3  |lapply+pmin     |  3.585446|  3.427643|  3.001729|  3.372686|  3.335358| 1.118917|
+|2  |apply+min       | 30.184075| 29.276241| 24.163168| 28.938624| 28.869388| 2.158648|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |rowMins         | 0.0639| 0.0843| 0.0985| 0.0993| 0.1155| 0.1351|
-|4  |lapply+pmin.int | 0.3234| 0.3443| 0.4455| 0.4868| 0.5029| 0.6860|
-|3  |lapply+pmin     | 0.3430| 0.3703| 0.4596| 0.5149| 0.5416| 0.5747|
-|2  |apply+min       | 2.0730| 2.2058| 3.1868| 3.5198| 3.8284| 7.4816|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         | 0.141284| 0.1448655| 0.1555772| 0.1505695| 0.1638675| 0.201126|
+|4  |lapply+pmin.int | 0.538651| 0.5448135| 0.6387497| 0.5531455| 0.5777130| 4.303977|
+|3  |lapply+pmin     | 0.568755| 0.5801130| 0.6354423| 0.5873090| 0.6120220| 4.211954|
+|2  |apply+min       | 4.382973| 4.5152995| 4.6542640| 4.5635825| 4.6907985| 8.182417|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |lapply+pmin.int |  5.060|  4.084|  4.524|  4.901|  4.355|  5.077|
-|3  |lapply+pmin     |  5.367|  4.393|  4.667|  5.184|  4.690|  4.253|
-|2  |apply+min       | 32.439| 26.164| 32.360| 35.440| 33.150| 55.370|
+|   |expr            |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|4  |lapply+pmin.int |  3.812541|  3.760823|  4.105676|  3.673689|  3.525489| 21.39941|
+|3  |lapply+pmin     |  4.025615|  4.004494|  4.084418|  3.900584|  3.734859| 20.94187|
+|2  |apply+min       | 31.022430| 31.168908| 29.916104| 30.308811| 28.625557| 40.68304|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+10x1000 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,double,10x1000,benchmark.png)
@@ -890,16 +944,16 @@ _Table: Benchmarking of colMins() and rowMins() on double+10x1000 data (original
 
 
 
-|   |expr    |   min|    lq|   mean| median|    uq|   max|
-|:--|:-------|-----:|-----:|------:|------:|-----:|-----:|
-|2  |rowMins | 63.90| 84.31|  98.48|  99.32| 115.5| 135.1|
-|1  |colMins | 65.83| 91.43| 102.19| 100.86| 117.2| 157.8|
+|   |expr    |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowMins | 141.284| 144.8655| 155.5772| 150.5695| 163.8675|  201.126|
+|1  |colMins | 143.670| 153.0820| 195.6373| 157.5695| 167.0440| 3701.830|
 
 
-|   |expr    |  min|    lq|  mean| median|    uq|   max|
-|:--|:-------|----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowMins | 1.00| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |colMins | 1.03| 1.085| 1.038|  1.016| 1.015| 1.168|
+|   |expr    |      min|       lq|     mean|  median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|-------:|--------:|--------:|
+|2  |rowMins | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|  1.00000|
+|1  |colMins | 1.016888| 1.056718| 1.257494| 1.04649| 1.019385| 18.40553|
 _Figure: Benchmarking of colMins() and rowMins() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,double,10x1000,benchmark.png)
@@ -910,58 +964,62 @@ _Figure: Benchmarking of colMins() and rowMins() on double+10x1000 data (origina
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655799 35.1    1168576  62.5  1168576  62.5
-Vcells 12253985 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617299 33.0    1168576 62.5  1168576  62.5
+Vcells 949593  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655793 35.1    1168576  62.5  1168576  62.5
-Vcells 12354092 94.3   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  617293 33.0    1168576 62.5  1168576  62.5
+Vcells 1049700  8.1    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|------:|------:|------:|------:|------:|
-|1  |colMins         | 0.3803| 0.5996| 0.6717| 0.6764| 0.6979|  2.208|
-|4  |lapply+pmin.int | 2.8925| 3.8638| 4.4952| 4.7116| 5.0256|  7.877|
-|3  |lapply+pmin     | 3.0203| 4.7188| 5.2304| 5.1565| 5.3218| 19.556|
-|2  |apply+min       | 3.8934| 5.4810| 6.9604| 6.9871| 7.3994| 22.820|
+|   |expr            |      min|       lq|       mean|   median|         uq|       max|
+|:--|:---------------|--------:|--------:|----------:|--------:|----------:|---------:|
+|1  |colMins         | 0.942137| 0.962273|  0.9800542| 0.978591|  0.9929305|   1.02267|
+|4  |lapply+pmin.int | 4.785707| 4.842539|  5.2117009| 4.881787|  4.9650025|  10.10716|
+|3  |lapply+pmin     | 5.001337| 5.058298|  6.0068618| 5.099365|  5.2334130|  10.58542|
+|2  |apply+min       | 9.669938| 9.762286| 11.6918304| 9.888322| 10.0280380| 118.16727|
 
 
-|   |expr            |    min|    lq|   mean| median|     uq|    max|
-|:--|:---------------|------:|-----:|------:|------:|------:|------:|
-|1  |colMins         |  1.000| 1.000|  1.000|  1.000|  1.000|  1.000|
-|4  |lapply+pmin.int |  7.605| 6.444|  6.692|  6.966|  7.201|  3.568|
-|3  |lapply+pmin     |  7.941| 7.870|  7.787|  7.624|  7.625|  8.858|
-|2  |apply+min       | 10.237| 9.142| 10.363| 10.330| 10.602| 10.336|
+|   |expr            |       min|        lq|      mean|    median|        uq|        max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
+|4  |lapply+pmin.int |  5.079630|  5.032397|  5.317768|  4.988588|  5.000352|   9.883108|
+|3  |lapply+pmin     |  5.308503|  5.256614|  6.129112|  5.210926|  5.270674|  10.350768|
+|2  |apply+min       | 10.263834| 10.145027| 11.929780| 10.104653| 10.099436| 115.547798|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|  mean| median|     uq|    max|
-|:--|:---------------|------:|------:|-----:|------:|------:|------:|
-|1  |rowMins         | 0.4131| 0.6596| 0.686| 0.7185| 0.7376|  1.124|
-|4  |lapply+pmin.int | 3.0954| 4.6239| 4.682| 4.6999| 4.7848| 18.997|
-|3  |lapply+pmin     | 3.1793| 4.7567| 4.839| 4.9186| 5.0002| 15.284|
-|2  |apply+min       | 4.1367| 7.2660| 7.810| 7.7243| 8.4047| 23.581|
+|   |expr            |      min|       lq|      mean|    median|        uq|        max|
+|:--|:---------------|--------:|--------:|---------:|---------:|---------:|----------:|
+|1  |rowMins         | 1.043213| 1.055043|  1.116013|  1.076439|  1.086880|   5.350985|
+|4  |lapply+pmin.int | 5.175118| 5.207458|  5.858700|  5.226618|  5.258381|  10.086860|
+|3  |lapply+pmin     | 5.378341| 5.429816|  6.142065|  5.452196|  5.478459|  10.468804|
+|2  |apply+min       | 9.775079| 9.970685| 11.843557| 10.080104| 10.232743| 120.230519|
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|   max|
-|:--|:---------------|------:|------:|------:|------:|------:|-----:|
-|1  |rowMins         |  1.000|  1.000|  1.000|  1.000|  1.000|  1.00|
-|4  |lapply+pmin.int |  7.494|  7.010|  6.825|  6.541|  6.487| 16.91|
-|3  |lapply+pmin     |  7.697|  7.211|  7.054|  6.845|  6.779| 13.60|
-|2  |apply+min       | 10.015| 11.015| 11.385| 10.750| 11.395| 20.99|
+|   |expr            |      min|       lq|      mean|   median|       uq|       max|
+|:--|:---------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|1  |rowMins         | 1.000000| 1.000000|  1.000000| 1.000000| 1.000000|  1.000000|
+|4  |lapply+pmin.int | 4.960749| 4.935778|  5.249672| 4.855473| 4.838051|  1.885047|
+|3  |lapply+pmin     | 5.155554| 5.146535|  5.503580| 5.065032| 5.040537|  1.956426|
+|2  |apply+min       | 9.370166| 9.450501| 10.612387| 9.364310| 9.414786| 22.468857|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+100x1000 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,double,100x1000,benchmark.png)
@@ -970,16 +1028,16 @@ _Table: Benchmarking of colMins() and rowMins() on double+100x1000 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|  max|
-|:-------|-----:|-----:|-----:|------:|-----:|----:|
-|colMins | 380.3| 599.6| 671.7|  676.4| 697.9| 2208|
-|rowMins | 413.1| 659.6| 686.0|  718.5| 737.6| 1124|
+|expr    |      min|       lq|      mean|   median|        uq|      max|
+|:-------|--------:|--------:|---------:|--------:|---------:|--------:|
+|colMins |  942.137|  962.273|  980.0542|  978.591|  992.9305| 1022.670|
+|rowMins | 1043.213| 1055.043| 1116.0125| 1076.438| 1086.8800| 5350.985|
 
 
-|expr    |   min|  lq|  mean| median|    uq|   max|
-|:-------|-----:|---:|-----:|------:|-----:|-----:|
-|colMins | 1.000| 1.0| 1.000|  1.000| 1.000| 1.000|
-|rowMins | 1.086| 1.1| 1.021|  1.062| 1.057| 0.509|
+|expr    |      min|       lq|     mean|   median|       uq|      max|
+|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|colMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|rowMins | 1.107284| 1.096407| 1.138725| 1.099988| 1.094618| 5.232367|
 _Figure: Benchmarking of colMins() and rowMins() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,double,100x1000,benchmark.png)
@@ -990,58 +1048,62 @@ _Figure: Benchmarking of colMins() and rowMins() on double+100x1000 data (origin
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655834 35.1    1168576  62.5  1168576  62.5
-Vcells 12254008 93.5   35610798 271.7 68120027 519.8
-> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 2L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
-+     ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), function(i) X[i, ])), unit = "ms")
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 617336 33.0    1168576 62.5  1168576  62.5
+Vcells 949618  7.3    2720218 20.8 46816319 357.2
+> colStats <- microbenchmark(colMins = colMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 2, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(nrow(X)), function(i) X[i, 
++         ])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(nrow(X)), 
++         function(i) X[i, ])), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   655828 35.1    1168576  62.5  1168576  62.5
-Vcells 12354115 94.3   35610798 271.7 68120027 519.8
-> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), `apply+min` = apply(X, MARGIN = 1L, 
-+     FUN = min, na.rm = FALSE), `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
-+     i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), function(i) X[, i])), unit = "ms")
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  617330 33.0    1168576 62.5  1168576  62.5
+Vcells 1049725  8.1    2720218 20.8 46816319 357.2
+> rowStats <- microbenchmark(rowMins = rowMins(X, na.rm = FALSE), 
++     `apply+min` = apply(X, MARGIN = 1, FUN = min, na.rm = FALSE), 
++     `lapply+pmin` = do.call(pmin, lapply(seq_len(ncol(X)), function(i) X[, 
++         i])), `lapply+pmin.int` = do.call(pmin.int, lapply(seq_len(ncol(X)), 
++         function(i) X[, i])), unit = "ms")
 ```
 
 _Table: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |colMins         | 0.3349| 0.4369| 0.5656| 0.6015| 0.6563|  0.9501|
-|2  |apply+min       | 2.2170| 3.2675| 3.6508| 3.7656| 4.1585|  5.7058|
-|4  |lapply+pmin.int | 4.6610| 5.2284| 7.4279| 7.6356| 7.9836| 23.7332|
-|3  |lapply+pmin     | 5.7481| 6.7380| 9.2377| 9.3430| 9.7035| 26.7443|
+|   |expr            |       min|         lq|       mean|     median|         uq|        max|
+|:--|:---------------|---------:|----------:|----------:|----------:|----------:|----------:|
+|1  |colMins         |  0.866068|  0.8776495|  0.8943825|  0.8965545|  0.9064175|   0.944672|
+|2  |apply+min       |  5.676211|  5.7379990|  7.8664771|  5.7679140|  5.8212310| 113.881533|
+|4  |lapply+pmin.int |  8.110361|  8.2820220|  8.7998569|  8.3595385|  8.4397215|  15.590861|
+|3  |lapply+pmin     | 10.114855| 10.2647945| 11.2708631| 10.3463555| 10.5603895|  17.366584|
 
 
-|   |expr            |   min|     lq|   mean| median|     uq|    max|
-|:--|:---------------|-----:|------:|------:|------:|------:|------:|
-|1  |colMins         |  1.00|  1.000|  1.000|  1.000|  1.000|  1.000|
-|2  |apply+min       |  6.62|  7.478|  6.455|  6.261|  6.336|  6.006|
-|4  |lapply+pmin.int | 13.92| 11.966| 13.133| 12.694| 12.164| 24.980|
-|3  |lapply+pmin     | 17.16| 15.421| 16.333| 15.533| 14.784| 28.150|
+|   |expr            |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.00000|
+|2  |apply+min       |  6.554002|  6.537916|  8.795429|  6.433423|  6.422240| 120.55140|
+|4  |lapply+pmin.int |  9.364578|  9.436594|  9.839031|  9.324072|  9.311075|  16.50399|
+|3  |lapply+pmin     | 11.679054| 11.695779| 12.601838| 11.540130| 11.650690|  18.38372|
 _Table: Benchmarking of rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr            |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------------|------:|------:|------:|------:|------:|-------:|
-|1  |rowMins         | 0.3599| 0.4188| 0.5541| 0.5711| 0.6927|  0.8176|
-|2  |apply+min       | 2.4348| 4.3559| 4.9334| 4.8645| 5.6482| 11.7107|
-|4  |lapply+pmin.int | 4.7372| 5.1241| 7.3061| 7.3164| 7.9454| 20.2859|
-|3  |lapply+pmin     | 5.8690| 6.1843| 8.1598| 7.7331| 9.4395| 21.6017|
+|   |expr            |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowMins         |  0.999569|  1.015627|  1.030076|  1.036128|  1.042022|  1.066852|
+|2  |apply+min       |  6.018149|  6.109814|  7.359108|  6.174543|  6.363256| 12.653410|
+|4  |lapply+pmin.int |  8.352648|  8.489109|  9.341636|  8.541375|  8.624033| 14.940158|
+|3  |lapply+pmin     | 10.273801| 10.447658| 11.048932| 10.510784| 10.592670| 16.621307|
 
 
-|   |expr            |    min|    lq|   mean| median|     uq|   max|
-|:--|:---------------|------:|-----:|------:|------:|------:|-----:|
-|1  |rowMins         |  1.000|  1.00|  1.000|  1.000|  1.000|  1.00|
-|2  |apply+min       |  6.765| 10.40|  8.904|  8.518|  8.154| 14.32|
-|4  |lapply+pmin.int | 13.162| 12.23| 13.186| 12.812| 11.470| 24.81|
-|3  |lapply+pmin     | 16.306| 14.77| 14.727| 13.541| 13.627| 26.42|
+|   |expr            |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMins         |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|2  |apply+min       |  6.020744|  6.015803|  7.144241|  5.959247|  6.106642| 11.86051|
+|4  |lapply+pmin.int |  8.356250|  8.358487|  9.068884|  8.243552|  8.276248| 14.00396|
+|3  |lapply+pmin     | 10.278231| 10.286899| 10.726331| 10.144291| 10.165496| 15.57977|
 _Figure: Benchmarking of colMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on double+1000x100 data  as well as rowMins(), apply+min(), lapply+pmin() and lapply+pmin.int() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMins,double,1000x100,benchmark.png)
@@ -1050,16 +1112,16 @@ _Table: Benchmarking of colMins() and rowMins() on double+1000x100 data (origina
 
 
 
-|   |expr    |   min|    lq|  mean| median|    uq|   max|
-|:--|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowMins | 359.9| 418.8| 554.1|  571.1| 692.7| 817.6|
-|1  |colMins | 334.9| 436.9| 565.6|  601.5| 656.3| 950.1|
+|expr    |     min|        lq|      mean|    median|        uq|      max|
+|:-------|-------:|---------:|---------:|---------:|---------:|--------:|
+|colMins | 866.068|  877.6495|  894.3825|  896.5545|  906.4175|  944.672|
+|rowMins | 999.569| 1015.6275| 1030.0756| 1036.1280| 1042.0220| 1066.852|
 
 
-|   |expr    |    min|    lq|  mean| median|     uq|   max|
-|:--|:-------|------:|-----:|-----:|------:|------:|-----:|
-|2  |rowMins | 1.0000| 1.000| 1.000|  1.000| 1.0000| 1.000|
-|1  |colMins | 0.9305| 1.043| 1.021|  1.053| 0.9475| 1.162|
+|expr    |      min|       lq|     mean|   median|       uq|      max|
+|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|colMins | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|rowMins | 1.154146| 1.157213| 1.151717| 1.155678| 1.149605| 1.129336|
 _Figure: Benchmarking of colMins() and rowMins() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMins_vs_rowMins,double,1000x100,benchmark.png)
@@ -1071,38 +1133,29 @@ _Figure: Benchmarking of colMins() and rowMins() on double+1000x100 data (origin
 
 ### Session information
 ```r
-R Under development (unstable) (2015-02-27 r67909)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 7 x64 (build 7601) Service Pack 1
+R version 3.2.2 Patched (2015-10-26 r69575)
+Platform: x86_64-pc-linux-gnu (64-bit)
 
 locale:
-[1] LC_COLLATE=English_United States.1252 
-[2] LC_CTYPE=English_United States.1252   
-[3] LC_MONETARY=English_United States.1252
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.1252    
+[1] C
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] methods   stats     graphics  grDevices utils     datasets  base     
 
 other attached packages:
-[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
-[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
-[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
+[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
+[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
+[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.11.4         splines_3.2.0       MASS_7.3-39        
- [4] munsell_0.4.2       lattice_0.20-30     colorspace_1.2-4   
- [7] R.cache_0.11.1-9000 multcomp_1.3-9      stringr_0.6.2      
-[10] plyr_1.8.1          tools_3.2.0         grid_3.2.0         
-[13] gtable_0.1.2        TH.data_1.0-6       survival_2.38-1    
-[16] digest_0.6.8        R.rsp_0.20.0        reshape2_1.4.1     
-[19] formatR_1.0.3       base64enc_0.1-3     mime_0.2.1         
-[22] evaluate_0.5.7      labeling_0.3        sandwich_2.3-2     
-[25] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
-[28] Cairo_1.5-6         proto_0.3-10       
+ [1] Rcpp_0.12.1      magrittr_1.5     MASS_7.3-44      munsell_0.4.2   
+ [5] colorspace_1.2-6 R.cache_0.11.0   stringr_1.0.0    highr_0.5.1     
+ [9] plyr_1.8.3       tools_3.2.2      grid_3.2.2       gtable_0.1.2    
+[13] digest_0.6.8     R.rsp_0.20.0     reshape2_1.4.1   base64enc_0.1-3 
+[17] mime_0.4         labeling_0.3     stringi_1.0-1    scales_0.3.0    
+[21] proto_0.3-10    
 ```
-Total processing time was 1.01 mins.
+Total processing time was 48.52 secs.
 
 
 ### Reproducibility
@@ -1119,12 +1172,12 @@ html <- matrixStats:::benchmark('colMins')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:10:30 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-10-27 11:41:56 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAADFBMVEX9/v0AAP/9/v3//wBEQjoBAAAABHRSTlP//wD//gy7CwAAAGJJREFUOI3N0rESwCAIA9Ag///PXdoiBk0HhmbNO49DMETQCexNCSyFgdlGoO5DYOr9ThLgPosA7osIQP0sHuDOog8UI/ALa988wzdwXJRctf4s+d36YPTJ6aMd8ux3+QO4ABTtB85yDAh9AAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

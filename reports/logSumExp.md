@@ -30,11 +30,13 @@ where
 
 ## Data
 ```r
-> rvector <- function(n, mode = c("logical", "double", "integer"), range = c(-100, +100), naProb = 0) {
+> rvector <- function(n, mode = c("logical", "double", 
++     "integer"), range = c(-100, +100), naProb = 0) {
 +     mode <- match.arg(mode)
 +     if (mode == "logical") {
 +         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }     else {
++     }
++     else {
 +         x <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(x) <- mode
@@ -64,26 +66,27 @@ where
 ```r
 > x <- data[["n=1000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1754114  93.7    2637877 140.9  2637877 140.9
-Vcells 13889754 106.0   42812957 326.7 68120027 519.8
-> stats <- microbenchmark(logSumExp = logSumExp(x), logSumExp_R = logSumExp_R(x), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1686420 90.1    2637877 140.9  2637877 140.9
+Vcells 2588447 19.8    9840803  75.1 46816319 357.2
+> stats <- microbenchmark(logSumExp = logSumExp(x), 
++     logSumExp_R = logSumExp_R(x), unit = "ms")
 ```
 
 _Table: Benchmarking of logSumExp() and logSumExp_R() on n=1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr        |    min|     lq|   mean| median|     uq|    max|
-|:-----------|------:|------:|------:|------:|------:|------:|
-|logSumExp   | 0.0489| 0.0497| 0.0551| 0.0504| 0.0560| 0.0974|
-|logSumExp_R | 0.0693| 0.0708| 0.0784| 0.0716| 0.0791| 0.1574|
+|expr        |      min|       lq|      mean|   median|       uq|      max|
+|:-----------|--------:|--------:|---------:|--------:|--------:|--------:|
+|logSumExp   | 0.056368| 0.056786| 0.0581084| 0.057238| 0.057472| 0.117814|
+|logSumExp_R | 0.104896| 0.106968| 0.1126868| 0.110290| 0.117278| 0.139791|
 
 
-|expr        |   min|    lq|  mean| median|    uq|   max|
-|:-----------|-----:|-----:|-----:|------:|-----:|-----:|
-|logSumExp   | 1.000| 1.000| 1.000|   1.00| 1.000| 1.000|
-|logSumExp_R | 1.417| 1.426| 1.423|   1.42| 1.412| 1.617|
+|expr        |      min|       lq|     mean|   median|       uq|     max|
+|:-----------|--------:|--------:|--------:|--------:|--------:|-------:|
+|logSumExp   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|logSumExp_R | 1.860914| 1.883704| 1.939249| 1.926867| 2.040611| 1.18654|
 _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/logSumExp,n=1000,benchmark.png)
 
@@ -92,26 +95,27 @@ _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=1000 data.  Outliers
 ```r
 > x <- data[["n=10000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1754134  93.7    2637877 140.9  2637877 140.9
-Vcells 13890025 106.0   42812957 326.7 68120027 519.8
-> stats <- microbenchmark(logSumExp = logSumExp(x), logSumExp_R = logSumExp_R(x), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1686440 90.1    2637877 140.9  2637877 140.9
+Vcells 2588718 19.8    7872642  60.1 46816319 357.2
+> stats <- microbenchmark(logSumExp = logSumExp(x), 
++     logSumExp_R = logSumExp_R(x), unit = "ms")
 ```
 
 _Table: Benchmarking of logSumExp() and logSumExp_R() on n=10000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr        |    min|     lq|   mean| median|     uq|    max|
-|:-----------|------:|------:|------:|------:|------:|------:|
-|logSumExp   | 0.4785| 0.4793| 0.5161| 0.4816| 0.4885| 0.7934|
-|logSumExp_R | 0.6560| 0.6610| 0.7260| 0.6648| 0.7997| 1.0228|
+|expr        |      min|        lq|      mean|   median|       uq|      max|
+|:-----------|--------:|---------:|---------:|--------:|--------:|--------:|
+|logSumExp   | 0.507513| 0.5086285| 0.5112964| 0.510510| 0.511658| 0.575305|
+|logSumExp_R | 0.998138| 1.0182585| 1.1015187| 1.134659| 1.153600| 1.207382|
 
 
-|expr        |   min|    lq|  mean| median|    uq|   max|
-|:-----------|-----:|-----:|-----:|------:|-----:|-----:|
-|logSumExp   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|logSumExp_R | 1.371| 1.379| 1.407|  1.381| 1.637| 1.289|
+|expr        |      min|       lq|     mean|   median|      uq|      max|
+|:-----------|--------:|--------:|--------:|--------:|-------:|--------:|
+|logSumExp   | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|logSumExp_R | 1.966724| 2.001969| 2.154364| 2.222599| 2.25463| 2.098682|
 _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/logSumExp,n=10000,benchmark.png)
 
@@ -120,26 +124,27 @@ _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=10000 data.  Outlier
 ```r
 > x <- data[["n=100000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1754146  93.7    2637877 140.9  2637877 140.9
-Vcells 13890033 106.0   42812957 326.7 68120027 519.8
-> stats <- microbenchmark(logSumExp = logSumExp(x), logSumExp_R = logSumExp_R(x), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1686452 90.1    2637877 140.9  2637877 140.9
+Vcells 2588726 19.8    7872642  60.1 46816319 357.2
+> stats <- microbenchmark(logSumExp = logSumExp(x), 
++     logSumExp_R = logSumExp_R(x), unit = "ms")
 ```
 
 _Table: Benchmarking of logSumExp() and logSumExp_R() on n=100000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr        |   min|    lq|  mean| median|    uq|    max|
-|:-----------|-----:|-----:|-----:|------:|-----:|------:|
-|logSumExp   | 4.785| 5.428| 6.241|  6.292| 6.859|  9.988|
-|logSumExp_R | 6.639| 7.613| 8.485|  8.536| 9.023| 13.641|
+|expr        |      min|        lq|      mean|    median|        uq|       max|
+|:-----------|--------:|---------:|---------:|---------:|---------:|---------:|
+|logSumExp   | 4.985855|  5.017047|  5.031565|  5.025967|  5.042575|  5.231034|
+|logSumExp_R | 9.973726| 10.342744| 10.889475| 10.589631| 11.176092| 15.476313|
 
 
-|expr        |   min|    lq| mean| median|    uq|   max|
-|:-----------|-----:|-----:|----:|------:|-----:|-----:|
-|logSumExp   | 1.000| 1.000| 1.00|  1.000| 1.000| 1.000|
-|logSumExp_R | 1.387| 1.403| 1.36|  1.357| 1.315| 1.366|
+|expr        |      min|      lq|     mean|   median|       uq|      max|
+|:-----------|--------:|-------:|--------:|--------:|--------:|--------:|
+|logSumExp   | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|logSumExp_R | 2.000404| 2.06152| 2.164232| 2.106984| 2.216346| 2.958557|
 _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/logSumExp,n=100000,benchmark.png)
 
@@ -148,26 +153,27 @@ _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=100000 data.  Outlie
 ```r
 > x <- data[["n=1000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1754158  93.7    2637877 140.9  2637877 140.9
-Vcells 13890553 106.0   42812957 326.7 68120027 519.8
-> stats <- microbenchmark(logSumExp = logSumExp(x), logSumExp_R = logSumExp_R(x), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1686464 90.1    2637877 140.9  2637877 140.9
+Vcells 2589246 19.8    7872642  60.1 46816319 357.2
+> stats <- microbenchmark(logSumExp = logSumExp(x), 
++     logSumExp_R = logSumExp_R(x), unit = "ms")
 ```
 
 _Table: Benchmarking of logSumExp() and logSumExp_R() on n=1000000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr        |   min|    lq|  mean| median|    uq|    max|
-|:-----------|-----:|-----:|-----:|------:|-----:|------:|
-|logSumExp   | 44.88| 48.65| 53.91|  52.14| 58.00|  81.04|
-|logSumExp_R | 65.27| 72.58| 81.72|  76.92| 84.36| 328.78|
+|expr        |       min|        lq|     mean|    median|        uq|       max|
+|:-----------|---------:|---------:|--------:|---------:|---------:|---------:|
+|logSumExp   |  50.53651|  50.64977|  50.8208|  50.89315|  50.93329|  51.22094|
+|logSumExp_R | 102.02161| 106.47338| 114.1380| 109.02726| 110.32834| 390.29603|
 
 
-|expr        |   min|    lq|  mean| median|    uq|   max|
-|:-----------|-----:|-----:|-----:|------:|-----:|-----:|
-|logSumExp   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|logSumExp_R | 1.454| 1.492| 1.516|  1.475| 1.454| 4.057|
+|expr        |     min|       lq|     mean|   median|       uq|      max|
+|:-----------|-------:|--------:|--------:|--------:|--------:|--------:|
+|logSumExp   | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|logSumExp_R | 2.01877| 2.102149| 2.245892| 2.142278| 2.166134| 7.619853|
 _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/logSumExp,n=1000000,benchmark.png)
 
@@ -176,43 +182,35 @@ _Figure: Benchmarking of logSumExp() and logSumExp_R() on n=1000000 data.  Outli
 
 ### Session information
 ```r
-R Under development (unstable) (2015-02-27 r67909)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 7 x64 (build 7601) Service Pack 1
+R version 3.2.2 Patched (2015-10-26 r69575)
+Platform: x86_64-pc-linux-gnu (64-bit)
 
 locale:
-[1] LC_COLLATE=English_United States.1252 
-[2] LC_CTYPE=English_United States.1252   
-[3] LC_MONETARY=English_United States.1252
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.1252    
+[1] C
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] methods   stats     graphics  grDevices utils     datasets  base     
 
 other attached packages:
-[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
-[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
-[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
+[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
+[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
+[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.11.4           GenomeInfoDb_1.3.13   formatR_1.0.3        
- [4] plyr_1.8.1            base64enc_0.1-3       tools_3.2.0          
- [7] digest_0.6.8          RSQLite_1.0.0         annotate_1.45.2      
-[10] evaluate_0.5.7        gtable_0.1.2          R.cache_0.11.1-9000  
-[13] lattice_0.20-30       DBI_0.3.1             parallel_3.2.0       
-[16] mvtnorm_1.0-2         proto_0.3-10          R.rsp_0.20.0         
-[19] genefilter_1.49.2     stringr_0.6.2         IRanges_2.1.41       
-[22] S4Vectors_0.5.21      stats4_3.2.0          grid_3.2.0           
-[25] Biobase_2.27.2        AnnotationDbi_1.29.17 XML_3.98-1.1         
-[28] survival_2.38-1       multcomp_1.3-9        TH.data_1.0-6        
-[31] reshape2_1.4.1        scales_0.2.4          MASS_7.3-39          
-[34] splines_3.2.0         BiocGenerics_0.13.6   xtable_1.8-0         
-[37] mime_0.2.1            colorspace_1.2-4      labeling_0.3         
-[40] sandwich_2.3-2        munsell_0.4.2         Cairo_1.5-6          
-[43] zoo_1.7-12           
+ [1] Rcpp_0.12.1          plyr_1.8.3           highr_0.5.1         
+ [4] base64enc_0.1-3      tools_3.2.2          digest_0.6.8        
+ [7] annotate_1.48.0      RSQLite_1.0.0        gtable_0.1.2        
+[10] R.cache_0.11.0       DBI_0.3.1            parallel_3.2.2      
+[13] proto_0.3-10         R.rsp_0.20.0         genefilter_1.52.0   
+[16] stringr_1.0.0        S4Vectors_0.8.0      IRanges_2.4.1       
+[19] stats4_3.2.2         grid_3.2.2           Biobase_2.30.0      
+[22] AnnotationDbi_1.32.0 survival_2.38-3      XML_3.98-1.3        
+[25] reshape2_1.4.1       magrittr_1.5         splines_3.2.2       
+[28] scales_0.3.0         MASS_7.3-44          BiocGenerics_0.16.0 
+[31] mime_0.4             colorspace_1.2-6     xtable_1.7-4        
+[34] labeling_0.3         stringi_1.0-1        munsell_0.4.2       
 ```
-Total processing time was 21.52 secs.
+Total processing time was 25.01 secs.
 
 
 ### Reproducibility
@@ -229,12 +227,12 @@ html <- matrixStats:::benchmark('logSumExp')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:28:10 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-10-27 12:02:09 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAADFBMVEX9/v0AAP/9/v3//wBEQjoBAAAABHRSTlP//wD//gy7CwAAAGJJREFUOI3N0rESwCAIA9Ag///PXdoiBk0HhmbNO49DMETQCexNCSyFgdlGoO5DYOr9ThLgPosA7osIQP0sHuDOog8UI/ALa988wzdwXJRctf4s+d36YPTJ6aMd8ux3+QO4ABTtB85yDAh9AAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

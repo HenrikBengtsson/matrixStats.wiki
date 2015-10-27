@@ -37,8 +37,8 @@ where `rmatrices()` is defined in the Appendix.
 ```r
 > X <- data[["10x10"]]
 > dim <- dim(X)
-> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), odd = seq(from = 1, to = prod(dim), 
-+     by = 2L))
+> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), 
++     odd = seq(from = 1, to = prod(dim), by = 2))
 > str(idxsList)
 List of 3
  $ all-by-NULL: NULL
@@ -50,26 +50,27 @@ List of 3
 #### Index set 'all-by-NULL'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+all-by-NULL data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.0077| 0.0129| 0.0160| 0.0146| 0.0166| 0.0658|
-|indexByRow_R1 | 0.0077| 0.0142| 0.0177| 0.0156| 0.0177| 0.0893|
-|indexByRow_R2 | 0.0077| 0.0142| 0.0188| 0.0156| 0.0185| 0.1921|
+|   |expr          |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |indexByRow    | 0.012905| 0.0135100| 0.0141776| 0.0137800| 0.014000| 0.053622|
+|3  |indexByRow_R2 | 0.015498| 0.0160535| 0.0165662| 0.0164165| 0.016866| 0.023055|
+|2  |indexByRow_R1 | 0.015729| 0.0161520| 0.0169293| 0.0165760| 0.016959| 0.041708|
 
 
-|expr          | min|    lq|  mean| median|    uq|   max|
-|:-------------|---:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    |   1| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 |   1| 1.104| 1.106|  1.066| 1.070| 1.357|
-|indexByRow_R2 |   1| 1.104| 1.171|  1.066| 1.116| 2.918|
+|   |expr          |     min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------|-------:|--------:|--------:|--------:|--------:|---------:|
+|1  |indexByRow    | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |indexByRow_R2 | 1.20093| 1.188268| 1.168479| 1.191328| 1.204714| 0.4299541|
+|2  |indexByRow_R1 | 1.21883| 1.195559| 1.194089| 1.202903| 1.211357| 0.7778151|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x10,all-by-NULL,benchmark.png)
 
@@ -77,26 +78,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'all'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+all data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.0127| 0.0152| 0.0227| 0.0177| 0.0204| 0.2976|
-|indexByRow_R1 | 0.0162| 0.0181| 0.0260| 0.0198| 0.0239| 0.2125|
-|indexByRow_R2 | 0.0169| 0.0196| 0.0250| 0.0208| 0.0277| 0.0781|
+|expr          |      min|        lq|      mean|    median|       uq|      max|
+|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|indexByRow    | 0.015550| 0.0163950| 0.0172011| 0.0167960| 0.017203| 0.055708|
+|indexByRow_R1 | 0.019639| 0.0205100| 0.0213436| 0.0209940| 0.021754| 0.043641|
+|indexByRow_R2 | 0.029695| 0.0310305| 0.0316688| 0.0314245| 0.031875| 0.045407|
 
 
-|expr          |   min|    lq|  mean| median|    uq|    max|
-|:-------------|-----:|-----:|-----:|------:|-----:|------:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|indexByRow_R1 | 1.273| 1.190| 1.149|  1.119| 1.170| 0.7141|
-|indexByRow_R2 | 1.333| 1.291| 1.102|  1.174| 1.359| 0.2626|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|indexByRow_R1 | 1.262958| 1.250991| 1.240825| 1.249940| 1.264547| 0.7833884|
+|indexByRow_R2 | 1.909646| 1.892681| 1.841090| 1.870951| 1.852874| 0.8150894|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x10,all,benchmark.png)
 
@@ -104,26 +106,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'odd'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+odd data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |    min|     lq|   mean| median|     uq|    max|
-|:--|:-------------|------:|------:|------:|------:|------:|------:|
-|3  |indexByRow_R2 | 0.0119| 0.0141| 0.0174| 0.0158| 0.0175| 0.0404|
-|1  |indexByRow    | 0.0131| 0.0156| 0.0195| 0.0181| 0.0200| 0.1143|
-|2  |indexByRow_R1 | 0.0158| 0.0185| 0.0227| 0.0204| 0.0227| 0.0624|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |indexByRow    | 0.014713| 0.0158915| 0.0167561| 0.0163000| 0.0166990| 0.056887|
+|3  |indexByRow_R2 | 0.019939| 0.0208865| 0.0217443| 0.0213305| 0.0216975| 0.046443|
+|2  |indexByRow_R1 | 0.019653| 0.0208165| 0.0215667| 0.0213920| 0.0221150| 0.032359|
 
 
-|   |expr          |   min|    lq|  mean| median|    uq|   max|
-|:--|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|3  |indexByRow_R2 | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |indexByRow    | 1.097| 1.110| 1.120|  1.146| 1.143| 2.829|
-|2  |indexByRow_R1 | 1.323| 1.315| 1.302|  1.293| 1.297| 1.543|
+|   |expr          |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |indexByRow_R2 | 1.355196| 1.314319| 1.297696| 1.308620| 1.299329| 0.8164080|
+|2  |indexByRow_R1 | 1.335757| 1.309914| 1.287095| 1.312393| 1.324331| 0.5688294|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x10,odd,benchmark.png)
 
@@ -134,8 +137,8 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 ```r
 > X <- data[["100x100"]]
 > dim <- dim(X)
-> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), odd = seq(from = 1, to = prod(dim), 
-+     by = 2L))
+> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), 
++     odd = seq(from = 1, to = prod(dim), by = 2))
 > str(idxsList)
 List of 3
  $ all-by-NULL: NULL
@@ -147,26 +150,27 @@ List of 3
 #### Index set 'all-by-NULL'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+all-by-NULL data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |    min|     lq|   mean| median|     uq|    max|
-|:--|:-------------|------:|------:|------:|------:|------:|------:|
-|1  |indexByRow    | 0.0177| 0.0219| 0.0302| 0.0266| 0.0341| 0.0720|
-|3  |indexByRow_R2 | 0.1170| 0.1190| 0.1393| 0.1205| 0.1336| 0.3033|
-|2  |indexByRow_R1 | 0.1170| 0.1193| 0.1433| 0.1216| 0.1447| 0.2956|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |indexByRow    | 0.092193| 0.0989165| 0.1085408| 0.1008065| 0.1241185| 0.139912|
+|3  |indexByRow_R2 | 0.201469| 0.2052095| 0.2239435| 0.2073430| 0.2513525| 0.291649|
+|2  |indexByRow_R1 | 0.201144| 0.2082765| 0.2264954| 0.2109230| 0.2657220| 0.278011|
 
 
-|   |expr          |   min|    lq|  mean| median|    uq|   max|
-|:--|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|1  |indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|3  |indexByRow_R2 | 6.608| 5.421| 4.620|  4.536| 3.921| 4.214|
-|2  |indexByRow_R1 | 6.608| 5.438| 4.753|  4.580| 4.248| 4.107|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |indexByRow_R2 | 2.185296| 2.074573| 2.063220| 2.056842| 2.025101| 2.084517|
+|2  |indexByRow_R1 | 2.181771| 2.105579| 2.086731| 2.092355| 2.140873| 1.987042|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x100,all-by-NULL,benchmark.png)
 
@@ -174,26 +178,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'all'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+all data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.1109| 0.1709| 0.1917| 0.1967| 0.2233| 0.3022|
-|indexByRow_R1 | 0.1728| 0.2695| 0.2836| 0.2947| 0.3162| 0.4465|
-|indexByRow_R2 | 0.5801| 0.7709| 0.8210| 0.8038| 0.9216| 1.2592|
+|expr          |      min|        lq|      mean|    median|        uq|      max|
+|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|indexByRow    | 0.307011| 0.3095240| 0.3202099| 0.3117095| 0.3358010| 0.364654|
+|indexByRow_R1 | 0.410163| 0.4220565| 0.5061191| 0.4415900| 0.5099845| 4.918668|
+|indexByRow_R2 | 1.749518| 1.7652825| 1.8526038| 1.7880105| 1.9771630| 2.055288|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 1.559| 1.577| 1.479|  1.498| 1.416| 1.478|
-|indexByRow_R2 | 5.233| 4.510| 4.282|  4.086| 4.128| 4.167|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|indexByRow_R1 | 1.335988| 1.363566| 1.580585| 1.416672| 1.518711| 13.488589|
+|indexByRow_R2 | 5.698551| 5.703217| 5.785592| 5.736144| 5.887901|  5.636269|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x100,all,benchmark.png)
 
@@ -201,26 +206,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'odd'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+odd data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.1186| 0.1247| 0.1445| 0.1324| 0.1625| 0.2148|
-|indexByRow_R1 | 0.2729| 0.2899| 0.3031| 0.2968| 0.3105| 0.4658|
-|indexByRow_R2 | 0.3565| 0.3830| 0.3861| 0.3863| 0.3915| 0.4123|
+|expr          |      min|        lq|      mean|    median|        uq|      max|
+|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|indexByRow    | 0.217472| 0.2201185| 0.2331401| 0.2230445| 0.2475345| 0.267551|
+|indexByRow_R1 | 0.420752| 0.4293785| 0.4794924| 0.5113615| 0.5196910| 0.532569|
+|indexByRow_R2 | 0.853541| 0.8674930| 1.0025553| 0.9045710| 0.9840630| 8.451378|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 2.302| 2.324| 2.098|  2.241| 1.911| 2.168|
-|indexByRow_R2 | 3.006| 3.071| 2.672|  2.917| 2.410| 1.919|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|indexByRow_R1 | 1.934741| 1.950670| 2.056671| 2.292643| 2.099469|  1.990533|
+|indexByRow_R2 | 3.924832| 3.941027| 4.300227| 4.055563| 3.975458| 31.587914|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x100,odd,benchmark.png)
 
@@ -231,8 +237,8 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 ```r
 > X <- data[["1000x10"]]
 > dim <- dim(X)
-> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), odd = seq(from = 1, to = prod(dim), 
-+     by = 2L))
+> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), 
++     odd = seq(from = 1, to = prod(dim), by = 2))
 > str(idxsList)
 List of 3
  $ all-by-NULL: NULL
@@ -244,26 +250,27 @@ List of 3
 #### Index set 'all-by-NULL'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+all-by-NULL data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.0304| 0.0339| 0.0389| 0.0364| 0.0400| 0.0858|
-|indexByRow_R1 | 0.1971| 0.1998| 0.2050| 0.2009| 0.2092| 0.2983|
-|indexByRow_R2 | 0.1963| 0.1990| 0.2050| 0.2009| 0.2102| 0.2776|
+|   |expr          |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |indexByRow    | 0.085760| 0.0966050| 0.1102091| 0.1145890| 0.124034| 0.150924|
+|3  |indexByRow_R2 | 0.194501| 0.2095855| 0.2393061| 0.2500740| 0.270031| 0.291381|
+|2  |indexByRow_R1 | 0.200553| 0.2110055| 0.2471843| 0.2680225| 0.270961| 0.304346|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 6.481| 5.898| 5.266|  5.524| 5.226| 3.475|
-|indexByRow_R2 | 6.455| 5.875| 5.264|  5.524| 5.250| 3.233|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |indexByRow_R2 | 2.267969| 2.169510| 2.171383| 2.182356| 2.177072| 1.930647|
+|2  |indexByRow_R1 | 2.338538| 2.184209| 2.242866| 2.338990| 2.184570| 2.016551|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x10,all-by-NULL,benchmark.png)
 
@@ -271,26 +278,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'all'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+all data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.1113| 0.1134| 0.1480| 0.1247| 0.1719| 0.2645|
-|indexByRow_R1 | 0.1721| 0.1763| 0.2246| 0.1825| 0.2951| 0.3892|
-|indexByRow_R2 | 0.5582| 0.5618| 0.6793| 0.5655| 0.8486| 1.0155|
+|expr          |      min|        lq|      mean|   median|        uq|      max|
+|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|indexByRow    | 0.307571| 0.3102205| 0.3221315| 0.313068| 0.3371335| 0.359321|
+|indexByRow_R1 | 0.410599| 0.4222980| 0.4530750| 0.429186| 0.5090790| 0.523481|
+|indexByRow_R2 | 1.755951| 1.7705650| 1.9139067| 1.816389| 1.9795235| 6.441705|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 1.547| 1.555| 1.518|  1.463| 1.717| 1.472|
-|indexByRow_R2 | 5.017| 4.956| 4.590|  4.534| 4.937| 3.840|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|indexByRow_R1 | 1.334973| 1.361283| 1.406491| 1.370903| 1.510022|  1.456862|
+|indexByRow_R2 | 5.709092| 5.707440| 5.941383| 5.801899| 5.871631| 17.927438|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x10,all,benchmark.png)
 
@@ -298,26 +306,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'odd'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+odd data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.1213| 0.1292| 0.1425| 0.1355| 0.1538| 0.2144|
-|indexByRow_R1 | 0.2656| 0.2904| 0.3008| 0.3001| 0.3091| 0.3399|
-|indexByRow_R2 | 0.3611| 0.3828| 0.3956| 0.3942| 0.4042| 0.4797|
+|expr          |      min|        lq|      mean|    median|        uq|      max|
+|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|indexByRow    | 0.217754| 0.2204835| 0.2345017| 0.2266360| 0.2480445| 0.266124|
+|indexByRow_R1 | 0.409865| 0.4310285| 0.5507582| 0.5082565| 0.5185735| 8.060093|
+|indexByRow_R2 | 0.857730| 0.8652820| 0.9256463| 0.9637950| 0.9739330| 1.021915|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 2.191| 2.249| 2.111|  2.215| 2.010| 1.585|
-|indexByRow_R2 | 2.978| 2.964| 2.777|  2.909| 2.628| 2.237|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|indexByRow_R1 | 1.882239| 1.954924| 2.348632| 2.242612| 2.090647| 30.286983|
+|indexByRow_R2 | 3.938986| 3.924475| 3.947290| 4.252612| 3.926445|  3.839996|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x10,odd,benchmark.png)
 
@@ -328,8 +337,8 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 ```r
 > X <- data[["10x1000"]]
 > dim <- dim(X)
-> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), odd = seq(from = 1, to = prod(dim), 
-+     by = 2L))
+> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), 
++     odd = seq(from = 1, to = prod(dim), by = 2))
 > str(idxsList)
 List of 3
  $ all-by-NULL: NULL
@@ -341,26 +350,27 @@ List of 3
 #### Index set 'all-by-NULL'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+all-by-NULL data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.0289| 0.0323| 0.0396| 0.0364| 0.0395| 0.1297|
-|indexByRow_R1 | 0.1790| 0.1840| 0.1994| 0.2027| 0.2073| 0.2518|
-|indexByRow_R2 | 0.1763| 0.1829| 0.1988| 0.2029| 0.2092| 0.2264|
+|expr          |      min|        lq|      mean|    median|        uq|      max|
+|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|indexByRow    | 0.093342| 0.1001440| 0.1152223| 0.1224765| 0.1268250| 0.140523|
+|indexByRow_R1 | 0.207409| 0.2102180| 0.2419634| 0.2631090| 0.2697970| 0.291834|
+|indexByRow_R2 | 0.204833| 0.2084755| 0.2432717| 0.2673355| 0.2707615| 0.280605|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 6.200| 5.690| 5.041|  5.571| 5.253| 1.941|
-|indexByRow_R2 | 6.106| 5.655| 5.026|  5.577| 5.302| 1.745|
+|expr          |      min|       lq|     mean|   median|       uq|      max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|indexByRow_R1 | 2.222033| 2.099157| 2.099970| 2.148241| 2.127317| 2.076770|
+|indexByRow_R2 | 2.194435| 2.081757| 2.111325| 2.182749| 2.134922| 1.996862|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x1000,all-by-NULL,benchmark.png)
 
@@ -368,26 +378,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'all'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+all data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.1744| 0.2044| 0.2352| 0.2331| 0.2510| 0.4004|
-|indexByRow_R1 | 0.2425| 0.3078| 0.3294| 0.3259| 0.3455| 0.4877|
-|indexByRow_R2 | 0.8126| 0.9245| 0.9443| 0.9374| 0.9607| 1.1129|
+|expr          |      min|        lq|      mean|   median|        uq|      max|
+|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|indexByRow    | 0.307295| 0.3092105| 0.3192560| 0.311293| 0.3351675| 0.354473|
+|indexByRow_R1 | 0.409683| 0.4236450| 0.4617746| 0.427561| 0.5117275| 0.528436|
+|indexByRow_R2 | 1.733620| 1.7441350| 1.8765319| 1.754121| 1.9629365| 6.500164|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 1.391| 1.506| 1.401|  1.398| 1.377| 1.218|
-|indexByRow_R2 | 4.660| 4.523| 4.015|  4.021| 3.827| 2.780|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|indexByRow_R1 | 1.333191| 1.370086| 1.446409| 1.373500| 1.526781|  1.490765|
+|indexByRow_R2 | 5.641550| 5.640607| 5.877829| 5.634952| 5.856584| 18.337543|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x1000,all,benchmark.png)
 
@@ -395,26 +406,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'odd'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+odd data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|    max|
-|:-------------|------:|------:|------:|------:|------:|------:|
-|indexByRow    | 0.0755| 0.0824| 0.1198| 0.1268| 0.1411| 0.2017|
-|indexByRow_R1 | 0.1775| 0.1882| 0.2555| 0.2808| 0.3026| 0.3857|
-|indexByRow_R2 | 0.2776| 0.2860| 0.3788| 0.4107| 0.4473| 0.5131|
+|expr          |      min|        lq|      mean|    median|        uq|      max|
+|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|indexByRow    | 0.217842| 0.2211190| 0.2373126| 0.2441335| 0.2487930| 0.269613|
+|indexByRow_R1 | 0.418499| 0.4317630| 0.4741606| 0.4479300| 0.5174380| 0.537270|
+|indexByRow_R2 | 0.841024| 0.8505335| 0.9580651| 0.9490745| 0.9674495| 5.454079|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 2.352| 2.285| 2.133|  2.214| 2.145| 1.912|
-|indexByRow_R2 | 3.679| 3.472| 3.162|  3.238| 3.171| 2.544|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|indexByRow_R1 | 1.921113| 1.952627| 1.998043| 1.834775| 2.079793|  1.992745|
+|indexByRow_R2 | 3.860706| 3.846497| 4.037145| 3.887523| 3.888572| 20.229288|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x1000,odd,benchmark.png)
 
@@ -425,8 +437,8 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 ```r
 > X <- data[["100x1000"]]
 > dim <- dim(X)
-> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), odd = seq(from = 1, to = prod(dim), 
-+     by = 2L))
+> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), 
++     odd = seq(from = 1, to = prod(dim), by = 2))
 > str(idxsList)
 List of 3
  $ all-by-NULL: NULL
@@ -438,26 +450,27 @@ List of 3
 #### Index set 'all-by-NULL'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+all-by-NULL data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|     max|
-|:-------------|------:|------:|------:|------:|------:|-------:|
-|indexByRow    | 0.1163| 0.2215| 0.2909| 0.2593| 0.3642|  0.5532|
-|indexByRow_R1 | 1.1275| 1.4767| 1.8302| 1.7702| 2.1219|  2.6523|
-|indexByRow_R2 | 1.1271| 1.6638| 2.0902| 1.8353| 2.2481| 21.8200|
+|expr          |      min|       lq|      mean|    median|       uq|       max|
+|:-------------|--------:|--------:|---------:|---------:|--------:|---------:|
+|indexByRow    | 0.856274| 0.881796| 0.9171356| 0.8897315| 0.907364|  1.192551|
+|indexByRow_R1 | 1.935460| 2.005286| 2.2937016| 2.0115375| 2.073892| 10.363293|
+|indexByRow_R2 | 1.992812| 2.009631| 2.3876211| 2.0163150| 2.071406|  6.695911|
 
 
-|expr          |   min|    lq|  mean| median|    uq|    max|
-|:-------------|-----:|-----:|-----:|------:|-----:|------:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|indexByRow_R1 | 9.699| 6.665| 6.292|  6.828| 5.827|  4.795|
-|indexByRow_R2 | 9.695| 7.510| 7.185|  7.079| 6.173| 39.445|
+|expr          |      min|       lq|     mean|   median|       uq|      max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|indexByRow_R1 | 2.260328| 2.274093| 2.500940| 2.260837| 2.285623| 8.690021|
+|indexByRow_R2 | 2.327306| 2.279020| 2.603346| 2.266206| 2.282883| 5.614780|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x1000,all-by-NULL,benchmark.png)
 
@@ -465,26 +478,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'all'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+all data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |   min|    lq|  mean| median|     uq|    max|
-|:-------------|-----:|-----:|-----:|------:|------:|------:|
-|indexByRow    | 1.068| 1.648| 1.889|  1.843|  2.053|  3.886|
-|indexByRow_R1 | 1.779| 2.751| 3.454|  3.054|  3.545| 27.781|
-|indexByRow_R2 | 6.295| 7.829| 9.726|  9.376| 10.414| 32.519|
+|expr          |       min|        lq|      mean|    median|        uq|       max|
+|:-------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|indexByRow    |  3.002779|  3.074432|  3.223426|  3.093390|  3.113274|  7.411431|
+|indexByRow_R1 |  4.121906|  4.152014|  4.528878|  4.165123|  4.204694|  8.784172|
+|indexByRow_R2 | 17.446366| 17.504229| 18.143675| 17.566627| 17.802438| 22.709923|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 1.666| 1.669| 1.828|  1.657| 1.727| 7.149|
-|indexByRow_R2 | 5.896| 4.751| 5.149|  5.088| 5.074| 8.368|
+|expr          |      min|       lq|     mean|   median|       uq|      max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|indexByRow_R1 | 1.372697| 1.350498| 1.404989| 1.346459| 1.350570| 1.185219|
+|indexByRow_R2 | 5.810073| 5.693485| 5.628692| 5.678762| 5.718238| 3.064175|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x1000,all,benchmark.png)
 
@@ -492,26 +506,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'odd'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+odd data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |   min|    lq|  mean| median|    uq|    max|
-|:-------------|-----:|-----:|-----:|------:|-----:|------:|
-|indexByRow    | 1.090| 1.200| 1.361|  1.272| 1.361|  3.706|
-|indexByRow_R1 | 2.753| 3.014| 4.098|  3.236| 3.683| 35.035|
-|indexByRow_R2 | 3.332| 4.046| 4.641|  4.257| 4.728| 18.979|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 2.085418| 2.110145| 2.239433| 2.127625| 2.153741|  6.471555|
+|indexByRow_R1 | 4.150584| 4.189329| 4.447737| 4.200309| 4.238561|  8.679396|
+|indexByRow_R2 | 8.403746| 8.425937| 8.873121| 8.443464| 8.562314| 13.754624|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 2.526| 2.511| 3.011|  2.544| 2.706| 9.453|
-|indexByRow_R2 | 3.057| 3.372| 3.410|  3.346| 3.475| 5.121|
+|expr          |      min|       lq|     mean|   median|       uq|      max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|indexByRow_R1 | 1.990289| 1.985327| 1.986100| 1.974177| 1.968000| 1.341161|
+|indexByRow_R2 | 4.029766| 3.993060| 3.962219| 3.968493| 3.975555| 2.125397|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x1000,odd,benchmark.png)
 
@@ -522,8 +537,8 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 ```r
 > X <- data[["1000x100"]]
 > dim <- dim(X)
-> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), odd = seq(from = 1, to = prod(dim), 
-+     by = 2L))
+> idxsList <- list(`all-by-NULL` = NULL, all = seq_len(prod(dim)), 
++     odd = seq(from = 1, to = prod(dim), by = 2))
 > str(idxsList)
 List of 3
  $ all-by-NULL: NULL
@@ -535,26 +550,27 @@ List of 3
 #### Index set 'all-by-NULL'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+all-by-NULL data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |    min|     lq|   mean| median|     uq|   max|
-|:-------------|------:|------:|------:|------:|------:|-----:|
-|indexByRow    | 0.1859| 0.2385| 0.3671| 0.2514| 0.4054|  6.04|
-|indexByRow_R1 | 1.6580| 2.0123| 2.3841| 2.1594| 2.6747|  7.32|
-|indexByRow_R2 | 1.6796| 2.0021| 2.5473| 2.2491| 2.6683| 19.24|
+|   |expr          |      min|        lq|      mean|   median|       uq|        max|
+|:--|:-------------|--------:|---------:|---------:|--------:|--------:|----------:|
+|1  |indexByRow    | 0.724227| 0.8704325| 0.8814953| 0.884311| 0.890464|   0.932780|
+|3  |indexByRow_R2 | 2.045786| 2.1410360| 5.1456749| 2.145105| 2.150447| 282.359198|
+|2  |indexByRow_R1 | 2.054916| 2.1115210| 2.3052320| 2.148048| 2.156042|   6.513098|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 8.917| 8.438| 6.495|  8.590| 6.598| 1.212|
-|indexByRow_R2 | 9.033| 8.395| 6.940|  8.947| 6.583| 3.185|
+|   |expr          |      min|       lq|     mean|   median|       uq|        max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|----------:|
+|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   1.000000|
+|3  |indexByRow_R2 | 2.824786| 2.459738| 5.837439| 2.425736| 2.414974| 302.707174|
+|2  |indexByRow_R1 | 2.837392| 2.425830| 2.615138| 2.429063| 2.421257|   6.982459|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x100,all-by-NULL,benchmark.png)
 
@@ -562,26 +578,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'all'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+all data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |   min|    lq|  mean| median|    uq|    max|
-|:-------------|-----:|-----:|-----:|------:|-----:|------:|
-|indexByRow    | 1.134| 1.643| 1.776|  1.712| 1.874|  5.208|
-|indexByRow_R1 | 1.987| 2.814| 3.138|  3.008| 3.412|  8.191|
-|indexByRow_R2 | 6.961| 8.099| 9.872|  8.717| 9.719| 45.456|
+|expr          |       min|        lq|      mean|    median|        uq|       max|
+|:-------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|indexByRow    |  3.003412|  3.076392|  3.135391|  3.089837|  3.108763|  7.391038|
+|indexByRow_R1 |  4.189486|  4.235952|  4.670323|  4.293029|  4.313589|  8.792910|
+|indexByRow_R2 | 17.473176| 17.513018| 18.352176| 17.590276| 17.898260| 22.466005|
 
 
-|expr          |   min|    lq|  mean| median|    uq|   max|
-|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|indexByRow_R1 | 1.752| 1.713| 1.766|  1.758| 1.820| 1.573|
-|indexByRow_R2 | 6.138| 4.930| 5.557|  5.093| 5.186| 8.727|
+|expr          |      min|       lq|     mean|   median|       uq|      max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|indexByRow_R1 | 1.394909| 1.376922| 1.489551| 1.389403| 1.387558| 1.189672|
+|indexByRow_R2 | 5.817775| 5.692712| 5.853234| 5.692947| 5.757358| 3.039628|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x100,all,benchmark.png)
 
@@ -589,26 +606,27 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 #### Index set 'odd'
 
 ```r
-> stats <- microbenchmark(indexByRow = indexByRow(dim, idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, 
-+     idxs = idxs), indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
+> stats <- microbenchmark(indexByRow = indexByRow(dim, 
++     idxs = idxs), indexByRow_R1 = indexByRow_R1(dim, idxs = idxs), 
++     indexByRow_R2 = indexByRow_R2(dim, idxs = idxs), unit = "ms")
 ```
 
 _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+odd data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr          |   min|    lq|  mean| median|    uq|    max|
-|:-------------|-----:|-----:|-----:|------:|-----:|------:|
-|indexByRow    | 0.681| 1.115| 1.372|  1.214| 1.296| 17.532|
-|indexByRow_R1 | 1.797| 2.836| 2.982|  2.972| 3.187|  6.456|
-|indexByRow_R2 | 2.896| 3.826| 4.104|  4.007| 4.485|  7.450|
+|expr          |      min|       lq|     mean|   median|       uq|       max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|indexByRow    | 2.081257| 2.098391| 2.127617| 2.125488| 2.136890|  2.424506|
+|indexByRow_R1 | 4.218611| 4.318849| 4.674734| 4.329720| 4.355664|  9.025237|
+|indexByRow_R2 | 8.409065| 8.450909| 8.798582| 8.484042| 8.570533| 13.900756|
 
 
-|expr          |   min|    lq|  mean| median|    uq|    max|
-|:-------------|-----:|-----:|-----:|------:|-----:|------:|
-|indexByRow    | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|indexByRow_R1 | 2.639| 2.545| 2.174|  2.448| 2.459| 0.3683|
-|indexByRow_R2 | 4.253| 3.433| 2.992|  3.300| 3.461| 0.4250|
+|expr          |      min|       lq|     mean|   median|       uq|      max|
+|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|indexByRow_R1 | 2.026953| 2.058172| 2.197169| 2.037047| 2.038320| 3.722506|
+|indexByRow_R2 | 4.040378| 4.027328| 4.135416| 3.991574| 4.010752| 5.733439|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x100,odd,benchmark.png)
 
@@ -618,43 +636,35 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 
 ### Session information
 ```r
-R Under development (unstable) (2015-02-27 r67909)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 7 x64 (build 7601) Service Pack 1
+R version 3.2.2 Patched (2015-10-26 r69575)
+Platform: x86_64-pc-linux-gnu (64-bit)
 
 locale:
-[1] LC_COLLATE=English_United States.1252 
-[2] LC_CTYPE=English_United States.1252   
-[3] LC_MONETARY=English_United States.1252
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.1252    
+[1] C
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] methods   stats     graphics  grDevices utils     datasets  base     
 
 other attached packages:
-[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
-[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
-[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
+[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
+[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
+[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.11.4           GenomeInfoDb_1.3.13   formatR_1.0.3        
- [4] plyr_1.8.1            base64enc_0.1-3       tools_3.2.0          
- [7] digest_0.6.8          RSQLite_1.0.0         annotate_1.45.2      
-[10] evaluate_0.5.7        gtable_0.1.2          R.cache_0.11.1-9000  
-[13] lattice_0.20-30       DBI_0.3.1             parallel_3.2.0       
-[16] mvtnorm_1.0-2         proto_0.3-10          R.rsp_0.20.0         
-[19] genefilter_1.49.2     stringr_0.6.2         IRanges_2.1.41       
-[22] S4Vectors_0.5.21      stats4_3.2.0          grid_3.2.0           
-[25] Biobase_2.27.2        AnnotationDbi_1.29.17 XML_3.98-1.1         
-[28] survival_2.38-1       multcomp_1.3-9        TH.data_1.0-6        
-[31] reshape2_1.4.1        scales_0.2.4          MASS_7.3-39          
-[34] splines_3.2.0         BiocGenerics_0.13.6   xtable_1.8-0         
-[37] mime_0.2.1            colorspace_1.2-4      labeling_0.3         
-[40] sandwich_2.3-2        munsell_0.4.2         Cairo_1.5-6          
-[43] zoo_1.7-12           
+ [1] Rcpp_0.12.1          plyr_1.8.3           highr_0.5.1         
+ [4] base64enc_0.1-3      tools_3.2.2          digest_0.6.8        
+ [7] annotate_1.48.0      RSQLite_1.0.0        gtable_0.1.2        
+[10] R.cache_0.11.0       DBI_0.3.1            parallel_3.2.2      
+[13] proto_0.3-10         R.rsp_0.20.0         genefilter_1.52.0   
+[16] stringr_1.0.0        S4Vectors_0.8.0      IRanges_2.4.1       
+[19] stats4_3.2.2         grid_3.2.2           Biobase_2.30.0      
+[22] AnnotationDbi_1.32.0 survival_2.38-3      XML_3.98-1.3        
+[25] reshape2_1.4.1       magrittr_1.5         splines_3.2.2       
+[28] scales_0.3.0         MASS_7.3-44          BiocGenerics_0.16.0 
+[31] mime_0.4             colorspace_1.2-6     xtable_1.7-4        
+[34] labeling_0.3         stringi_1.0-1        munsell_0.4.2       
 ```
-Total processing time was 33.31 secs.
+Total processing time was 29.82 secs.
 
 
 ### Reproducibility
@@ -671,12 +681,12 @@ html <- matrixStats:::benchmark('indexByRow')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:27:44 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-10-27 12:01:41 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAADFBMVEX9/v0AAP/9/v3//wBEQjoBAAAABHRSTlP//wD//gy7CwAAAGJJREFUOI3N0rESwCAIA9Ag///PXdoiBk0HhmbNO49DMETQCexNCSyFgdlGoO5DYOr9ThLgPosA7osIQP0sHuDOog8UI/ALa988wzdwXJRctf4s+d36YPTJ6aMd8ux3+QO4ABTtB85yDAh9AAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 
@@ -685,7 +695,7 @@ Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:27:44 (-0800 UTC). Pow
 ```r
 > indexByRow_R1 <- function(dim, idxs = NULL, ...) {
 +     n <- prod(dim)
-+     x <- matrix(seq_len(n), nrow = dim[2L], ncol = dim[1L], byrow = TRUE)
++     x <- matrix(seq_len(n), nrow = dim[2], ncol = dim[1], byrow = TRUE)
 +     if (!is.null(idxs)) 
 +         x <- x[idxs]
 +     as.vector(x)
@@ -695,27 +705,31 @@ Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:27:44 (-0800 UTC). Pow
 > indexByRow_R2 <- function(dim, idxs = NULL, ...) {
 +     n <- prod(dim)
 +     if (is.null(idxs)) {
-+         x <- matrix(seq_len(n), nrow = dim[2L], ncol = dim[1L], byrow = TRUE)
++         x <- matrix(seq_len(n), nrow = dim[2], ncol = dim[1], 
++             byrow = TRUE)
 +         as.vector(x)
-+     }     else {
++     }
++     else {
 +         idxs <- idxs - 1
-+         cols <- idxs%/%dim[2L]
-+         rows <- idxs%%dim[2L]
-+         cols + dim[1L] * rows + 1L
++         cols <- idxs%/%dim[2]
++         rows <- idxs%%dim[2]
++         cols + dim[1] * rows + 1
 +     }
 + }
 ```
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
-+     +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", 
++     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
 +         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }     else if (mode == "index") {
++     }
++     else if (mode == "index") {
 +         X <- seq_len(n)
 +         mode <- "integer"
-+     }     else {
++     }
++     else {
 +         X <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(X) <- mode
@@ -727,13 +741,18 @@ Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:27:44 (-0800 UTC). Pow
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
++         ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
++         ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
++         ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
++         ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
++         collapse = "x"))
 +     data
 + }
 ```
