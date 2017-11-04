@@ -2,8 +2,6 @@
 
 List of benchmark report for some of the functions available in the [matrixStats] package.
 
-* [allocMatrix()](allocMatrix)
-* [allocVector()](allocVector)
 * [anyMissing()](anyMissing)
 * [anyMissing_subset()](anyMissing_subset)
 * [binCounts()](binCounts)
@@ -69,16 +67,12 @@ List of benchmark report for some of the functions available in the [matrixStats
 * [product_subset()](product_subset)
 * [sum2()](sum2)
 * [sum2_subset()](sum2_subset)
-* [t_tx_OP_y()](t_tx_OP_y)
-* [t_tx_OP_y_subset()](t_tx_OP_y_subset)
 * [varDiff()](varDiff)
 * [varDiff_subset()](varDiff_subset)
 * [weightedMean()](weightedMean)
 * [weightedMean_subset()](weightedMean_subset)
 * [weightedMedian()](weightedMedian)
 * [weightedMedian_subset()](weightedMedian_subset)
-* [x_OP_y()](x_OP_y)
-* [x_OP_y_subset()](x_OP_y_subset)
 
 
 ## Appendix
