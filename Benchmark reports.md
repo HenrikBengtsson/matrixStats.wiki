@@ -82,3 +82,6 @@ path <- system.file("benchmarking", package = "matrixStats")
 R.rsp::rfile("index.md.rsp", path = path)
 ```
 _Note: Each of the above reports takes up to several minutes to complete._
+
+
+[matrixStats]: http://cran.r-project.org/package=matrixStats
