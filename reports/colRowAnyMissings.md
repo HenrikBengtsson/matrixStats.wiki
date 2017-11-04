@@ -37,41 +37,34 @@ and
 
 ### Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", 
-+     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
++     +100), na_prob = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
-+         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }
-+     else if (mode == "index") {
-+         X <- seq_len(n)
++         x <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
++     }     else if (mode == "index") {
++         x <- seq_len(n)
 +         mode <- "integer"
++     }     else {
++         x <- runif(n, min = range[1], max = range[2])
 +     }
-+     else {
-+         X <- runif(n, min = range[1], max = range[2])
-+     }
-+     storage.mode(X) <- mode
-+     if (naProb > 0) 
-+         X[sample(n, size = naProb * n)] <- NA
-+     dim(X) <- c(nrow, ncol)
-+     X
++     storage.mode(x) <- mode
++     if (na_prob > 0) 
++         x[sample(n, size = na_prob * n)] <- NA
++     dim(x) <- c(nrow, ncol)
++     x
 + }
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
-+         ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
-+         ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
-+         ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
-+         ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
-+         collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = mode)
@@ -85,54 +78,52 @@ and
 ```r
 > X <- data[["10x10"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 610685 32.7    1168576 62.5  1168576  62.5
-Vcells 822491  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1540569 82.3    2637877 140.9  2637877 140.9
+Vcells 2384008 18.2    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609234 32.6    1168576 62.5  1168576  62.5
-Vcells 818615  6.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1540917 82.3    2637877 140.9  2637877 140.9
+Vcells 2385369 18.2    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colAnyMissings   | 0.009344| 0.0102370| 0.0126987| 0.0109475| 0.0112355| 0.204563|
-|3  |colSums          | 0.015186| 0.0162355| 0.0176729| 0.0170690| 0.0176805| 0.047371|
-|2  |apply+anyMissing | 0.128942| 0.1314975| 0.1348110| 0.1326935| 0.1344935| 0.236034|
+|   |expr             |      min|        lq|      mean|    median|       uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colAnyMissings   | 0.002236| 0.0025485| 0.0049771| 0.0030965| 0.003383| 0.199337|
+|3  |colSums          | 0.004003| 0.0046810| 0.0054698| 0.0052600| 0.005708| 0.024951|
+|2  |apply+anyMissing | 0.027610| 0.0294570| 0.0331986| 0.0299810| 0.031201| 0.192106|
 
 
-|   |expr             |       min|        lq|     mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|--------:|---------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.00000|  1.000000|  1.000000| 1.0000000|
-|3  |colSums          |  1.625214|  1.585963|  1.39171|  1.559169|  1.573628| 0.2315717|
-|2  |apply+anyMissing | 13.799444| 12.845316| 10.61613| 12.120895| 11.970406| 1.1538450|
+|   |expr             |      min|        lq|     mean|   median|       uq|       max|
+|:--|:----------------|--------:|---------:|--------:|--------:|--------:|---------:|
+|1  |colAnyMissings   |  1.00000|  1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |colSums          |  1.79025|  1.836767| 1.099000| 1.698692| 1.687260| 0.1251699|
+|2  |apply+anyMissing | 12.34794| 11.558564| 6.670316| 9.682222| 9.222879| 0.9637247|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowAnyMissings   | 0.009707| 0.0106640| 0.0129723| 0.0111490| 0.0114550| 0.200697|
-|3  |rowSums          | 0.014054| 0.0151635| 0.0161730| 0.0159275| 0.0163770| 0.045513|
-|2  |apply+anyMissing | 0.129715| 0.1320290| 0.1344494| 0.1330550| 0.1345065| 0.223972|
+|1  |rowAnyMissings   | 0.002399| 0.0027485| 0.0052483| 0.0032075| 0.0035015| 0.212345|
+|3  |rowSums          | 0.003946| 0.0044050| 0.0052084| 0.0049245| 0.0053775| 0.031495|
+|2  |apply+anyMissing | 0.029239| 0.0305495| 0.0330173| 0.0315910| 0.0329995| 0.088430|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
-|3  |rowSums          |  1.447821|  1.421934|  1.246731|  1.428603|  1.429681| 0.2267747|
-|2  |apply+anyMissing | 13.363037| 12.380814| 10.364333| 11.934254| 11.742165| 1.1159708|
+|   |expr             |       min|        lq|      mean|   median|      uq|       max|
+|:--|:----------------|---------:|---------:|---------:|--------:|-------:|---------:|
+|1  |rowAnyMissings   |  1.000000|  1.000000| 1.0000000| 1.000000| 1.00000| 1.0000000|
+|3  |rowSums          |  1.644852|  1.602692| 0.9923937| 1.535308| 1.53577| 0.1483200|
+|2  |apply+anyMissing | 12.187995| 11.114972| 6.2910807| 9.849104| 9.42439| 0.4164449|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+10x10 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,integer,10x10,benchmark.png)
@@ -141,16 +132,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+10x10 d
 
 
 
-|expr           |   min|     lq|     mean|  median|      uq|     max|
-|:--------------|-----:|------:|--------:|-------:|-------:|-------:|
-|colAnyMissings | 9.344| 10.237| 12.69870| 10.9475| 11.2355| 204.563|
-|rowAnyMissings | 9.707| 10.664| 12.97232| 11.1490| 11.4550| 200.697|
+|   |expr           |   min|     lq|    mean| median|     uq|     max|
+|:--|:--------------|-----:|------:|-------:|------:|------:|-------:|
+|1  |colAnyMissings | 2.236| 2.5485| 4.97707| 3.0965| 3.3830| 199.337|
+|2  |rowAnyMissings | 2.399| 2.7485| 5.24827| 3.2075| 3.5015| 212.345|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|       max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|rowAnyMissings | 1.038849| 1.041711| 1.021547| 1.018406| 1.019536| 0.9811012|
+|   |expr           |      min|       lq|    mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colAnyMissings | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnyMissings | 1.072898| 1.078477| 1.05449| 1.035847| 1.035028| 1.065256|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,integer,10x10,benchmark.png)
@@ -161,20 +152,18 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+10x10 
 ```r
 > X <- data[["100x100"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609405 32.6    1168576 62.5  1168576  62.5
-Vcells 820005  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1539782 82.3    2637877 140.9  2637877 140.9
+Vcells 2192350 16.8    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609399 32.6    1168576 62.5  1168576  62.5
-Vcells 825048  6.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1539776 82.3    2637877 140.9  2637877 140.9
+Vcells 2197393 16.8    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
@@ -183,32 +172,32 @@ _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on in
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colAnyMissings   | 0.044052| 0.0451575| 0.0461774| 0.0458905| 0.0464170| 0.081756|
-|3  |colSums          | 0.114941| 0.1181970| 0.1198061| 0.1193020| 0.1211805| 0.134985|
-|2  |apply+anyMissing | 1.325459| 1.3383535| 1.3458832| 1.3444165| 1.3508610| 1.451195|
+|1  |colAnyMissings   | 0.007437| 0.0081360| 0.0088257| 0.0087445| 0.0091585| 0.018152|
+|3  |colSums          | 0.014425| 0.0158965| 0.0168412| 0.0165180| 0.0171845| 0.037023|
+|2  |apply+anyMissing | 0.228459| 0.2365080| 0.2455600| 0.2438230| 0.2479315| 0.336539|
 
 
-|   |expr             |       min|        lq|      mean|   median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|--------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.00000|  1.000000|  1.000000|
-|3  |colSums          |  2.609212|  2.617439|  2.594474|  2.59971|  2.610692|  1.651072|
-|2  |apply+anyMissing | 30.088509| 29.637458| 29.145910| 29.29618| 29.102721| 17.750318|
+|   |expr             |       min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|3  |colSums          |  1.939626|  1.953847|  1.908189|  1.888959|  1.876344|  2.03961|
+|2  |apply+anyMissing | 30.719242| 29.069322| 27.823199| 27.883012| 27.071191| 18.54005|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowAnyMissings   | 0.056559| 0.0579945| 0.0590159| 0.0587230| 0.0591360| 0.072906|
-|3  |rowSums          | 0.116699| 0.1182320| 0.1195363| 0.1191375| 0.1196405| 0.132614|
-|2  |apply+anyMissing | 1.326656| 1.3368065| 1.3480031| 1.3442645| 1.3509500| 1.540988|
+|   |expr             |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.010652| 0.0113745| 0.0120977| 0.011777| 0.0122865| 0.025865|
+|3  |rowSums          | 0.033487| 0.0349445| 0.0365419| 0.035992| 0.0377620| 0.049392|
+|2  |apply+anyMissing | 0.226013| 0.2333580| 0.2442912| 0.239938| 0.2451385| 0.375436|
 
 
 |   |expr             |       min|        lq|      mean|    median|        uq|       max|
 |:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
 |1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |rowSums          |  2.063314|  2.038676|  2.025491|  2.028805|  2.023142|  1.818972|
-|2  |apply+anyMissing | 23.456143| 23.050574| 22.841340| 22.891618| 22.844798| 21.136642|
+|3  |rowSums          |  3.143729|  3.072179|  3.020563|  3.056126|  3.073455|  1.909608|
+|2  |apply+anyMissing | 21.217893| 20.515891| 20.193192| 20.373440| 19.951858| 14.515214|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+100x100 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,integer,100x100,benchmark.png)
@@ -217,16 +206,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+100x100
 
 
 
-|expr           |    min|      lq|     mean|  median|     uq|    max|
-|:--------------|------:|-------:|--------:|-------:|------:|------:|
-|colAnyMissings | 44.052| 45.1575| 46.17743| 45.8905| 46.417| 81.756|
-|rowAnyMissings | 56.559| 57.9945| 59.01594| 58.7230| 59.136| 72.906|
+|   |expr           |    min|      lq|     mean|  median|      uq|    max|
+|:--|:--------------|------:|-------:|--------:|-------:|-------:|------:|
+|1  |colAnyMissings |  7.437|  8.1360|  8.82573|  8.7445|  9.1585| 18.152|
+|2  |rowAnyMissings | 10.652| 11.3745| 12.09770| 11.7770| 12.2865| 25.865|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|       max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|rowAnyMissings | 1.283915| 1.284272| 1.278026| 1.279633| 1.274016| 0.8917511|
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnyMissings | 1.432298| 1.398046| 1.370731| 1.346789| 1.341541| 1.424912|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,integer,100x100,benchmark.png)
@@ -237,54 +226,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+100x10
 ```r
 > X <- data[["1000x10"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609437 32.6    1168576 62.5  1168576  62.5
-Vcells 820487  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541183 82.4    2637877 140.9  2637877 140.9
+Vcells 2196502 16.8    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609431 32.6    1168576 62.5  1168576  62.5
-Vcells 825530  6.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541177 82.4    2637877 140.9  2637877 140.9
+Vcells 2201545 16.8    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colAnyMissings   | 0.041395| 0.0423260| 0.0432921| 0.0431015| 0.0437725| 0.060897|
-|3  |colSums          | 0.111788| 0.1141615| 0.1285232| 0.1312910| 0.1365385| 0.168255|
-|2  |apply+anyMissing | 0.632177| 0.6380175| 0.6466061| 0.6412815| 0.6472690| 0.775037|
+|   |expr             |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |colAnyMissings   | 0.006136| 0.0065795| 0.0075930| 0.007125| 0.0075450| 0.025549|
+|3  |colSums          | 0.015180| 0.0156465| 0.0166819| 0.016675| 0.0171340| 0.029187|
+|2  |apply+anyMissing | 0.115190| 0.1179415| 0.1222577| 0.119578| 0.1224315| 0.184744|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums          |  2.700519|  2.697196|  2.968745|  3.046089|  3.119276|  2.762944|
-|2  |apply+anyMissing | 15.271820| 15.073891| 14.935899| 14.878403| 14.787115| 12.727014|
+|   |expr             |       min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|3  |colSums          |  2.473924|  2.378068|  2.197014|  2.340351|  2.270908| 1.142393|
+|2  |apply+anyMissing | 18.772816| 17.925602| 16.101412| 16.782877| 16.226839| 7.230968|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowAnyMissings   | 0.055846| 0.0571275| 0.0605841| 0.0578250| 0.0658080| 0.095237|
-|3  |rowSums          | 0.116857| 0.1180465| 0.1199407| 0.1191485| 0.1198435| 0.152422|
-|2  |apply+anyMissing | 0.644080| 0.6617815| 0.6743151| 0.6680170| 0.6838060| 0.777021|
+|1  |rowAnyMissings   | 0.010629| 0.0111875| 0.0117684| 0.0116145| 0.0118935| 0.022409|
+|3  |rowSums          | 0.034472| 0.0353075| 0.0374404| 0.0360540| 0.0372920| 0.089322|
+|2  |apply+anyMissing | 0.114778| 0.1176560| 0.1235770| 0.1197450| 0.1240925| 0.218722|
 
 
 |   |expr             |       min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|---------:|---------:|---------:|---------:|---------:|--------:|
 |1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
-|3  |rowSums          |  2.092487|  2.066369|  1.979739|  2.060501|  1.821108| 1.600449|
-|2  |apply+anyMissing | 11.533145| 11.584290| 11.130232| 11.552391| 10.390925| 8.158814|
+|3  |rowSums          |  3.243203|  3.155978|  3.181449|  3.104223|  3.135494| 3.985988|
+|2  |apply+anyMissing | 10.798570| 10.516737| 10.500797| 10.309957| 10.433640| 9.760453|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+1000x10 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,integer,1000x10,benchmark.png)
@@ -293,16 +280,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+1000x10
 
 
 
-|expr           |    min|      lq|     mean|  median|      uq|    max|
-|:--------------|------:|-------:|--------:|-------:|-------:|------:|
-|colAnyMissings | 41.395| 42.3260| 43.29208| 43.1015| 43.7725| 60.897|
-|rowAnyMissings | 55.846| 57.1275| 60.58410| 57.8250| 65.8080| 95.237|
+|   |expr           |    min|      lq|     mean|  median|      uq|    max|
+|:--|:--------------|------:|-------:|--------:|-------:|-------:|------:|
+|1  |colAnyMissings |  6.136|  6.5795|  7.59298|  7.1250|  7.5450| 25.549|
+|2  |rowAnyMissings | 10.629| 11.1875| 11.76835| 11.6145| 11.8935| 22.409|
 
 
-|expr           |    min|       lq|     mean|   median|      uq|      max|
-|:--------------|------:|--------:|--------:|--------:|-------:|--------:|
-|colAnyMissings | 1.0000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
-|rowAnyMissings | 1.3491| 1.349702| 1.399427| 1.341601| 1.50341| 1.563903|
+|   |expr           |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowAnyMissings | 1.732236| 1.700357| 1.549899| 1.630105| 1.576342| 0.8770989|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,integer,1000x10,benchmark.png)
@@ -313,54 +300,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+1000x1
 ```r
 > X <- data[["10x1000"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609476 32.6    1168576 62.5  1168576  62.5
-Vcells 821181  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541283 82.4    2637877 140.9  2637877 140.9
+Vcells 2197226 16.8    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609470 32.6    1168576 62.5  1168576  62.5
-Vcells 826224  6.4    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541277 82.4    2637877 140.9  2637877 140.9
+Vcells 2202269 16.9    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   | 0.051480| 0.0530525| 0.0550414| 0.0547375| 0.0561255|  0.063690|
-|3  |colSums          | 0.125494| 0.1276265| 0.1315585| 0.1305940| 0.1336170|  0.152004|
-|2  |apply+anyMissing | 7.803891| 7.9317100| 8.1360127| 7.9880550| 8.0677600| 11.432549|
+|   |expr             |      min|        lq|      mean|    median|       uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colAnyMissings   | 0.008019| 0.0096455| 0.0114719| 0.0104975| 0.011569| 0.054821|
+|3  |colSums          | 0.012874| 0.0143175| 0.0184739| 0.0162775| 0.018370| 0.080815|
+|2  |apply+anyMissing | 1.274632| 1.3272835| 1.4224813| 1.3936535| 1.473013| 2.882404|
 
 
-|   |expr             |        min|         lq|       mean|     median|         uq|        max|
-|:--|:----------------|----------:|----------:|----------:|----------:|----------:|----------:|
-|1  |colAnyMissings   |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|
-|3  |colSums          |   2.437723|   2.405664|   2.390174|   2.385823|   2.380683|   2.386623|
-|2  |apply+anyMissing | 151.590734| 149.506809| 147.816266| 145.933866| 143.745000| 179.503046|
+|   |expr             |        min|         lq|       mean|     median|         uq|       max|
+|:--|:----------------|----------:|----------:|----------:|----------:|----------:|---------:|
+|1  |colAnyMissings   |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|  1.000000|
+|3  |colSums          |   1.605437|   1.484371|   1.610365|   1.550607|   1.587864|  1.474161|
+|2  |apply+anyMissing | 158.951490| 137.606500| 123.997226| 132.760514| 127.324099| 52.578465|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|   median|       uq|       max|
-|:--|:----------------|--------:|---------:|---------:|--------:|--------:|---------:|
-|1  |rowAnyMissings   | 0.067043| 0.0685865| 0.0713149| 0.069903| 0.071543|  0.105525|
-|3  |rowSums          | 0.130008| 0.1317850| 0.1352647| 0.134459| 0.136640|  0.158793|
-|2  |apply+anyMissing | 7.799093| 7.9491030| 8.1764188| 8.015826| 8.100770| 11.420414|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.010228| 0.0115585| 0.0133077| 0.0124345| 0.0141410| 0.022895|
+|3  |rowSums          | 0.031442| 0.0350945| 0.0378359| 0.0364820| 0.0382135| 0.066490|
+|2  |apply+anyMissing | 1.293542| 1.3889000| 1.4792534| 1.4112390| 1.4761905| 2.981494|
 
 
-|   |expr             |        min|         lq|       mean|     median|       uq|       max|
-|:--|:----------------|----------:|----------:|----------:|----------:|--------:|---------:|
-|1  |rowAnyMissings   |   1.000000|   1.000000|   1.000000|   1.000000|   1.0000|   1.00000|
-|3  |rowSums          |   1.939173|   1.921442|   1.896725|   1.923508|   1.9099|   1.50479|
-|2  |apply+anyMissing | 116.329714| 115.898945| 114.652354| 114.670701| 113.2294| 108.22472|
+|   |expr             |       min|        lq|       mean|     median|        uq|        max|
+|:--|:----------------|---------:|---------:|----------:|----------:|---------:|----------:|
+|1  |rowAnyMissings   |   1.00000|   1.00000|   1.000000|   1.000000|   1.00000|   1.000000|
+|3  |rowSums          |   3.07411|   3.03625|   2.843159|   2.933934|   2.70232|   2.904127|
+|2  |apply+anyMissing | 126.47067| 120.16265| 111.157786| 113.493828| 104.39081| 130.224678|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+10x1000 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,integer,10x1000,benchmark.png)
@@ -369,16 +354,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+10x1000
 
 
 
-|expr           |    min|      lq|     mean|  median|      uq|     max|
-|:--------------|------:|-------:|--------:|-------:|-------:|-------:|
-|colAnyMissings | 51.480| 53.0525| 55.04139| 54.7375| 56.1255|  63.690|
-|rowAnyMissings | 67.043| 68.5865| 71.31488| 69.9030| 71.5430| 105.525|
+|   |expr           |    min|      lq|     mean|  median|     uq|    max|
+|:--|:--------------|------:|-------:|--------:|-------:|------:|------:|
+|1  |colAnyMissings |  8.019|  9.6455| 11.47188| 10.4975| 11.569| 54.821|
+|2  |rowAnyMissings | 10.228| 11.5585| 13.30769| 12.4345| 14.141| 22.895|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|      max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowAnyMissings | 1.302312| 1.292804| 1.295659| 1.277059| 1.274697| 1.656853|
+|   |expr           |      min|       lq|     mean|  median|       uq|       max|
+|:--|:--------------|--------:|--------:|--------:|-------:|--------:|---------:|
+|1  |colAnyMissings | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.0000000|
+|2  |rowAnyMissings | 1.275471| 1.198331| 1.160027| 1.18452| 1.222318| 0.4176319|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,integer,10x1000,benchmark.png)
@@ -389,54 +374,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+10x100
 ```r
 > X <- data[["100x1000"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609510 32.6    1168576 62.5  1168576  62.5
-Vcells 821640  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541400 82.4    2637877 140.9  2637877 140.9
+Vcells 2197747 16.8    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609504 32.6    1168576 62.5  1168576  62.5
-Vcells 871683  6.7    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541394 82.4    2637877 140.9  2637877 140.9
+Vcells 2247790 17.2    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |       min|        lq|       mean|     median|         uq|       max|
-|:--|:----------------|---------:|---------:|----------:|----------:|----------:|---------:|
-|1  |colAnyMissings   |  0.350835|  0.359133|  0.3629427|  0.3616435|  0.3654095|  0.390548|
-|3  |colSums          |  1.020984|  1.024728|  1.0350652|  1.0328735|  1.0425335|  1.080154|
-|2  |apply+anyMissing | 12.722643| 12.832627| 13.3546702| 12.8816515| 12.9374425| 19.167599|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnyMissings   | 0.043675| 0.0481640| 0.0561181| 0.0532315| 0.0602285| 0.109172|
+|3  |colSums          | 0.088380| 0.0965385| 0.1060149| 0.1031555| 0.1110635| 0.156003|
+|2  |apply+anyMissing | 1.800011| 1.9659370| 2.2944009| 2.0936925| 2.2174050| 7.543767|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums          |  2.910154|  2.853338|  2.851869|  2.856054|  2.853055|  2.765739|
-|2  |apply+anyMissing | 36.263893| 35.732243| 36.795529| 35.619751| 35.405326| 49.078728|
+|   |expr             |       min|       lq|      mean|    median|        uq|       max|
+|:--|:----------------|---------:|--------:|---------:|---------:|---------:|---------:|
+|1  |colAnyMissings   |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|
+|3  |colSums          |  2.023583|  2.00437|  1.889139|  1.937866|  1.844036|  1.428965|
+|2  |apply+anyMissing | 41.213761| 40.81756| 40.885228| 39.331834| 36.816540| 69.099833|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |       min|         lq|       mean|     median|         uq|       max|
-|:--|:----------------|---------:|----------:|----------:|----------:|----------:|---------:|
-|1  |rowAnyMissings   |  0.472609|  0.4752215|  0.4816428|  0.4792115|  0.4855625|  0.507984|
-|3  |rowSums          |  1.038764|  1.0410095|  1.0533785|  1.0485020|  1.0575565|  1.229289|
-|2  |apply+anyMissing | 12.792239| 12.9173450| 13.5122749| 12.9961465| 13.0701400| 19.241894|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.064251| 0.0721405| 0.0842194| 0.0796700| 0.0860235| 0.142908|
+|3  |rowSums          | 0.242487| 0.2743635| 0.2990177| 0.2947045| 0.3055155| 0.422056|
+|2  |apply+anyMissing | 1.810109| 2.0224610| 2.5283839| 2.1877240| 2.3679720| 7.248753|
 
 
 |   |expr             |       min|        lq|      mean|    median|        uq|       max|
 |:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
 |1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |rowSums          |  2.197935|  2.190577|  2.187053|  2.187973|  2.178003|  2.419936|
-|2  |apply+anyMissing | 27.067278| 27.181735| 28.054554| 27.119855| 26.917524| 37.878937|
+|3  |rowSums          |  3.774058|  3.803183|  3.550461|  3.699065|  3.551535|  2.953341|
+|2  |apply+anyMissing | 28.172464| 28.035029| 30.021402| 27.459822| 27.527036| 50.723213|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+100x1000 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,integer,100x1000,benchmark.png)
@@ -445,16 +428,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+100x100
 
 
 
-|expr           |     min|       lq|     mean|   median|       uq|     max|
-|:--------------|-------:|--------:|--------:|--------:|--------:|-------:|
-|colAnyMissings | 350.835| 359.1330| 362.9427| 361.6435| 365.4095| 390.548|
-|rowAnyMissings | 472.609| 475.2215| 481.6428| 479.2115| 485.5625| 507.984|
+|   |expr           |    min|      lq|     mean|  median|      uq|     max|
+|:--|:--------------|------:|-------:|--------:|-------:|-------:|-------:|
+|1  |colAnyMissings | 43.675| 48.1640| 56.11809| 53.2315| 60.2285| 109.172|
+|2  |rowAnyMissings | 64.251| 72.1405| 84.21938| 79.6700| 86.0235| 142.908|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|      max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowAnyMissings | 1.347098| 1.323246| 1.327049| 1.325094| 1.328817| 1.300695|
+|   |expr           |      min|      lq|     mean|  median|       uq|      max|
+|:--|:--------------|--------:|-------:|--------:|-------:|--------:|--------:|
+|1  |colAnyMissings | 1.000000| 1.00000| 1.000000| 1.00000| 1.000000| 1.000000|
+|2  |rowAnyMissings | 1.471116| 1.49781| 1.500753| 1.49667| 1.428286| 1.309017|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,integer,100x1000,benchmark.png)
@@ -465,54 +448,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+100x10
 ```r
 > X <- data[["1000x100"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609546 32.6    1168576 62.5  1168576  62.5
-Vcells 822190  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541504 82.4    2637877 140.9  2637877 140.9
+Vcells 2198342 16.8    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609540 32.6    1168576 62.5  1168576  62.5
-Vcells 872233  6.7    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541498 82.4    2637877 140.9  2637877 140.9
+Vcells 2248385 17.2    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|        max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|----------:|
-|1  |colAnyMissings   | 0.332643| 0.3355785| 0.3392789| 0.3376805| 0.341538|   0.355532|
-|3  |colSums          | 0.995649| 1.0024005| 1.0133217| 1.0084260| 1.016832|   1.077128|
-|2  |apply+anyMissing | 5.868575| 5.8999240| 7.2489418| 5.9263940| 6.002757| 109.912130|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnyMissings   | 0.035897| 0.0392700| 0.0460919| 0.0415030| 0.0458875| 0.102362|
+|3  |colSums          | 0.098977| 0.1054275| 0.1137694| 0.1112950| 0.1178140| 0.173190|
+|2  |apply+anyMissing | 0.843041| 0.9140805| 1.1127552| 0.9704535| 1.0303765| 4.365081|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|        max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
-|3  |colSums          |  2.993146|  2.987082|  2.986692|  2.986332|  2.977213|   3.029623|
-|2  |apply+anyMissing | 17.642262| 17.581353| 21.365731| 17.550300| 17.575662| 309.148347|
+|   |expr             |      min|        lq|      mean|    median|        uq|       max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colAnyMissings   |  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|3  |colSums          |  2.75725|  2.684683|  2.468319|  2.681613|  2.567453|  1.691936|
+|2  |apply+anyMissing | 23.48500| 23.276814| 24.142115| 23.382731| 22.454405| 42.643569|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|   median|        uq|      max|
-|:--|:----------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |rowAnyMissings   | 0.470432| 0.4742845| 0.4785806| 0.477809| 0.4804805| 0.503586|
-|3  |rowSums          | 1.036069| 1.0376000| 1.0450657| 1.041687| 1.0486565| 1.082601|
-|2  |apply+anyMissing | 5.924147| 5.9540400| 6.3381387| 5.988913| 6.1185395| 9.620931|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.075135| 0.0844840| 0.0917940| 0.0874620| 0.0930115| 0.139187|
+|3  |rowSums          | 0.270934| 0.2931100| 0.3044286| 0.3026405| 0.3129735| 0.393316|
+|2  |apply+anyMissing | 0.866772| 0.9826375| 1.1384654| 1.0209715| 1.0791415| 3.500441|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |rowSums          |  2.202378|  2.187716|  2.183677|  2.180133|  2.182516|  2.149784|
-|2  |apply+anyMissing | 12.592993| 12.553731| 13.243617| 12.534116| 12.734210| 19.104842|
+|   |expr             |       min|        lq|      mean|    median|       uq|      max|
+|:--|:----------------|---------:|---------:|---------:|---------:|--------:|--------:|
+|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|  1.00000|
+|3  |rowSums          |  3.605963|  3.469414|  3.316433|  3.460251|  3.36489|  2.82581|
+|2  |apply+anyMissing | 11.536195| 11.631049| 12.402396| 11.673315| 11.60224| 25.14919|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on integer+1000x100 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,integer,1000x100,benchmark.png)
@@ -521,16 +502,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+1000x10
 
 
 
-|expr           |     min|       lq|     mean|   median|       uq|     max|
-|:--------------|-------:|--------:|--------:|--------:|--------:|-------:|
-|colAnyMissings | 332.643| 335.5785| 339.2789| 337.6805| 341.5380| 355.532|
-|rowAnyMissings | 470.432| 474.2845| 478.5806| 477.8090| 480.4805| 503.586|
+|   |expr           |    min|     lq|     mean| median|      uq|     max|
+|:--|:--------------|------:|------:|--------:|------:|-------:|-------:|
+|1  |colAnyMissings | 35.897| 39.270| 46.09187| 41.503| 45.8875| 102.362|
+|2  |rowAnyMissings | 75.135| 84.484| 91.79399| 87.462| 93.0115| 139.187|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|     max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|rowAnyMissings | 1.414225| 1.413334| 1.410582| 1.414974| 1.406814| 1.41643|
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnyMissings | 2.093072| 2.151362| 1.991544| 2.107366| 2.026946| 1.359753|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,integer,1000x100,benchmark.png)
@@ -541,41 +522,34 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+1000x1
 
 ### Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", 
-+     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
++     +100), na_prob = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
-+         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }
-+     else if (mode == "index") {
-+         X <- seq_len(n)
++         x <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
++     }     else if (mode == "index") {
++         x <- seq_len(n)
 +         mode <- "integer"
++     }     else {
++         x <- runif(n, min = range[1], max = range[2])
 +     }
-+     else {
-+         X <- runif(n, min = range[1], max = range[2])
-+     }
-+     storage.mode(X) <- mode
-+     if (naProb > 0) 
-+         X[sample(n, size = naProb * n)] <- NA
-+     dim(X) <- c(nrow, ncol)
-+     X
++     storage.mode(x) <- mode
++     if (na_prob > 0) 
++         x[sample(n, size = na_prob * n)] <- NA
++     dim(x) <- c(nrow, ncol)
++     x
 + }
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
-+         ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
-+         ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
-+         ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
-+         ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
-+         collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = mode)
@@ -589,20 +563,18 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on integer+1000x1
 ```r
 > X <- data[["10x10"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609593 32.6    1168576 62.5  1168576  62.5
-Vcells 937908  7.2    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541621 82.4    2637877 140.9  2637877 140.9
+Vcells 2314100 17.7    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609578 32.6    1168576 62.5  1168576  62.5
-Vcells 938036  7.2    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541606 82.4    2637877 140.9  2637877 140.9
+Vcells 2314228 17.7    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
@@ -611,32 +583,32 @@ _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on do
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colAnyMissings   | 0.009443| 0.0104000| 0.0110701| 0.0111310| 0.0114855| 0.021380|
-|3  |colSums          | 0.015062| 0.0159365| 0.0170921| 0.0168885| 0.0174430| 0.050521|
-|2  |apply+anyMissing | 0.131060| 0.1325545| 0.1353638| 0.1335515| 0.1355385| 0.223406|
+|1  |colAnyMissings   | 0.002385| 0.0026825| 0.0032646| 0.0032495| 0.0035170| 0.012197|
+|3  |colSums          | 0.004325| 0.0049500| 0.0058935| 0.0055750| 0.0059525| 0.033418|
+|2  |apply+anyMissing | 0.029959| 0.0308620| 0.0324521| 0.0315255| 0.0323715| 0.084664|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums          |  1.595044|  1.532356|  1.543987|  1.517249|  1.518698|  2.363003|
-|2  |apply+anyMissing | 13.879064| 12.745625| 12.227842| 11.998158| 11.800836| 10.449298|
+|   |expr             |       min|        lq|     mean|   median|       uq|      max|
+|:--|:----------------|---------:|---------:|--------:|--------:|--------:|--------:|
+|1  |colAnyMissings   |  1.000000|  1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |colSums          |  1.813417|  1.845294| 1.805283| 1.715649| 1.692494| 2.739854|
+|2  |apply+anyMissing | 12.561426| 11.504939| 9.940648| 9.701646| 9.204293| 6.941379|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowAnyMissings   | 0.009805| 0.0109960| 0.0114654| 0.0114905| 0.0117785| 0.020554|
-|3  |rowSums          | 0.013661| 0.0149635| 0.0160506| 0.0157185| 0.0162535| 0.041414|
-|2  |apply+anyMissing | 0.131037| 0.1331700| 0.1362652| 0.1338570| 0.1353300| 0.228866|
+|1  |rowAnyMissings   | 0.002357| 0.0026865| 0.0032229| 0.0031795| 0.0034845| 0.012919|
+|3  |rowSums          | 0.004076| 0.0043765| 0.0054508| 0.0050945| 0.0053840| 0.047260|
+|2  |apply+anyMissing | 0.029508| 0.0308045| 0.0329029| 0.0316600| 0.0325290| 0.102725|
 
 
-|   |expr             |       min|        lq|      mean|    median|       uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|--------:|---------:|
-|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|  1.000000|
-|3  |rowSums          |  1.393269|  1.360813|  1.399918|  1.367956|  1.37993|  2.014888|
-|2  |apply+anyMissing | 13.364304| 12.110768| 11.884913| 11.649363| 11.48958| 11.134864|
+|   |expr             |       min|        lq|      mean|   median|       uq|      max|
+|:--|:----------------|---------:|---------:|---------:|--------:|--------:|--------:|
+|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000| 1.000000| 1.000000| 1.000000|
+|3  |rowSums          |  1.729317|  1.629071|  1.691295| 1.602296| 1.545128| 3.658178|
+|2  |apply+anyMissing | 12.519304| 11.466406| 10.209250| 9.957541| 9.335342| 7.951467|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+10x10 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,double,10x10,benchmark.png)
@@ -645,16 +617,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on double+10x10 da
 
 
 
-|expr           |   min|     lq|     mean|  median|      uq|    max|
-|:--------------|-----:|------:|--------:|-------:|-------:|------:|
-|colAnyMissings | 9.443| 10.400| 11.07013| 11.1310| 11.4855| 21.380|
-|rowAnyMissings | 9.805| 10.996| 11.46539| 11.4905| 11.7785| 20.554|
+|   |expr           |   min|     lq|    mean| median|     uq|    max|
+|:--|:--------------|-----:|------:|-------:|------:|------:|------:|
+|2  |rowAnyMissings | 2.357| 2.6865| 3.22285| 3.1795| 3.4845| 12.919|
+|1  |colAnyMissings | 2.385| 2.6825| 3.26459| 3.2495| 3.5170| 12.197|
 
 
-|expr           |      min|       lq|     mean|   median|      uq|       max|
-|:--------------|--------:|--------:|--------:|--------:|-------:|---------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.0000000|
-|rowAnyMissings | 1.038335| 1.057308| 1.035705| 1.032297| 1.02551| 0.9613658|
+|   |expr           |     min|        lq|     mean|   median|       uq|       max|
+|:--|:--------------|-------:|---------:|--------:|--------:|--------:|---------:|
+|2  |rowAnyMissings | 1.00000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colAnyMissings | 1.01188| 0.9985111| 1.012951| 1.022016| 1.009327| 0.9441133|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,double,10x10,benchmark.png)
@@ -665,54 +637,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+10x10 d
 ```r
 > X <- data[["100x100"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609621 32.6    1168576 62.5  1168576  62.5
-Vcells 938716  7.2    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541719 82.4    2637877 140.9  2637877 140.9
+Vcells 2314945 17.7    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609615 32.6    1168576 62.5  1168576  62.5
-Vcells 948759  7.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541713 82.4    2637877 140.9  2637877 140.9
+Vcells 2324988 17.8    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|       lq|      mean|    median|        uq|      max|
-|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colAnyMissings   | 0.060169| 0.061071| 0.0632175| 0.0622585| 0.0629495| 0.103730|
-|3  |colSums          | 0.108360| 0.110218| 0.1128573| 0.1125935| 0.1141750| 0.130755|
-|2  |apply+anyMissing | 1.337492| 1.348689| 1.4132547| 1.3547555| 1.3625185| 6.925936|
+|   |expr             |      min|        lq|      mean|    median|       uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colAnyMissings   | 0.010467| 0.0114495| 0.0124656| 0.0121225| 0.012802| 0.023188|
+|3  |colSums          | 0.012289| 0.0130480| 0.0151804| 0.0140535| 0.014999| 0.047620|
+|2  |apply+anyMissing | 0.234371| 0.2434870| 0.2561080| 0.2474065| 0.264218| 0.386610|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums          |  1.800927|  1.804752|  1.785222|  1.808484|  1.813756|  1.260532|
-|2  |apply+anyMissing | 22.228922| 22.083952| 22.355431| 21.760169| 21.644628| 66.768881|
+|   |expr             |       min|        lq|     mean|    median|        uq|       max|
+|:--|:----------------|---------:|---------:|--------:|---------:|---------:|---------:|
+|1  |colAnyMissings   |  1.000000|  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|
+|3  |colSums          |  1.174071|  1.139613|  1.21778|  1.159291|  1.171614|  2.053648|
+|2  |apply+anyMissing | 22.391421| 21.266169| 20.54513| 20.408868| 20.638806| 16.672848|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowAnyMissings   | 0.076439| 0.0777525| 0.0792982| 0.0785470| 0.0790830| 0.101616|
-|3  |rowSums          | 0.105487| 0.1068655| 0.1094266| 0.1076495| 0.1082725| 0.146404|
-|2  |apply+anyMissing | 1.340179| 1.3607485| 1.4268505| 1.3664435| 1.3794790| 6.951063|
+|1  |rowAnyMissings   | 0.011003| 0.0119050| 0.0127423| 0.0124120| 0.0129400| 0.022589|
+|3  |rowSums          | 0.033543| 0.0350990| 0.0368692| 0.0361335| 0.0379780| 0.061392|
+|2  |apply+anyMissing | 0.233191| 0.2401075| 0.2529780| 0.2466855| 0.2533305| 0.402391|
 
 
 |   |expr             |       min|        lq|      mean|    median|       uq|       max|
 |:--|:----------------|---------:|---------:|---------:|---------:|--------:|---------:|
 |1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|  1.000000|
-|3  |rowSums          |  1.380015|  1.374432|  1.379939|  1.370511|  1.36910|  1.440757|
-|2  |apply+anyMissing | 17.532660| 17.501026| 17.993481| 17.396508| 17.44343| 68.405202|
+|3  |rowSums          |  3.048532|  2.948257|  2.893439|  2.911175|  2.93493|  2.717783|
+|2  |apply+anyMissing | 21.193402| 20.168627| 19.853353| 19.874758| 19.57732| 17.813582|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+100x100 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,double,100x100,benchmark.png)
@@ -721,16 +691,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on double+100x100 
 
 
 
-|expr           |    min|      lq|     mean|  median|      uq|     max|
-|:--------------|------:|-------:|--------:|-------:|-------:|-------:|
-|colAnyMissings | 60.169| 61.0710| 63.21751| 62.2585| 62.9495| 103.730|
-|rowAnyMissings | 76.439| 77.7525| 79.29819| 78.5470| 79.0830| 101.616|
+|   |expr           |    min|      lq|     mean|  median|     uq|    max|
+|:--|:--------------|------:|-------:|--------:|-------:|------:|------:|
+|1  |colAnyMissings | 10.467| 11.4495| 12.46563| 12.1225| 12.802| 23.188|
+|2  |rowAnyMissings | 11.003| 11.9050| 12.74233| 12.4120| 12.940| 22.589|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|       max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|rowAnyMissings | 1.270405| 1.273149| 1.254371| 1.261627| 1.256293| 0.9796202|
+|   |expr           |      min|       lq|     mean|   median|      uq|       max|
+|:--|:--------------|--------:|--------:|--------:|--------:|-------:|---------:|
+|1  |colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.0000000|
+|2  |rowAnyMissings | 1.051209| 1.039783| 1.022197| 1.023881| 1.01078| 0.9741677|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,double,100x100,benchmark.png)
@@ -741,20 +711,18 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+100x100
 ```r
 > X <- data[["1000x10"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609653 32.6    1168576 62.5  1168576  62.5
-Vcells 939646  7.2    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541831 82.4    2637877 140.9  2637877 140.9
+Vcells 2315930 17.7    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609647 32.6    1168576 62.5  1168576  62.5
-Vcells 949689  7.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541825 82.4    2637877 140.9  2637877 140.9
+Vcells 2325973 17.8    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
@@ -763,32 +731,32 @@ _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on do
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colAnyMissings   | 0.057688| 0.0587050| 0.0598161| 0.0593990| 0.0599950| 0.071069|
-|3  |colSums          | 0.111128| 0.1136520| 0.1528183| 0.1549725| 0.1905020| 0.222235|
-|2  |apply+anyMissing | 0.625462| 0.6343295| 0.6744907| 0.6381890| 0.6414705| 4.079279|
+|1  |colAnyMissings   | 0.009956| 0.0107005| 0.0154277| 0.0119265| 0.0199405| 0.040142|
+|3  |colSums          | 0.015425| 0.0167925| 0.0206126| 0.0176960| 0.0230865| 0.046847|
+|2  |apply+anyMissing | 0.120856| 0.1253615| 0.1659406| 0.1309405| 0.2227615| 0.337889|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums          |  1.926362|  1.935985|  2.554802|  2.609009|  3.175298|  3.127032|
-|2  |apply+anyMissing | 10.842151| 10.805374| 11.276072| 10.744103| 10.692066| 57.398852|
+|   |expr             |       min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|3  |colSums          |  1.549317|  1.569319|  1.336079|  1.483755|  1.157769| 1.167032|
+|2  |apply+anyMissing | 12.139012| 11.715481| 10.756033| 10.978954| 11.171310| 8.417343|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowAnyMissings   | 0.075703| 0.0868535| 0.0870217| 0.0889090| 0.089665| 0.117115|
-|3  |rowSums          | 0.105606| 0.1067225| 0.1080018| 0.1075345| 0.108275| 0.127592|
-|2  |apply+anyMissing | 0.630051| 0.6368185| 0.6758557| 0.6396110| 0.644205| 4.065095|
+|   |expr             |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.010803| 0.011350| 0.0123995| 0.0118560| 0.0125225| 0.023410|
+|3  |rowSums          | 0.034355| 0.035446| 0.0370951| 0.0359225| 0.0382705| 0.047679|
+|2  |apply+anyMissing | 0.120377| 0.123141| 0.1324545| 0.1266085| 0.1348370| 0.223035|
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowAnyMissings   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|3  |rowSums          | 1.395004| 1.228765| 1.241091| 1.209490| 1.207550|  1.089459|
-|2  |apply+anyMissing | 8.322669| 7.332099| 7.766520| 7.193996| 7.184576| 34.710285|
+|   |expr             |       min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|3  |rowSums          |  3.180135|  3.122996|  2.991652|  3.029901|  3.056139| 2.036694|
+|2  |apply+anyMissing | 11.142923| 10.849427| 10.682220| 10.678855| 10.767578| 9.527339|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+1000x10 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,double,1000x10,benchmark.png)
@@ -797,16 +765,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on double+1000x10 
 
 
 
-|expr           |    min|      lq|     mean| median|     uq|     max|
-|:--------------|------:|-------:|--------:|------:|------:|-------:|
-|colAnyMissings | 57.688| 58.7050| 59.81610| 59.399| 59.995|  71.069|
-|rowAnyMissings | 75.703| 86.8535| 87.02169| 88.909| 89.665| 117.115|
+|   |expr           |    min|      lq|     mean|  median|      uq|    max|
+|:--|:--------------|------:|-------:|--------:|-------:|-------:|------:|
+|2  |rowAnyMissings | 10.803| 11.3500| 12.39953| 11.8560| 12.5225| 23.410|
+|1  |colAnyMissings |  9.956| 10.7005| 15.42768| 11.9265| 19.9405| 40.142|
 
 
-|expr           |      min|       lq|     mean|  median|       uq|      max|
-|:--------------|--------:|--------:|--------:|-------:|--------:|--------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|rowAnyMissings | 1.312283| 1.479491| 1.454821| 1.49681| 1.494541| 1.647906|
+|   |expr           |       min|        lq|     mean|   median|       uq|      max|
+|:--|:--------------|---------:|---------:|--------:|--------:|--------:|--------:|
+|2  |rowAnyMissings | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colAnyMissings | 0.9215959| 0.9427753| 1.244215| 1.005946| 1.592374| 1.714737|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,double,1000x10,benchmark.png)
@@ -817,54 +785,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+1000x10
 ```r
 > X <- data[["10x1000"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609692 32.6    1168576 62.5  1168576  62.5
-Vcells 939673  7.2    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541931 82.4    2637877 140.9  2637877 140.9
+Vcells 2315994 17.7    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609686 32.6    1168576 62.5  1168576  62.5
-Vcells 949716  7.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1541925 82.4    2637877 140.9  2637877 140.9
+Vcells 2326037 17.8    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|        uq|       max|
-|:--|:----------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   | 0.069939| 0.0807875| 0.0825449| 0.0821785| 0.0837425|  0.102288|
-|3  |colSums          | 0.114383| 0.1252585| 0.1350272| 0.1328365| 0.1414275|  0.182081|
-|2  |apply+anyMissing | 8.111161| 8.2425155| 8.4216957| 8.2996025| 8.3716975| 11.551319|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|3  |colSums          | 0.011899| 0.0129665| 0.0173588| 0.0146625| 0.0171500| 0.106424|
+|1  |colAnyMissings   | 0.011844| 0.0137200| 0.0162610| 0.0151415| 0.0170235| 0.036902|
+|2  |apply+anyMissing | 1.340612| 1.4195985| 1.5083226| 1.4479845| 1.5390830| 2.975373|
 
 
-|   |expr             |        min|         lq|       mean|     median|        uq|        max|
-|:--|:----------------|----------:|----------:|----------:|----------:|---------:|----------:|
-|1  |colAnyMissings   |   1.000000|   1.000000|   1.000000|   1.000000|  1.000000|   1.000000|
-|3  |colSums          |   1.635468|   1.550469|   1.635802|   1.616439|  1.688838|   1.780082|
-|2  |apply+anyMissing | 115.974792| 102.027114| 102.025584| 100.994816| 99.969520| 112.929366|
+|   |expr             |         min|         lq|       mean|    median|         uq|        max|
+|:--|:----------------|-----------:|----------:|----------:|---------:|----------:|----------:|
+|3  |colSums          |   1.0000000|   1.000000|  1.0000000|  1.000000|  1.0000000|  1.0000000|
+|1  |colAnyMissings   |   0.9953778|   1.058111|  0.9367565|  1.032668|  0.9926239|  0.3467451|
+|2  |apply+anyMissing | 112.6659383| 109.482011| 86.8910476| 98.754271| 89.7424490| 27.9577257|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|       lq|      mean|    median|        uq|       max|
-|:--|:----------------|--------:|--------:|---------:|---------:|---------:|---------:|
-|1  |rowAnyMissings   | 0.086395| 0.087977| 0.0906930| 0.0893255| 0.0914295|  0.131288|
-|3  |rowSums          | 0.118423| 0.119482| 0.1236335| 0.1222320| 0.1249565|  0.150507|
-|2  |apply+anyMissing | 8.149237| 8.247519| 8.5818359| 8.3219710| 8.5816675| 22.726919|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.010971| 0.0119085| 0.0139085| 0.0128570| 0.0151435| 0.026174|
+|3  |rowSums          | 0.032974| 0.0355745| 0.0379762| 0.0366865| 0.0387400| 0.088671|
+|2  |apply+anyMissing | 1.355984| 1.3938725| 1.4822560| 1.4260625| 1.5365550| 3.209045|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|        max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
-|3  |rowSums          |  1.370716|  1.358105|  1.363209|  1.368389|  1.366698|   1.146388|
-|2  |apply+anyMissing | 94.325331| 93.746314| 94.625130| 93.164561| 93.861035| 173.107359|
+|   |expr             |       min|        lq|       mean|     median|         uq|        max|
+|:--|:----------------|---------:|---------:|----------:|----------:|----------:|----------:|
+|1  |rowAnyMissings   |   1.00000|   1.00000|   1.000000|   1.000000|   1.000000|   1.000000|
+|3  |rowSums          |   3.00556|   2.98732|   2.730427|   2.853426|   2.558193|   3.387751|
+|2  |apply+anyMissing | 123.59712| 117.04854| 106.571723| 110.917205| 101.466306| 122.604302|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+10x1000 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,double,10x1000,benchmark.png)
@@ -873,16 +839,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on double+10x1000 
 
 
 
-|expr           |    min|      lq|     mean|  median|      uq|     max|
-|:--------------|------:|-------:|--------:|-------:|-------:|-------:|
-|colAnyMissings | 69.939| 80.7875| 82.54494| 82.1785| 83.7425| 102.288|
-|rowAnyMissings | 86.395| 87.9770| 90.69299| 89.3255| 91.4295| 131.288|
+|   |expr           |    min|      lq|     mean|  median|      uq|    max|
+|:--|:--------------|------:|-------:|--------:|-------:|-------:|------:|
+|2  |rowAnyMissings | 10.971| 11.9085| 13.90853| 12.8570| 15.1435| 26.174|
+|1  |colAnyMissings | 11.844| 13.7200| 16.26095| 15.1415| 17.0235| 36.902|
 
 
-|expr           |      min|       lq|    mean|   median|       uq|      max|
-|:--------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|colAnyMissings | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|rowAnyMissings | 1.235291| 1.088993| 1.09871| 1.086969| 1.091793| 1.283513|
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colAnyMissings | 1.079573| 1.152118| 1.169135| 1.177685| 1.124146| 1.409872|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,double,10x1000,benchmark.png)
@@ -893,54 +859,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+10x1000
 ```r
 > X <- data[["100x1000"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609726 32.6    1168576 62.5  1168576  62.5
-Vcells 940785  7.2    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1542048 82.4    2637877 140.9  2637877 140.9
+Vcells 2317164 17.7    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  609720 32.6    1168576 62.5  1168576  62.5
-Vcells 1040828  8.0    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1542042 82.4    2637877 140.9  2637877 140.9
+Vcells 2417207 18.5    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |       min|         lq|       mean|     median|        uq|       max|
-|:--|:----------------|---------:|----------:|----------:|----------:|---------:|---------:|
-|1  |colAnyMissings   |  0.515405|  0.5196320|  0.5330062|  0.5276545|  0.544200|  0.585636|
-|3  |colSums          |  0.966134|  0.9807135|  0.9914164|  0.9890790|  1.000082|  1.040383|
-|2  |apply+anyMissing | 12.948419| 13.0730540| 14.1314097| 13.1225720| 13.238048| 18.875922|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|3  |colSums          | 0.077548| 0.0813995| 0.0944787| 0.0908195| 0.1011835| 0.163026|
+|1  |colAnyMissings   | 0.084881| 0.0860395| 0.0965842| 0.0916920| 0.1023255| 0.174185|
+|2  |apply+anyMissing | 2.101865| 2.2481190| 2.6659689| 2.2661130| 2.3584630| 7.702052|
 
 
 |   |expr             |       min|        lq|      mean|    median|        uq|       max|
 |:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums          |  1.874514|  1.887323|  1.860047|  1.874482|  1.837711|  1.776501|
-|2  |apply+anyMissing | 25.122804| 25.158293| 26.512658| 24.869630| 24.325705| 32.231492|
+|3  |colSums          |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|1  |colAnyMissings   |  1.094561|  1.057003|  1.022285|  1.009607|  1.011286|  1.068449|
+|2  |apply+anyMissing | 27.104052| 27.618339| 28.217659| 24.951833| 23.308771| 47.244317|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |       min|         lq|       mean|     median|         uq|        max|
-|:--|:----------------|---------:|----------:|----------:|----------:|----------:|----------:|
-|1  |rowAnyMissings   |  0.665014|  0.6698065|  0.6807333|  0.6747820|  0.6872170|   0.733573|
-|3  |rowSums          |  0.914799|  0.9203055|  0.9325052|  0.9280665|  0.9413395|   0.984021|
-|2  |apply+anyMissing | 13.008469| 13.1774775| 15.4455432| 13.4189585| 14.3566570| 119.329168|
+|   |expr             |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.070598| 0.078966| 0.0871434| 0.0847430| 0.0939145| 0.137563|
+|3  |rowSums          | 0.265660| 0.294617| 0.2970152| 0.2974975| 0.3044320| 0.337117|
+|2  |apply+anyMissing | 2.057821| 2.271648| 2.6842698| 2.3257715| 2.4533570| 7.768036|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|        max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
-|3  |rowSums          |  1.375609|  1.373987|  1.369854|  1.375358|  1.369785|   1.341408|
-|2  |apply+anyMissing | 19.561196| 19.673559| 22.689566| 19.886361| 20.891010| 162.668430|
+|   |expr             |       min|        lq|      mean|    median|        uq|       max|
+|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|3  |rowSums          |  3.762996|  3.730935|  3.408348|  3.510585|  3.241587|  2.450637|
+|2  |apply+anyMissing | 29.148432| 28.767419| 30.802887| 27.444998| 26.123304| 56.468934|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+100x1000 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,double,100x1000,benchmark.png)
@@ -949,16 +913,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on double+100x1000
 
 
 
-|expr           |     min|       lq|     mean|   median|      uq|     max|
-|:--------------|-------:|--------:|--------:|--------:|-------:|-------:|
-|colAnyMissings | 515.405| 519.6320| 533.0062| 527.6545| 544.200| 585.636|
-|rowAnyMissings | 665.014| 669.8065| 680.7333| 674.7820| 687.217| 733.573|
+|   |expr           |    min|      lq|     mean| median|       uq|     max|
+|:--|:--------------|------:|-------:|--------:|------:|--------:|-------:|
+|2  |rowAnyMissings | 70.598| 78.9660| 87.14345| 84.743|  93.9145| 137.563|
+|1  |colAnyMissings | 84.881| 86.0395| 96.58418| 91.692| 102.3255| 174.185|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|      max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowAnyMissings | 1.290275| 1.289002| 1.277159| 1.278833| 1.262802| 1.252609|
+|   |expr           |      min|       lq|     mean|   median|      uq|     max|
+|:--|:--------------|--------:|--------:|--------:|--------:|-------:|-------:|
+|2  |rowAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.00000|
+|1  |colAnyMissings | 1.202314| 1.089576| 1.108335| 1.082001| 1.08956| 1.26622|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,double,100x1000,benchmark.png)
@@ -969,54 +933,52 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+100x100
 ```r
 > X <- data[["1000x100"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609762 32.6    1168576 62.5  1168576  62.5
-Vcells 940809  7.2    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 2, FUN = anyMissing), 
-+     colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1542152 82.4    2637877 140.9  2637877 140.9
+Vcells 2317232 17.7    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnyMissings = colAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 2L, 
++     FUN = anyMissing), colSums = is.na(colSums(X, na.rm = FALSE)), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  609756 32.6    1168576 62.5  1168576  62.5
-Vcells 1040852  8.0    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), 
-+     `apply+anyMissing` = apply(X, MARGIN = 1, FUN = anyMissing), 
-+     rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1542146 82.4    2637877 140.9  2637877 140.9
+Vcells 2417275 18.5    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnyMissings = rowAnyMissings(X), `apply+anyMissing` = apply(X, MARGIN = 1L, 
++     FUN = anyMissing), rowSums = is.na(rowSums(X, na.rm = FALSE)), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|       lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |colAnyMissings   | 0.495923| 0.500022| 0.5093018| 0.5071395| 0.513529| 0.557113|
-|3  |colSums          | 1.250391| 1.419491| 1.5111008| 1.5103440| 1.598170| 1.791116|
-|2  |apply+anyMissing | 5.873991| 5.917209| 6.5728385| 5.9364145| 5.998553| 9.444843|
+|   |expr             |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |colAnyMissings   | 0.073780| 0.0767785| 0.0849205| 0.079456| 0.0865005| 0.156237|
+|3  |colSums          | 0.102547| 0.1101970| 0.1157173| 0.113210| 0.1176025| 0.200892|
+|2  |apply+anyMissing | 0.974429| 1.0470890| 1.2381299| 1.061258| 1.1067040| 3.779392|
 
 
 |   |expr             |       min|        lq|      mean|    median|        uq|       max|
 |:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
 |1  |colAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums          |  2.521341|  2.838858|  2.967005|  2.978163|  3.112132|  3.214996|
-|2  |apply+anyMissing | 11.844563| 11.833897| 12.905587| 11.705683| 11.681041| 16.953191|
+|3  |colSums          |  1.389902|  1.435259|  1.362654|  1.424814|  1.359559|  1.285816|
+|2  |apply+anyMissing | 13.207224| 13.637789| 14.579872| 13.356549| 12.794192| 24.190121|
 _Table: Benchmarking of rowAnyMissings(), apply+anyMissing() and rowSums() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowAnyMissings   | 0.665945| 0.6724070| 0.6816943| 0.6777395| 0.686528| 0.734096|
-|3  |rowSums          | 0.917122| 0.9213695| 0.9295920| 0.9294120| 0.935043| 0.994494|
-|2  |apply+anyMissing | 6.192490| 6.2447300| 6.9350478| 6.2840020| 6.385606| 9.831236|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnyMissings   | 0.083964| 0.0884905| 0.0981704| 0.0905265| 0.0977315| 0.193953|
+|3  |rowSums          | 0.280502| 0.3009670| 0.3069934| 0.3028720| 0.3107030| 0.382442|
+|2  |apply+anyMissing | 0.952201| 1.0639145| 1.2885807| 1.0785875| 1.1361865| 4.295595|
 
 
-|   |expr             |      min|       lq|      mean|   median|       uq|       max|
-|:--|:----------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |rowAnyMissings   | 1.000000| 1.000000|  1.000000| 1.000000| 1.000000|  1.000000|
-|3  |rowSums          | 1.377174| 1.370256|  1.363649| 1.371341| 1.361988|  1.354719|
-|2  |apply+anyMissing | 9.298801| 9.287128| 10.173252| 9.272002| 9.301305| 13.392303|
+|   |expr             |       min|        lq|      mean|    median|        uq|       max|
+|:--|:----------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowAnyMissings   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|3  |rowSums          |  3.340741|  3.401122|  3.127147|  3.345672|  3.179149|  1.971828|
+|2  |apply+anyMissing | 11.340586| 12.022923| 13.125955| 11.914605| 11.625592| 22.147608|
 _Figure: Benchmarking of colAnyMissings(), apply+anyMissing() and colSums() on double+1000x100 data  as well as rowAnyMissings(), apply+anyMissing() and rowSums() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnyMissings,double,1000x100,benchmark.png)
@@ -1025,16 +987,16 @@ _Table: Benchmarking of colAnyMissings() and rowAnyMissings() on double+1000x100
 
 
 
-|expr           |     min|      lq|     mean|   median|      uq|     max|
-|:--------------|-------:|-------:|--------:|--------:|-------:|-------:|
-|colAnyMissings | 495.923| 500.022| 509.3018| 507.1395| 513.529| 557.113|
-|rowAnyMissings | 665.945| 672.407| 681.6943| 677.7395| 686.528| 734.096|
+|   |expr           |    min|      lq|     mean|  median|      uq|     max|
+|:--|:--------------|------:|-------:|--------:|-------:|-------:|-------:|
+|1  |colAnyMissings | 73.780| 76.7785| 84.92049| 79.4560| 86.5005| 156.237|
+|2  |rowAnyMissings | 83.964| 88.4905| 98.17044| 90.5265| 97.7315| 193.953|
 
 
-|expr           |      min|       lq|     mean|   median|       uq|      max|
-|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowAnyMissings | 1.342839| 1.344755| 1.338488| 1.336397| 1.336883| 1.317679|
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnyMissings | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnyMissings | 1.138032| 1.152543| 1.156028| 1.139329| 1.129837| 1.241402|
 _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnyMissings_vs_rowAnyMissings,double,1000x100,benchmark.png)
@@ -1046,29 +1008,35 @@ _Figure: Benchmarking of colAnyMissings() and rowAnyMissings() on double+1000x10
 
 ### Session information
 ```r
-R version 3.2.2 Patched (2015-10-26 r69575)
+R version 3.4.2 (2017-09-28)
 Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 16.04.3 LTS
+
+Matrix products: default
+BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
+LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
 
 locale:
-[1] C
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] methods   stats     graphics  grDevices utils     datasets  base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
-[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
-[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
+[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.1      magrittr_1.5     MASS_7.3-44      munsell_0.4.2   
- [5] colorspace_1.2-6 R.cache_0.11.0   stringr_1.0.0    highr_0.5.1     
- [9] plyr_1.8.3       tools_3.2.2      grid_3.2.2       gtable_0.1.2    
-[13] digest_0.6.8     R.rsp_0.20.0     reshape2_1.4.1   base64enc_0.1-3 
-[17] mime_0.4         labeling_0.3     stringi_1.0-1    scales_0.3.0    
-[21] proto_0.3-10    
+ [1] Rcpp_0.12.13      compiler_3.4.2    plyr_1.8.4        highr_0.6.1       base64enc_0.1-4   tools_3.4.2      
+ [7] digest_0.6.12     tibble_1.3.4      gtable_0.2.0      R.cache_0.12.0    lattice_0.20-35   rlang_0.1.2      
+[13] Matrix_1.2-11     mvtnorm_1.0-6     R.rsp_0.41.0-9000 grid_3.4.2        prompt_1.0.0      survival_2.41-3  
+[19] multcomp_1.4-7    TH.data_1.0-8     scales_0.5.0      clisymbols_1.2.0  codetools_0.2-15  splines_3.4.2    
+[25] MASS_7.3-47       mime_0.5.1        memuse_3.0-1      colorspace_1.3-2  labeling_0.3      sandwich_2.4-0   
+[31] lazyeval_0.2.1    munsell_0.4.3     markdown_0.8.1    crayon_1.3.4      Cairo_1.5-9       zoo_1.8-0        
 ```
-Total processing time was 34.03 secs.
+Total processing time was 15.21 secs.
 
 
 ### Reproducibility
@@ -1085,12 +1053,12 @@ html <- matrixStats:::benchmark('colAnyMissings')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-10-27 11:29:37 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:05:16 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA21BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0DA/wdHeIeHuEfH+AgIN8hId4lJdomJtknJ9g+PsE/P8BAQL9yco10dIt1dYp3d4h4eIeVlWqWlmmXl2iYmGeZmWabm2Tn5xjo6Bfp6Rb39wj4+Af//wA2M9hbAAAASXRSTlMAAQIJCgsMJSYnKD4/QGRlZmhpamtsbautrrCxuru8y8zN5ebn6Pn6+///////////////////////////////////////////LsUNcQAAAS9JREFUOI29k21XgkAQhVcFytdSMqMETU26UVqGmpaiFbL//xc1cAhhwVNf6n5i5z67M2dmYOyfJZUqlVLhkKucG7cgmUZTybDz6g0iDeq51PUr37Ds2cy2/C9NeES5puDjxuUk1xnToZsg8pfA3avHQ3lLIi7iWRrkv/OYtkScxBIMgDee0ALoyxHQBJ68JLCjOtQIMIANF7QG9G9fNnHvisCHBVMKgSJgiz7nE+AoBKrAPA3MgepvgR9TSCasrCKH0eB1wBGBFdCO+nAGjMVGPcQb5bd6mQRegN6+1axOs9nGfYcCtfi4NQosdtH7dB+txFIpXQqN1p9B/asRHToyS0jRgpV7nk4nwcq1BJ+x3Gl/v7S9Wmpp/aGquum7w3ZDyrADFYrl8vHBH+ev9AUASW1dmU4h4wAAAABJRU5ErkJggg=="
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

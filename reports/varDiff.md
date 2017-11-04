@@ -22,18 +22,16 @@ This report benchmark the performance of varDiff() against alternative methods.
 ## Data type "integer"
 ### Data
 ```r
-> rvector <- function(n, mode = c("logical", "double", 
-+     "integer"), range = c(-100, +100), naProb = 0) {
+> rvector <- function(n, mode = c("logical", "double", "integer"), range = c(-100, +100), na_prob = 0) {
 +     mode <- match.arg(mode)
 +     if (mode == "logical") {
-+         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }
-+     else {
++         x <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
++     }     else {
 +         x <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(x) <- mode
-+     if (naProb > 0) 
-+         x[sample(n, size = naProb * n)] <- NA
++     if (na_prob > 0) 
++         x[sample(n, size = na_prob * n)] <- NA
 +     x
 + }
 > rvectors <- function(scale = 10, seed = 1, ...) {
@@ -44,7 +42,7 @@ This report benchmark the performance of varDiff() against alternative methods.
 +     data[[3]] <- rvector(n = scale * 10000, ...)
 +     data[[4]] <- rvector(n = scale * 1e+05, ...)
 +     data[[5]] <- rvector(n = scale * 1e+06, ...)
-+     names(data) <- sprintf("n=%d", sapply(data, FUN = length))
++     names(data) <- sprintf("n = %d", sapply(data, FUN = length))
 +     data
 + }
 > data <- rvectors(mode = mode)
@@ -53,135 +51,129 @@ This report benchmark the performance of varDiff() against alternative methods.
 
 ### Results
 
-### n=1000 vector
+### n = 1000 vector
 
 #### All elements
 ```r
-> x <- data[["n=1000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
+> x <- data[["n = 1000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
 ```
 
-_Table: Benchmarking of varDiff(), var() and diff() on integer+n=1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+_Table: Benchmarking of varDiff(), var() and diff() on integer+n = 1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr    |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|3  |diff    | 0.090459| 0.0948755| 0.0979592| 0.0968585| 0.0988090| 0.136820|
-|2  |var     | 0.101142| 0.1031165| 0.1050502| 0.1039745| 0.1052300| 0.131306|
-|1  |varDiff | 0.129536| 0.1313525| 0.1377579| 0.1327810| 0.1343845| 0.536568|
+|   |expr    |      min|        lq|      mean|    median|        uq|     max|
+|:--|:-------|--------:|---------:|---------:|---------:|---------:|-------:|
+|3  |diff    | 0.016276| 0.0176305| 0.0189314| 0.0183430| 0.0189070| 0.04315|
+|2  |var     | 0.020125| 0.0215050| 0.0225963| 0.0222125| 0.0227410| 0.03513|
+|1  |varDiff | 0.024973| 0.0259745| 0.0297462| 0.0270760| 0.0279865| 0.25959|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
 |3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |var     | 1.118098| 1.086861| 1.072387| 1.073468| 1.064984| 0.9596989|
-|1  |varDiff | 1.431986| 1.384472| 1.406278| 1.370876| 1.360043| 3.9217074|
-_Figure: Benchmarking of varDiff(), var() and diff() on integer+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n=1000,benchmark.png)
+|2  |var     | 1.236483| 1.219761| 1.193585| 1.210952| 1.202782| 0.8141367|
+|1  |varDiff | 1.534345| 1.473271| 1.571257| 1.476094| 1.480219| 6.0159907|
+_Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,integer,n = 1000,benchmark.png)
 
-### n=10000 vector
+### n = 10000 vector
 
 #### All elements
 ```r
-> x <- data[["n=10000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
+> x <- data[["n = 10000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
 ```
 
-_Table: Benchmarking of varDiff(), var() and diff() on integer+n=10000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+_Table: Benchmarking of varDiff(), var() and diff() on integer+n = 10000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr    |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|3  |diff    | 0.758572| 0.8284970| 0.8742402| 0.8410855| 0.9661790| 1.005226|
-|1  |varDiff | 0.667430| 0.7998350| 0.8508989| 0.8649650| 0.8988485| 1.010107|
-|2  |var     | 0.882915| 0.9506385| 0.9844318| 0.9851195| 1.0189595| 1.102715|
+|2  |var     | 0.066325| 0.0680940| 0.0711718| 0.0696120| 0.0722545| 0.112959|
+|1  |varDiff | 0.081557| 0.0831025| 0.0884106| 0.0851905| 0.0893835| 0.116010|
+|3  |diff    | 0.146550| 0.1485160| 0.1558348| 0.1531615| 0.1552070| 0.236368|
 
 
-|   |expr    |       min|        lq|     mean|   median|        uq|      max|
-|:--|:-------|---------:|---------:|--------:|--------:|---------:|--------:|
-|3  |diff    | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.0000000| 1.000000|
-|1  |varDiff | 0.8798506| 0.9654048| 0.973301| 1.028391| 0.9303126| 1.004856|
-|2  |var     | 1.1639172| 1.1474254| 1.126043| 1.171248| 1.0546281| 1.096982|
-_Figure: Benchmarking of varDiff(), var() and diff() on integer+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n=10000,benchmark.png)
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |varDiff | 1.229657| 1.220409| 1.242213| 1.223790| 1.237065| 1.027010|
+|3  |diff    | 2.209574| 2.181044| 2.189557| 2.200217| 2.148060| 2.092511|
+_Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,integer,n = 10000,benchmark.png)
 
-### n=100000 vector
-
-#### All elements
-```r
-> x <- data[["n=100000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
-```
-
-_Table: Benchmarking of varDiff(), var() and diff() on integer+n=100000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
-
-
-
-|   |expr    |      min|       lq|     mean|   median|        uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|---------:|--------:|
-|1  |varDiff | 6.163695| 6.399348| 7.527654| 7.329861|  8.077143| 13.02712|
-|3  |diff    | 7.359053| 7.804513| 8.222739| 7.935641|  8.247901| 13.12025|
-|2  |var     | 6.140097| 6.518941| 9.058903| 9.996984| 10.145910| 14.41489|
-
-
-|   |expr    |       min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|---------:|--------:|--------:|--------:|--------:|--------:|
-|1  |varDiff | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |diff    | 1.1939353| 1.219579| 1.092337| 1.082645| 1.021141| 1.007149|
-|2  |var     | 0.9961715| 1.018688| 1.203416| 1.363871| 1.256126| 1.106529|
-_Figure: Benchmarking of varDiff(), var() and diff() on integer+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n=100000,benchmark.png)
-
-### n=1000000 vector
+### n = 100000 vector
 
 #### All elements
 ```r
-> x <- data[["n=1000000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
+> x <- data[["n = 100000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
 ```
 
-_Table: Benchmarking of varDiff(), var() and diff() on integer+n=1000000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+_Table: Benchmarking of varDiff(), var() and diff() on integer+n = 100000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr    |      min|       lq|     mean|   median|       uq|      max|
-|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|varDiff | 62.63641| 66.85156| 81.45533| 70.51809| 74.50279| 355.4862|
-|var     | 63.17717| 70.02744| 79.99642| 77.40661| 81.77495| 370.9408|
-|diff    | 74.19517| 79.56866| 87.19001| 81.51985| 83.70326| 362.9392|
+|   |expr    |      min|        lq|      mean|   median|       uq|      max|
+|:--|:-------|--------:|---------:|---------:|--------:|--------:|--------:|
+|2  |var     | 0.444224| 0.4700215| 0.5131404| 0.504846| 0.550259| 0.745196|
+|1  |varDiff | 0.542006| 0.5797460| 0.6468256| 0.617020| 0.661054| 2.665244|
+|3  |diff    | 1.200230| 1.2427675| 1.4688652| 1.293144| 1.376573| 4.035015|
 
 
-|expr    |      min|       lq|      mean|   median|       uq|      max|
-|:-------|--------:|--------:|---------:|--------:|--------:|--------:|
-|varDiff | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.000000|
-|var     | 1.008633| 1.047506| 0.9820894| 1.097684| 1.097609| 1.043475|
-|diff    | 1.184537| 1.190229| 1.0704028| 1.156013| 1.123492| 1.020966|
-_Figure: Benchmarking of varDiff(), var() and diff() on integer+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n=1000000,benchmark.png)
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |varDiff | 1.220119| 1.233446| 1.260524| 1.222195| 1.201351| 3.576568|
+|3  |diff    | 2.701858| 2.644065| 2.862502| 2.561463| 2.501683| 5.414703|
+_Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,integer,n = 100000,benchmark.png)
+
+### n = 1000000 vector
+
+#### All elements
+```r
+> x <- data[["n = 1000000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
+```
+
+_Table: Benchmarking of varDiff(), var() and diff() on integer+n = 1000000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+
+
+
+|   |expr    |       min|        lq|      mean|    median|        uq|      max|
+|:--|:-------|---------:|---------:|---------:|---------:|---------:|--------:|
+|2  |var     |  4.634336|  4.906074|  7.474814|  5.143545|  6.245560| 193.6191|
+|1  |varDiff |  5.655078|  5.950898| 10.667394|  6.341722|  7.861362| 200.5885|
+|3  |diff    | 12.749047| 15.225131| 21.681254| 15.947272| 16.709017| 208.6993|
+
+
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |varDiff | 1.220256| 1.212965| 1.427112| 1.232948| 1.258712| 1.035996|
+|3  |diff    | 2.750998| 3.103323| 2.900574| 3.100444| 2.675343| 1.077886|
+_Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,integer,n = 1000000,benchmark.png)
 
 
 
 ## Data type "double"
 ### Data
 ```r
-> rvector <- function(n, mode = c("logical", "double", 
-+     "integer"), range = c(-100, +100), naProb = 0) {
+> rvector <- function(n, mode = c("logical", "double", "integer"), range = c(-100, +100), na_prob = 0) {
 +     mode <- match.arg(mode)
 +     if (mode == "logical") {
-+         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }
-+     else {
++         x <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
++     }     else {
 +         x <- runif(n, min = range[1], max = range[2])
 +     }
 +     storage.mode(x) <- mode
-+     if (naProb > 0) 
-+         x[sample(n, size = naProb * n)] <- NA
++     if (na_prob > 0) 
++         x[sample(n, size = na_prob * n)] <- NA
 +     x
 + }
 > rvectors <- function(scale = 10, seed = 1, ...) {
@@ -192,7 +184,7 @@ _Figure: Benchmarking of varDiff(), var() and diff() on integer+n=1000000 data. 
 +     data[[3]] <- rvector(n = scale * 10000, ...)
 +     data[[4]] <- rvector(n = scale * 1e+05, ...)
 +     data[[5]] <- rvector(n = scale * 1e+06, ...)
-+     names(data) <- sprintf("n=%d", sapply(data, FUN = length))
++     names(data) <- sprintf("n = %d", sapply(data, FUN = length))
 +     data
 + }
 > data <- rvectors(mode = mode)
@@ -201,117 +193,113 @@ _Figure: Benchmarking of varDiff(), var() and diff() on integer+n=1000000 data. 
 
 ### Results
 
-### n=1000 vector
+### n = 1000 vector
 
 #### All elements
 ```r
-> x <- data[["n=1000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
+> x <- data[["n = 1000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
 ```
 
-_Table: Benchmarking of varDiff(), var() and diff() on double+n=1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+_Table: Benchmarking of varDiff(), var() and diff() on double+n = 1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr    |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|3  |diff    | 0.075611| 0.0803420| 0.0825628| 0.0820310| 0.0834650| 0.123424|
-|2  |var     | 0.086439| 0.0875645| 0.0886440| 0.0882435| 0.0895275| 0.093613|
-|1  |varDiff | 0.106699| 0.1084685| 0.1112156| 0.1097430| 0.1110070| 0.212163|
+|3  |diff    | 0.016099| 0.0173400| 0.0183300| 0.0178635| 0.0184415| 0.040768|
+|2  |var     | 0.019379| 0.0202205| 0.0209314| 0.0207615| 0.0214945| 0.024007|
+|1  |varDiff | 0.023549| 0.0245670| 0.0261320| 0.0254470| 0.0264875| 0.072783|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
 |3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |var     | 1.143207| 1.089897| 1.073655| 1.075734| 1.072635| 0.7584667|
-|1  |varDiff | 1.411157| 1.350085| 1.347042| 1.337824| 1.329983| 1.7189769|
-_Figure: Benchmarking of varDiff(), var() and diff() on double+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n=1000,benchmark.png)
+|2  |var     | 1.203739| 1.166119| 1.141925| 1.162230| 1.165550| 0.5888687|
+|1  |varDiff | 1.462762| 1.416782| 1.425645| 1.424525| 1.436299| 1.7852973|
+_Figure: Benchmarking of varDiff(), var() and diff() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,double,n = 1000,benchmark.png)
 
-### n=10000 vector
+### n = 10000 vector
 
 #### All elements
 ```r
-> x <- data[["n=10000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
+> x <- data[["n = 10000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
 ```
 
-_Table: Benchmarking of varDiff(), var() and diff() on double+n=10000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+_Table: Benchmarking of varDiff(), var() and diff() on double+n = 10000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr    |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |varDiff | 0.495276| 0.5955410| 0.6417067| 0.6402245| 0.7025370| 0.799809|
-|3  |diff    | 0.610111| 0.6690595| 0.6762016| 0.6785685| 0.6868250| 0.725172|
-|2  |var     | 0.719840| 0.7864280| 0.8271823| 0.8288205| 0.8567645| 0.943904|
-
-
-|   |expr    |      min|       lq|     mean|   median|        uq|       max|
-|:--|:-------|--------:|--------:|--------:|--------:|---------:|---------:|
-|1  |varDiff | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.0000000|
-|3  |diff    | 1.231861| 1.123448| 1.053755| 1.059891| 0.9776353| 0.9066815|
-|2  |var     | 1.453412| 1.320527| 1.289035| 1.294578| 1.2195294| 1.1801618|
-_Figure: Benchmarking of varDiff(), var() and diff() on double+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n=10000,benchmark.png)
-
-### n=100000 vector
-
-#### All elements
-```r
-> x <- data[["n=100000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
-```
-
-_Table: Benchmarking of varDiff(), var() and diff() on double+n=100000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
-
-
-
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |varDiff | 4.524096| 4.699252| 5.646903| 5.642353| 6.284700| 11.01792|
-|3  |diff    | 5.978306| 6.419454| 6.909220| 6.566156| 6.847103| 11.45841|
-|2  |var     | 8.283884| 8.630169| 8.731304| 8.752463| 8.823827|  9.00639|
+|2  |var     | 0.058445| 0.0606585| 0.0624609| 0.0614345| 0.0631145| 0.112840|
+|1  |varDiff | 0.072185| 0.0758410| 0.0857562| 0.0891970| 0.0915880| 0.107085|
+|3  |diff    | 0.106089| 0.1082805| 0.1589256| 0.1962915| 0.2035525| 0.230799|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |varDiff | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |diff    | 1.321437| 1.366059| 1.223541| 1.163727| 1.089488| 1.0399800|
-|2  |var     | 1.831058| 1.836498| 1.546211| 1.551208| 1.404017| 0.8174314|
-_Figure: Benchmarking of varDiff(), var() and diff() on double+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n=100000,benchmark.png)
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |varDiff | 1.235093| 1.250295| 1.372958| 1.451904| 1.451140| 0.9489986|
+|3  |diff    | 1.815194| 1.785084| 2.544401| 3.195135| 3.225131| 2.0453651|
+_Figure: Benchmarking of varDiff(), var() and diff() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,double,n = 10000,benchmark.png)
 
-### n=1000000 vector
+### n = 100000 vector
 
 #### All elements
 ```r
-> x <- data[["n=1000000"]]
-> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), 
-+     diff = diff(x), unit = "ms")
+> x <- data[["n = 100000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
 ```
 
-_Table: Benchmarking of varDiff(), var() and diff() on double+n=1000000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+_Table: Benchmarking of varDiff(), var() and diff() on double+n = 100000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr    |      min|       lq|     mean|   median|       uq|       max|
-|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
-|varDiff | 46.36143| 49.82919| 67.23849| 52.75229| 57.48116| 341.34102|
-|var     | 57.83120| 62.76966| 63.13541| 63.38159| 63.70811|  65.17006|
-|diff    | 61.75373| 68.69362| 90.56887| 70.98807| 74.20941| 356.33992|
+|   |expr    |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |var     | 0.396556| 0.4445080| 0.4765162| 0.4633430| 0.495401| 0.713689|
+|1  |varDiff | 0.499477| 0.5453350| 0.6007576| 0.5792895| 0.628173| 0.830469|
+|3  |diff    | 0.903603| 0.9932475| 1.2504722| 1.0421735| 1.101589| 3.774921|
 
 
-|expr    |      min|       lq|      mean|   median|       uq|       max|
-|:-------|--------:|--------:|---------:|--------:|--------:|---------:|
-|varDiff | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|var     | 1.247399| 1.259697| 0.9389772| 1.201494| 1.108330| 0.1909236|
-|diff    | 1.332007| 1.378582| 1.3469795| 1.345687| 1.291022| 1.0439411|
-_Figure: Benchmarking of varDiff(), var() and diff() on double+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n=1000000,benchmark.png)
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |varDiff | 1.259537| 1.226828| 1.260729| 1.250239| 1.268009| 1.163629|
+|3  |diff    | 2.278627| 2.234487| 2.624197| 2.249248| 2.223630| 5.289308|
+_Figure: Benchmarking of varDiff(), var() and diff() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,double,n = 100000,benchmark.png)
+
+### n = 1000000 vector
+
+#### All elements
+```r
+> x <- data[["n = 1000000"]]
+> stats <- microbenchmark(varDiff = varDiff(x), var = var(x), diff = diff(x), unit = "ms")
+```
+
+_Table: Benchmarking of varDiff(), var() and diff() on double+n = 1000000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
+
+
+
+|   |expr    |      min|        lq|      mean|    median|        uq|        max|
+|:--|:-------|--------:|---------:|---------:|---------:|---------:|----------:|
+|2  |var     | 3.790696|  4.336755|  4.540922|  4.566548|  4.621611|   5.923292|
+|1  |varDiff | 4.857240|  5.639718| 14.182322|  5.844318|  7.598228| 201.801970|
+|3  |diff    | 9.890551| 12.325071| 27.188264| 12.702360| 14.522600| 209.517798|
+
+
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|1  |varDiff | 1.281358| 1.300447| 3.123225| 1.279811| 1.644065| 34.06923|
+|3  |diff    | 2.609165| 2.842003| 5.987388| 2.781611| 3.142324| 35.37185|
+_Figure: Benchmarking of varDiff(), var() and diff() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+![](figures/varDiff,double,n = 1000000,benchmark.png)
 
 
 
@@ -319,35 +307,40 @@ _Figure: Benchmarking of varDiff(), var() and diff() on double+n=1000000 data.  
 
 ### Session information
 ```r
-R version 3.2.2 Patched (2015-10-26 r69575)
+R version 3.4.2 (2017-09-28)
 Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 16.04.3 LTS
+
+Matrix products: default
+BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
+LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
 
 locale:
-[1] C
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] methods   stats     graphics  grDevices utils     datasets  base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
-[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
-[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
+[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.1          plyr_1.8.3           highr_0.5.1         
- [4] base64enc_0.1-3      tools_3.2.2          digest_0.6.8        
- [7] annotate_1.48.0      RSQLite_1.0.0        gtable_0.1.2        
-[10] R.cache_0.11.0       DBI_0.3.1            parallel_3.2.2      
-[13] proto_0.3-10         R.rsp_0.20.0         genefilter_1.52.0   
-[16] stringr_1.0.0        S4Vectors_0.8.0      IRanges_2.4.1       
-[19] stats4_3.2.2         grid_3.2.2           Biobase_2.30.0      
-[22] AnnotationDbi_1.32.0 survival_2.38-3      XML_3.98-1.3        
-[25] reshape2_1.4.1       magrittr_1.5         splines_3.2.2       
-[28] scales_0.3.0         MASS_7.3-44          BiocGenerics_0.16.0 
-[31] mime_0.4             colorspace_1.2-6     xtable_1.7-4        
-[34] labeling_0.3         stringi_1.0-1        munsell_0.4.2       
+ [1] genefilter_1.58.1    zoo_1.8-0            clisymbols_1.2.0     memuse_3.0-1         splines_3.4.2       
+ [6] lattice_0.20-35      colorspace_1.3-2     stats4_3.4.2         base64enc_0.1-4      blob_1.1.0          
+[11] XML_3.98-1.9         survival_2.41-3      rlang_0.1.2          DBI_0.7              BiocGenerics_0.22.1 
+[16] bit64_0.9-7          multcomp_1.4-7       prompt_1.0.0         R.cache_0.12.0       plyr_1.8.4          
+[21] munsell_0.4.3        gtable_0.2.0         mvtnorm_1.0-6        codetools_0.2-15     memoise_1.1.0       
+[26] labeling_0.3         Biobase_2.36.2       IRanges_2.10.5       Cairo_1.5-9          parallel_3.4.2      
+[31] markdown_0.8.1       AnnotationDbi_1.38.2 highr_0.6.1          TH.data_1.0-8        Rcpp_0.12.13        
+[36] xtable_1.8-2         scales_0.5.0         S4Vectors_0.14.7     annotate_1.54.0      mime_0.5.1          
+[41] R.rsp_0.41.0-9000    bit_1.1-12           digest_0.6.12        grid_3.4.2           tools_3.4.2         
+[46] bitops_1.0-6         sandwich_2.4-0       lazyeval_0.2.1       RCurl_1.95-4.8       tibble_1.3.4        
+[51] RSQLite_2.0          crayon_1.3.4         MASS_7.3-47          Matrix_1.2-11        compiler_3.4.2      
 ```
-Total processing time was 1.06 mins.
+Total processing time was 15.12 secs.
 
 
 ### Reproducibility
@@ -364,12 +357,12 @@ html <- matrixStats:::benchmark('varDiff')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-10-27 12:21:48 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:48:32 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA21BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0DA/wdHeIeHuEfH+AgIN8hId4lJdomJtknJ9g+PsE/P8BAQL9yco10dIt1dYp3d4h4eIeVlWqWlmmXl2iYmGeZmWabm2Tn5xjo6Bfp6Rb39wj4+Af//wA2M9hbAAAASXRSTlMAAQIJCgsMJSYnKD4/QGRlZmhpamtsbautrrCxuru8y8zN5ebn6Pn6+///////////////////////////////////////////LsUNcQAAAS9JREFUOI29k21XgkAQhVcFytdSMqMETU26UVqGmpaiFbL//xc1cAhhwVNf6n5i5z67M2dmYOyfJZUqlVLhkKucG7cgmUZTybDz6g0iDeq51PUr37Ds2cy2/C9NeES5puDjxuUk1xnToZsg8pfA3avHQ3lLIi7iWRrkv/OYtkScxBIMgDee0ALoyxHQBJ68JLCjOtQIMIANF7QG9G9fNnHvisCHBVMKgSJgiz7nE+AoBKrAPA3MgepvgR9TSCasrCKH0eB1wBGBFdCO+nAGjMVGPcQb5bd6mQRegN6+1axOs9nGfYcCtfi4NQosdtH7dB+txFIpXQqN1p9B/asRHToyS0jRgpV7nk4nwcq1BJ+x3Gl/v7S9Wmpp/aGquum7w3ZDyrADFYrl8vHBH+ev9AUASW1dmU4h4wAAAABJRU5ErkJggg=="
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

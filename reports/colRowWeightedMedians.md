@@ -21,41 +21,34 @@ This report benchmark the performance of colWeightedMedians() and rowWeightedMed
 
 ## Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", 
-+     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
++     +100), na_prob = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
-+         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }
-+     else if (mode == "index") {
-+         X <- seq_len(n)
++         x <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
++     }     else if (mode == "index") {
++         x <- seq_len(n)
 +         mode <- "integer"
++     }     else {
++         x <- runif(n, min = range[1], max = range[2])
 +     }
-+     else {
-+         X <- runif(n, min = range[1], max = range[2])
-+     }
-+     storage.mode(X) <- mode
-+     if (naProb > 0) 
-+         X[sample(n, size = naProb * n)] <- NA
-+     dim(X) <- c(nrow, ncol)
-+     X
++     storage.mode(x) <- mode
++     if (na_prob > 0) 
++         x[sample(n, size = na_prob * n)] <- NA
++     dim(x) <- c(nrow, ncol)
++     x
 + }
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
-+         ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
-+         ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
-+         ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
-+         ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
-+         collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = "double")
@@ -70,52 +63,48 @@ This report benchmark the performance of colWeightedMedians() and rowWeightedMed
 > X <- data[["10x10"]]
 > w <- runif(nrow(X))
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685313 90.1    2637877 140.9  2637877 140.9
-Vcells 1707021 13.1    3344261  25.6 46816319 357.2
-> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 2, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744031 146.6    4703850 251.3  4703850 251.3
+Vcells 3707465  28.3    6324435  48.3  6324435  48.3
+> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 2L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685088 90.0    2637877 140.9  2637877 140.9
-Vcells 1706054 13.1    3344261  25.6 46816319 357.2
-> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 1, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2743751 146.6    4703850 251.3  4703850 251.3
+Vcells 3706930  28.3    6324435  48.3  6324435  48.3
+> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 1L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 ```
 
 _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |apply+weigthedMedian | 0.262929| 0.2660265| 0.2726861| 0.2675595| 0.2704435| 0.691898|
-|1  |colWeightedMedians   | 0.292670| 0.2956705| 0.3003969| 0.2971790| 0.2998000| 0.553667|
+|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|2  |apply+weigthedMedian | 0.042245| 0.044124| 0.0491546| 0.0460075| 0.0482210| 0.277980|
+|1  |colWeightedMedians   | 0.051866| 0.053609| 0.0583696| 0.0551435| 0.0574955| 0.280555|
 
 
-|   |expr                 |      min|       lq|     mean|   median|      uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|-------:|---------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.0000000|
-|1  |colWeightedMedians   | 1.113114| 1.111433| 1.101621| 1.110702| 1.10855| 0.8002148|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colWeightedMedians   | 1.227743| 1.214962| 1.187471| 1.198576| 1.192333| 1.009263|
 _Table: Benchmarking of rowWeightedMedians() and apply+weigthedMedian() on 10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|        lq|      mean|   median|       uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 0.264047| 0.2663895| 0.2701344| 0.267822| 0.270802| 0.409374|
-|1  |rowWeightedMedians   | 0.291751| 0.2962540| 0.3012539| 0.297553| 0.300065| 0.610272|
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |apply+weigthedMedian | 0.042160| 0.0448860| 0.0487734| 0.0468125| 0.0498590| 0.144765|
+|1  |rowWeightedMedians   | 0.051262| 0.0533025| 0.0607464| 0.0571635| 0.0600525| 0.366623|
 
 
-|   |expr                 |      min|       lq|   mean|  median|      uq|      max|
-|:--|:--------------------|--------:|--------:|------:|-------:|-------:|--------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.0000| 1.00000| 1.00000| 1.000000|
-|1  |rowWeightedMedians   | 1.104921| 1.112108| 1.1152| 1.11101| 1.10806| 1.490744|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowWeightedMedians   | 1.215892| 1.187508| 1.245483| 1.221116| 1.204446| 2.532539|
 _Figure: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 10x10 data  as well as rowWeightedMedians() and apply+weigthedMedian() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colWeightedMedians,10x10,benchmark.png)
@@ -124,16 +113,16 @@ _Table: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 10x10 d
 
 
 
-|expr               |     min|       lq|     mean|  median|      uq|     max|
-|:------------------|-------:|--------:|--------:|-------:|-------:|-------:|
-|colWeightedMedians | 292.670| 295.6705| 300.3969| 297.179| 299.800| 553.667|
-|rowWeightedMedians | 291.751| 296.2540| 301.2539| 297.553| 300.065| 610.272|
+|   |expr               |    min|      lq|     mean|  median|      uq|     max|
+|:--|:------------------|------:|-------:|--------:|-------:|-------:|-------:|
+|1  |colWeightedMedians | 51.866| 53.6090| 58.36965| 55.1435| 57.4955| 280.555|
+|2  |rowWeightedMedians | 51.262| 53.3025| 60.74642| 57.1635| 60.0525| 366.623|
 
 
-|expr               |       min|       lq|     mean|   median|       uq|      max|
-|:------------------|---------:|--------:|--------:|--------:|--------:|--------:|
-|colWeightedMedians | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowWeightedMedians | 0.9968599| 1.001974| 1.002853| 1.001259| 1.000884| 1.102237|
+|   |expr               |       min|        lq|     mean|   median|       uq|      max|
+|:--|:------------------|---------:|---------:|--------:|--------:|--------:|--------:|
+|1  |colWeightedMedians | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowWeightedMedians | 0.9883546| 0.9942827| 1.040719| 1.036632| 1.044473| 1.306778|
 _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colWeightedMedians_vs_rowWeightedMedians,10x10,benchmark.png)
@@ -145,52 +134,48 @@ _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 10x10 
 > X <- data[["100x100"]]
 > w <- runif(nrow(X))
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685360 90.1    2637877 140.9  2637877 140.9
-Vcells 1707500 13.1    3344261  25.6 46816319 357.2
-> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 2, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2742672 146.5    4703850 251.3  4703850 251.3
+Vcells 3322676  25.4    6324435  48.3  6324435  48.3
+> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 2L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685354 90.1    2637877 140.9  2637877 140.9
-Vcells 1717543 13.2    3344261  25.6 46816319 357.2
-> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 1, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2742660 146.5    4703850 251.3  4703850 251.3
+Vcells 3332709  25.5    6324435  48.3  6324435  48.3
+> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 1L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 ```
 
 _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 3.836505| 3.868329| 4.088689| 3.882597| 3.895120| 10.66509|
-|1  |colWeightedMedians   | 4.038510| 4.073131| 4.092300| 4.088426| 4.104681|  4.28004|
+|   |expr                 |      min|        lq|      mean|    median|       uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |apply+weigthedMedian | 0.676059| 0.7449915| 0.8012962| 0.8119245| 0.851497| 1.168495|
+|1  |colWeightedMedians   | 0.726289| 0.7912560| 0.8976910| 0.8303080| 0.902570| 5.510514|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colWeightedMedians   | 1.052653| 1.052944| 1.000883| 1.053013| 1.053801| 0.4013132|
+|   |expr                 |      min|       lq|     mean|   median|      uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|1  |colWeightedMedians   | 1.074298| 1.062101| 1.120299| 1.022642| 1.05998| 4.715907|
 _Table: Benchmarking of rowWeightedMedians() and apply+weigthedMedian() on 100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |apply+weigthedMedian | 3.848636| 3.874890| 4.092818| 3.884828| 3.898617| 10.627755|
-|1  |rowWeightedMedians   | 4.046913| 4.078539| 4.094999| 4.091824| 4.105142|  4.358006|
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |apply+weigthedMedian | 0.672376| 0.6900625| 0.7672019| 0.7412795| 0.8232800| 1.455833|
+|1  |rowWeightedMedians   | 0.724040| 0.7494315| 0.8758155| 0.8184030| 0.8949485| 5.260562|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |rowWeightedMedians   | 1.051519| 1.052556| 1.000533| 1.053283| 1.052974| 0.4100589|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowWeightedMedians   | 1.076838| 1.086034| 1.141571| 1.104041| 1.087052| 3.613438|
 _Figure: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 100x100 data  as well as rowWeightedMedians() and apply+weigthedMedian() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colWeightedMedians,100x100,benchmark.png)
@@ -199,16 +184,16 @@ _Table: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 100x100
 
 
 
-|expr               |      min|       lq|     mean|   median|       uq|      max|
-|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colWeightedMedians | 4.038510| 4.073131| 4.092300| 4.088426| 4.104681| 4.280040|
-|rowWeightedMedians | 4.046913| 4.078539| 4.094999| 4.091824| 4.105142| 4.358006|
+|   |expr               |     min|       lq|     mean|  median|       uq|      max|
+|:--|:------------------|-------:|--------:|--------:|-------:|--------:|--------:|
+|2  |rowWeightedMedians | 724.040| 749.4315| 875.8155| 818.403| 894.9485| 5260.562|
+|1  |colWeightedMedians | 726.289| 791.2560| 897.6910| 830.308| 902.5700| 5510.514|
 
 
-|expr               |      min|       lq|    mean|   median|       uq|      max|
-|:------------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|colWeightedMedians | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|rowWeightedMedians | 1.002081| 1.001328| 1.00066| 1.000831| 1.000112| 1.018216|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowWeightedMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colWeightedMedians | 1.003106| 1.055808| 1.024977| 1.014547| 1.008516| 1.047514|
 _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colWeightedMedians_vs_rowWeightedMedians,100x100,benchmark.png)
@@ -220,52 +205,48 @@ _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 100x10
 > X <- data[["1000x10"]]
 > w <- runif(nrow(X))
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685393 90.1    2637877 140.9  2637877 140.9
-Vcells 1708629 13.1    3344261  25.6 46816319 357.2
-> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 2, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744060 146.6    4703850 251.3  4703850 251.3
+Vcells 3327467  25.4    6324435  48.3  6324435  48.3
+> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 2L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685387 90.1    2637877 140.9  2637877 140.9
-Vcells 1718672 13.2    3344261  25.6 46816319 357.2
-> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 1, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744054 146.6    4703850 251.3  4703850 251.3
+Vcells 3337510  25.5    6324435  48.3  6324435  48.3
+> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 1L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 ```
 
 _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 2.365387| 2.380828| 2.489013| 2.393797| 2.409327| 7.066310|
-|1  |colWeightedMedians   | 2.457830| 2.471076| 2.535319| 2.481639| 2.503686| 7.165582|
+|   |expr                 |      min|       lq|      mean|   median|        uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|2  |apply+weigthedMedian | 0.606561| 0.621669| 0.6986408| 0.634772| 0.7042725| 3.230626|
+|1  |colWeightedMedians   | 0.624654| 0.636499| 0.6934730| 0.657052| 0.7620110| 0.969129|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colWeightedMedians   | 1.039082| 1.037906| 1.018604| 1.036696| 1.039164| 1.014049|
+|   |expr                 |      min|       lq|      mean|   median|       uq|       max|
+|:--|:--------------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |colWeightedMedians   | 1.029829| 1.023855| 0.9926031| 1.035099| 1.081983| 0.2999818|
 _Table: Benchmarking of rowWeightedMedians() and apply+weigthedMedian() on 1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 2.367036| 2.382439| 2.450062| 2.397836| 2.418388| 7.078497|
-|1  |rowWeightedMedians   | 2.461370| 2.476058| 2.588850| 2.484977| 2.511664| 7.208728|
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |apply+weigthedMedian | 0.607979| 0.6226600| 0.6783754| 0.6599450| 0.7222890| 0.848115|
+|1  |rowWeightedMedians   | 0.629870| 0.6500845| 0.7429527| 0.6901555| 0.7793625| 3.261065|
 
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |rowWeightedMedians   | 1.039853| 1.039295| 1.056647| 1.036341| 1.038569| 1.018398|
+|1  |rowWeightedMedians   | 1.036006| 1.044044| 1.095194| 1.045777| 1.079017| 3.845074|
 _Figure: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 1000x10 data  as well as rowWeightedMedians() and apply+weigthedMedian() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colWeightedMedians,1000x10,benchmark.png)
@@ -274,16 +255,16 @@ _Table: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 1000x10
 
 
 
-|expr               |     min|       lq|     mean|   median|       uq|      max|
-|:------------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|colWeightedMedians | 2.45783| 2.471076| 2.535319| 2.481639| 2.503686| 7.165582|
-|rowWeightedMedians | 2.46137| 2.476058| 2.588850| 2.484977| 2.511664| 7.208728|
+|   |expr               |     min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colWeightedMedians | 624.654| 636.4990| 693.4730| 657.0520| 762.0110|  969.129|
+|2  |rowWeightedMedians | 629.870| 650.0845| 742.9527| 690.1555| 779.3625| 3261.065|
 
 
-|expr               |     min|       lq|     mean|   median|       uq|      max|
-|:------------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|colWeightedMedians | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowWeightedMedians | 1.00144| 1.002016| 1.021114| 1.001345| 1.003186| 1.006021|
+|   |expr               |     min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colWeightedMedians | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowWeightedMedians | 1.00835| 1.021344| 1.071351| 1.050382| 1.022771| 3.364944|
 _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colWeightedMedians_vs_rowWeightedMedians,1000x10,benchmark.png)
@@ -295,22 +276,18 @@ _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 1000x1
 > X <- data[["10x1000"]]
 > w <- runif(nrow(X))
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685434 90.1    2637877 140.9  2637877 140.9
-Vcells 1708360 13.1    3344261  25.6 46816319 357.2
-> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 2, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744167 146.6    4703850 251.3  4703850 251.3
+Vcells 3327221  25.4    6324435  48.3  6324435  48.3
+> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 2L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685422 90.1    2637877 140.9  2637877 140.9
-Vcells 1718393 13.2    3344261  25.6 46816319 357.2
-> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 1, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744161 146.6    4703850 251.3  4703850 251.3
+Vcells 3337264  25.5    6324435  48.3  6324435  48.3
+> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 1L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 ```
 
 _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
@@ -319,28 +296,28 @@ _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 10x10
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 21.17153| 21.41556| 21.94643| 21.51429| 21.64450| 26.34097|
-|1  |colWeightedMedians   | 23.10693| 23.30682| 23.95119| 23.41055| 23.61945| 37.68881|
+|2  |apply+weigthedMedian | 2.419653| 2.590805| 2.803733| 2.737059| 2.878315| 5.009734|
+|1  |colWeightedMedians   | 2.778685| 3.050857| 3.234122| 3.192602| 3.348486| 5.788710|
 
 
-|   |expr                 |      min|       lq|     mean|  median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|-------:|--------:|--------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|1  |colWeightedMedians   | 1.091415| 1.088312| 1.091348| 1.08814| 1.091245| 1.430806|
+|   |expr                 |      min|       lq|     mean|   median|      uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|1  |colWeightedMedians   | 1.148382| 1.177571| 1.153506| 1.166435| 1.16335| 1.155493|
 _Table: Benchmarking of rowWeightedMedians() and apply+weigthedMedian() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |apply+weigthedMedian | 21.17690| 21.42599| 21.91165| 21.51314| 21.67914|  26.49623|
-|1  |rowWeightedMedians   | 23.03842| 23.31232| 26.73378| 23.42320| 23.66856| 311.49715|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |apply+weigthedMedian | 2.418433| 2.638389| 2.857776| 2.762694| 2.895669| 5.415002|
+|1  |rowWeightedMedians   | 2.868522| 3.095037| 3.369868| 3.250428| 3.386200| 5.656529|
 
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|1  |rowWeightedMedians   | 1.087904| 1.088039| 1.220071| 1.088785| 1.091766| 11.75628|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowWeightedMedians   | 1.186108| 1.173078| 1.179193| 1.176543| 1.169402| 1.044603|
 _Figure: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 10x1000 data  as well as rowWeightedMedians() and apply+weigthedMedian() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colWeightedMedians,10x1000,benchmark.png)
@@ -349,16 +326,16 @@ _Table: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 10x1000
 
 
 
-|expr               |      min|       lq|     mean|   median|       uq|       max|
-|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|colWeightedMedians | 23.10693| 23.30682| 23.95119| 23.41055| 23.61945|  37.68881|
-|rowWeightedMedians | 23.03842| 23.31232| 26.73378| 23.42320| 23.66856| 311.49715|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colWeightedMedians | 2.778685| 3.050857| 3.234122| 3.192602| 3.348486| 5.788710|
+|2  |rowWeightedMedians | 2.868522| 3.095037| 3.369868| 3.250428| 3.386200| 5.656529|
 
 
-|expr               |       min|       lq|     mean|  median|       uq|      max|
-|:------------------|---------:|--------:|--------:|-------:|--------:|--------:|
-|colWeightedMedians | 1.0000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|rowWeightedMedians | 0.9970352| 1.000236| 1.116178| 1.00054| 1.002079| 8.264976|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colWeightedMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowWeightedMedians | 1.032331| 1.014481| 1.041973| 1.018112| 1.011263| 0.9771657|
 _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colWeightedMedians_vs_rowWeightedMedians,10x1000,benchmark.png)
@@ -370,22 +347,18 @@ _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 10x100
 > X <- data[["100x1000"]]
 > w <- runif(nrow(X))
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685464 90.1    2637877 140.9  2637877 140.9
-Vcells 1708846 13.1    3344261  25.6 46816319 357.2
-> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 2, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744281 146.6    4703850 251.3  4703850 251.3
+Vcells 3327771  25.4    6324435  48.3  6324435  48.3
+> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 2L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685458 90.1    2637877 140.9  2637877 140.9
-Vcells 1808889 13.9    3344261  25.6 46816319 357.2
-> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 1, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744269 146.6    4703850 251.3  4703850 251.3
+Vcells 3427804  26.2    6324435  48.3  6324435  48.3
+> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 1L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 ```
 
 _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
@@ -394,28 +367,28 @@ _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 100x1
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 38.16875| 38.38798| 40.36923| 38.62533| 44.55810| 45.87462|
-|1  |colWeightedMedians   | 40.04128| 40.28220| 41.41913| 40.44735| 40.84153| 47.81280|
-
-
-|   |expr                 |      min|       lq|     mean|   median|        uq|     max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|---------:|-------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.00000|
-|1  |colWeightedMedians   | 1.049059| 1.049344| 1.026007| 1.047172| 0.9165905| 1.04225|
-_Table: Benchmarking of rowWeightedMedians() and apply+weigthedMedian() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
-
+|2  |apply+weigthedMedian | 6.611544| 6.757348| 7.586665| 6.921542| 7.552532| 13.20526|
+|1  |colWeightedMedians   | 7.080323| 7.248291| 8.139158| 7.487266| 7.966787| 13.66102|
 
 
 |   |expr                 |      min|       lq|     mean|   median|      uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|-------:|--------:|
-|2  |apply+weigthedMedian | 39.44644| 39.66635| 44.05287| 39.96955| 40.7231| 322.6844|
-|1  |rowWeightedMedians   | 41.36129| 41.61121| 43.52618| 41.85113| 45.3830|  49.4896|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|1  |colWeightedMedians   | 1.070903| 1.072653| 1.072824| 1.081734| 1.05485| 1.034514|
+_Table: Benchmarking of rowWeightedMedians() and apply+weigthedMedian() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
-|   |expr                 |      min|      lq|      mean|   median|       uq|       max|
-|:--|:--------------------|--------:|-------:|---------:|--------:|--------:|---------:|
-|2  |apply+weigthedMedian | 1.000000| 1.00000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|1  |rowWeightedMedians   | 1.048543| 1.04903| 0.9880443| 1.047075| 1.114429| 0.1533684|
+
+|   |expr                 |      min|       lq|      mean|   median|       uq|       max|
+|:--|:--------------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|2  |apply+weigthedMedian | 6.749100| 6.962986|  7.952623| 7.377853| 7.892010|  14.06639|
+|1  |rowWeightedMedians   | 7.131434| 7.358361| 10.339574| 7.627677| 8.351975| 210.74692|
+
+
+|   |expr                 |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |apply+weigthedMedian | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|1  |rowWeightedMedians   | 1.05665| 1.056782| 1.300146| 1.033861| 1.058282| 14.98231|
 _Figure: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 100x1000 data  as well as rowWeightedMedians() and apply+weigthedMedian() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colWeightedMedians,100x1000,benchmark.png)
@@ -424,16 +397,16 @@ _Table: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 100x100
 
 
 
-|expr               |      min|       lq|     mean|   median|       uq|     max|
-|:------------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|colWeightedMedians | 40.04128| 40.28220| 41.41913| 40.44735| 40.84153| 47.8128|
-|rowWeightedMedians | 41.36129| 41.61121| 43.52618| 41.85113| 45.38300| 49.4896|
+|   |expr               |      min|       lq|      mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|1  |colWeightedMedians | 7.080323| 7.248291|  8.139158| 7.487266| 7.966787|  13.66102|
+|2  |rowWeightedMedians | 7.131434| 7.358361| 10.339574| 7.627677| 8.351975| 210.74692|
 
 
-|expr               |      min|       lq|     mean|   median|       uq|     max|
-|:------------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|colWeightedMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|rowWeightedMedians | 1.032966| 1.032993| 1.050871| 1.034706| 1.111198| 1.03507|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colWeightedMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |rowWeightedMedians | 1.007219| 1.015186| 1.270349| 1.018753| 1.048349| 15.42688|
 _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colWeightedMedians_vs_rowWeightedMedians,100x1000,benchmark.png)
@@ -445,22 +418,18 @@ _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 100x10
 > X <- data[["1000x100"]]
 > w <- runif(nrow(X))
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685501 90.1    2637877 140.9  2637877 140.9
-Vcells 1710294 13.1    3344261  25.6 46816319 357.2
-> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 2, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744391 146.6    4703850 251.3  4703850 251.3
+Vcells 3329282  25.5    6324435  48.3  6324435  48.3
+> colStats <- microbenchmark(colWeightedMedians = colWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 2L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1685495 90.1    2637877 140.9  2637877 140.9
-Vcells 1810337 13.9    3344261  25.6 46816319 357.2
-> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, 
-+     w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
-+     MARGIN = 1, FUN = weightedMedian, w = w, na.rm = FALSE), 
-+     unit = "ms")
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 2744379 146.6    4703850 251.3  4703850 251.3
+Vcells 3429315  26.2    6324435  48.3  6324435  48.3
+> rowStats <- microbenchmark(rowWeightedMedians = rowWeightedMedians(X, w = w, na.rm = FALSE), `apply+weigthedMedian` = apply(X, 
++     MARGIN = 1L, FUN = weightedMedian, w = w, na.rm = FALSE), unit = "ms")
 ```
 
 _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
@@ -469,28 +438,28 @@ _Table: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 1000x
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|       max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |apply+weigthedMedian | 23.45084| 23.53243| 24.56378| 23.57469| 23.76378|  28.53178|
-|1  |colWeightedMedians   | 23.66718| 23.80789| 27.58370| 23.85949| 23.94571| 304.74072|
+|2  |apply+weigthedMedian | 5.911817| 6.054392| 6.546026| 6.138960| 6.523989|  9.422332|
+|1  |colWeightedMedians   | 6.009666| 6.125189| 6.508474| 6.188337| 6.446720| 10.195345|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|1  |colWeightedMedians   | 1.009225| 1.011705| 1.122942| 1.012081| 1.007656| 10.68075|
+|   |expr                 |      min|       lq|      mean|   median|        uq|     max|
+|:--|:--------------------|--------:|--------:|---------:|--------:|---------:|-------:|
+|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.00000|
+|1  |colWeightedMedians   | 1.016551| 1.011693| 0.9942634| 1.008043| 0.9881562| 1.08204|
 _Table: Benchmarking of rowWeightedMedians() and apply+weigthedMedian() on 1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |apply+weigthedMedian | 23.82717| 23.90907| 25.01770| 23.96038| 24.17604|  28.98706|
-|1  |rowWeightedMedians   | 24.14759| 24.23033| 28.10108| 24.33761| 24.64999| 305.92253|
-
-
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |apply+weigthedMedian | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|1  |rowWeightedMedians   | 1.013448| 1.013437| 1.123248| 1.015744| 1.019604| 10.55376|
+|2  |apply+weigthedMedian | 5.948358| 6.119921| 6.696161| 6.235786| 6.724629| 10.35397|
+|1  |rowWeightedMedians   | 6.042995| 6.181548| 6.591437| 6.280135| 6.465522| 10.02613|
+
+
+|   |expr                 |     min|      lq|      mean|   median|       uq|       max|
+|:--|:--------------------|-------:|-------:|---------:|--------:|--------:|---------:|
+|2  |apply+weigthedMedian | 1.00000| 1.00000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |rowWeightedMedians   | 1.01591| 1.01007| 0.9843607| 1.007112| 0.961469| 0.9683374|
 _Figure: Benchmarking of colWeightedMedians() and apply+weigthedMedian() on 1000x100 data  as well as rowWeightedMedians() and apply+weigthedMedian() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colWeightedMedians,1000x100,benchmark.png)
@@ -499,16 +468,16 @@ _Table: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 1000x10
 
 
 
-|expr               |      min|       lq|     mean|   median|       uq|      max|
-|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colWeightedMedians | 23.66718| 23.80789| 27.58370| 23.85949| 23.94571| 304.7407|
-|rowWeightedMedians | 24.14759| 24.23033| 28.10108| 24.33761| 24.64999| 305.9225|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colWeightedMedians | 6.009666| 6.125189| 6.508474| 6.188337| 6.446720| 10.19534|
+|2  |rowWeightedMedians | 6.042995| 6.181548| 6.591437| 6.280135| 6.465522| 10.02613|
 
 
-|expr               |      min|       lq|     mean|   median|       uq|      max|
-|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colWeightedMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowWeightedMedians | 1.020299| 1.017744| 1.018757| 1.020039| 1.029412| 1.003878|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colWeightedMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowWeightedMedians | 1.005546| 1.009201| 1.012747| 1.014834| 1.002916| 0.9834031|
 _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colWeightedMedians_vs_rowWeightedMedians,1000x100,benchmark.png)
@@ -519,35 +488,40 @@ _Figure: Benchmarking of colWeightedMedians() and rowWeightedMedians() on 1000x1
 
 ### Session information
 ```r
-R version 3.2.2 Patched (2015-10-26 r69575)
+R version 3.4.2 (2017-09-28)
 Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 16.04.3 LTS
+
+Matrix products: default
+BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
+LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
 
 locale:
-[1] C
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] methods   stats     graphics  grDevices utils     datasets  base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
-[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
-[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
+[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.1          plyr_1.8.3           highr_0.5.1         
- [4] base64enc_0.1-3      tools_3.2.2          digest_0.6.8        
- [7] annotate_1.48.0      RSQLite_1.0.0        gtable_0.1.2        
-[10] R.cache_0.11.0       DBI_0.3.1            parallel_3.2.2      
-[13] proto_0.3-10         R.rsp_0.20.0         genefilter_1.52.0   
-[16] stringr_1.0.0        S4Vectors_0.8.0      IRanges_2.4.1       
-[19] stats4_3.2.2         grid_3.2.2           Biobase_2.30.0      
-[22] AnnotationDbi_1.32.0 survival_2.38-3      XML_3.98-1.3        
-[25] reshape2_1.4.1       magrittr_1.5         splines_3.2.2       
-[28] scales_0.3.0         MASS_7.3-44          BiocGenerics_0.16.0 
-[31] mime_0.4             colorspace_1.2-6     xtable_1.7-4        
-[34] labeling_0.3         stringi_1.0-1        munsell_0.4.2       
+ [1] genefilter_1.58.1    zoo_1.8-0            clisymbols_1.2.0     memuse_3.0-1         splines_3.4.2       
+ [6] lattice_0.20-35      colorspace_1.3-2     stats4_3.4.2         base64enc_0.1-4      blob_1.1.0          
+[11] XML_3.98-1.9         survival_2.41-3      rlang_0.1.2          DBI_0.7              BiocGenerics_0.22.1 
+[16] bit64_0.9-7          multcomp_1.4-7       prompt_1.0.0         R.cache_0.12.0       plyr_1.8.4          
+[21] munsell_0.4.3        gtable_0.2.0         mvtnorm_1.0-6        codetools_0.2-15     memoise_1.1.0       
+[26] labeling_0.3         Biobase_2.36.2       IRanges_2.10.5       Cairo_1.5-9          parallel_3.4.2      
+[31] markdown_0.8.1       AnnotationDbi_1.38.2 highr_0.6.1          TH.data_1.0-8        Rcpp_0.12.13        
+[36] xtable_1.8-2         scales_0.5.0         S4Vectors_0.14.7     annotate_1.54.0      mime_0.5.1          
+[41] R.rsp_0.41.0-9000    bit_1.1-12           digest_0.6.12        grid_3.4.2           tools_3.4.2         
+[46] bitops_1.0-6         sandwich_2.4-0       lazyeval_0.2.1       RCurl_1.95-4.8       tibble_1.3.4        
+[51] RSQLite_2.0          crayon_1.3.4         MASS_7.3-47          Matrix_1.2-11        compiler_3.4.2      
 ```
-Total processing time was 53.86 secs.
+Total processing time was 16.13 secs.
 
 
 ### Reproducibility
@@ -564,12 +538,12 @@ html <- matrixStats:::benchmark('colWeightedMedians')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-10-27 11:59:28 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:29:28 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA21BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0DA/wdHeIeHuEfH+AgIN8hId4lJdomJtknJ9g+PsE/P8BAQL9yco10dIt1dYp3d4h4eIeVlWqWlmmXl2iYmGeZmWabm2Tn5xjo6Bfp6Rb39wj4+Af//wA2M9hbAAAASXRSTlMAAQIJCgsMJSYnKD4/QGRlZmhpamtsbautrrCxuru8y8zN5ebn6Pn6+///////////////////////////////////////////LsUNcQAAAS9JREFUOI29k21XgkAQhVcFytdSMqMETU26UVqGmpaiFbL//xc1cAhhwVNf6n5i5z67M2dmYOyfJZUqlVLhkKucG7cgmUZTybDz6g0iDeq51PUr37Ds2cy2/C9NeES5puDjxuUk1xnToZsg8pfA3avHQ3lLIi7iWRrkv/OYtkScxBIMgDee0ALoyxHQBJ68JLCjOtQIMIANF7QG9G9fNnHvisCHBVMKgSJgiz7nE+AoBKrAPA3MgepvgR9TSCasrCKH0eB1wBGBFdCO+nAGjMVGPcQb5bd6mQRegN6+1axOs9nGfYcCtfi4NQosdtH7dB+txFIpXQqN1p9B/asRHToyS0jRgpV7nk4nwcq1BJ+x3Gl/v7S9Wmpp/aGquum7w3ZDyrADFYrl8vHBH+ev9AUASW1dmU4h4wAAAABJRU5ErkJggg=="
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

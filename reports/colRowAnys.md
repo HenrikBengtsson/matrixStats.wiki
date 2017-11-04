@@ -22,41 +22,34 @@ This report benchmark the performance of colAnys() and rowAnys() against alterna
 
 ## Data
 ```r
-> rmatrix <- function(nrow, ncol, mode = c("logical", 
-+     "double", "integer", "index"), range = c(-100, +100), naProb = 0) {
+> rmatrix <- function(nrow, ncol, mode = c("logical", "double", "integer", "index"), range = c(-100, 
++     +100), na_prob = 0) {
 +     mode <- match.arg(mode)
 +     n <- nrow * ncol
 +     if (mode == "logical") {
-+         X <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
-+     }
-+     else if (mode == "index") {
-+         X <- seq_len(n)
++         x <- sample(c(FALSE, TRUE), size = n, replace = TRUE)
++     }     else if (mode == "index") {
++         x <- seq_len(n)
 +         mode <- "integer"
++     }     else {
++         x <- runif(n, min = range[1], max = range[2])
 +     }
-+     else {
-+         X <- runif(n, min = range[1], max = range[2])
-+     }
-+     storage.mode(X) <- mode
-+     if (naProb > 0) 
-+         X[sample(n, size = naProb * n)] <- NA
-+     dim(X) <- c(nrow, ncol)
-+     X
++     storage.mode(x) <- mode
++     if (na_prob > 0) 
++         x[sample(n, size = na_prob * n)] <- NA
++     dim(x) <- c(nrow, ncol)
++     x
 + }
 > rmatrices <- function(scale = 10, seed = 1, ...) {
 +     set.seed(seed)
 +     data <- list()
-+     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, 
-+         ...)
-+     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, 
-+         ...)
-+     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, 
-+         ...)
++     data[[1]] <- rmatrix(nrow = scale * 1, ncol = scale * 1, ...)
++     data[[2]] <- rmatrix(nrow = scale * 10, ncol = scale * 10, ...)
++     data[[3]] <- rmatrix(nrow = scale * 100, ncol = scale * 1, ...)
 +     data[[4]] <- t(data[[3]])
-+     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, 
-+         ...)
++     data[[5]] <- rmatrix(nrow = scale * 10, ncol = scale * 100, ...)
 +     data[[6]] <- t(data[[5]])
-+     names(data) <- sapply(data, FUN = function(x) paste(dim(x), 
-+         collapse = "x"))
++     names(data) <- sapply(data, FUN = function(x) paste(dim(x), collapse = "x"))
 +     data
 + }
 > data <- rmatrices(mode = "logical")
@@ -70,54 +63,52 @@ This report benchmark the performance of colAnys() and rowAnys() against alterna
 ```r
 > X <- data[["10x10"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 610594 32.7    1168576 62.5  1168576  62.5
-Vcells 820965  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 2, FUN = any), `colSums > 0` = (colSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1547339 82.7    2637877 140.9  2637877 140.9
+Vcells 2627667 20.1    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, MARGIN = 2L, FUN = any), 
++     `colSums > 0` = (colSums(X) > 0L), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609724 32.6    1168576 62.5  1168576  62.5
-Vcells 818898  6.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 1, FUN = any), `rowSums > 0` = (rowSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546489 82.6    2637877 140.9  2637877 140.9
+Vcells 2626228 20.1    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, MARGIN = 1L, FUN = any), 
++     `rowSums > 0` = (rowSums(X) > 0L), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnys(), apply+any() and colSums > 0() on 10x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-----------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colAnys     | 0.008208| 0.0090690| 0.0120606| 0.009882| 0.0102740| 0.206140|
-|3  |colSums > 0 | 0.015540| 0.0167820| 0.0177762| 0.017436| 0.0180060| 0.055064|
-|2  |apply+any   | 0.087022| 0.0894615| 0.0916286| 0.090435| 0.0917285| 0.154080|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnys     | 0.001703| 0.0019530| 0.0024287| 0.0024300| 0.0026170| 0.010359|
+|3  |colSums > 0 | 0.004075| 0.0047095| 0.0054446| 0.0052845| 0.0056775| 0.025443|
+|2  |apply+any   | 0.023143| 0.0241445| 0.0257721| 0.0248730| 0.0254905| 0.065501|
 
 
-|   |expr        |       min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------|---------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colAnys     |  1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |colSums > 0 |  1.893275| 1.850480| 1.473900| 1.764420| 1.752579| 0.2671194|
-|2  |apply+any   | 10.602096| 9.864539| 7.597337| 9.151488| 8.928217| 0.7474532|
+|   |expr        |       min|        lq|      mean|    median|       uq|      max|
+|:--|:-----------|---------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colAnys     |  1.000000|  1.000000|  1.000000|  1.000000| 1.000000| 1.000000|
+|3  |colSums > 0 |  2.392836|  2.411418|  2.241727|  2.174691| 2.169469| 2.456125|
+|2  |apply+any   | 13.589548| 12.362775| 10.611344| 10.235803| 9.740351| 6.323101|
 _Table: Benchmarking of rowAnys(), apply+any() and rowSums > 0() on 10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|       lq|      mean|    median|        uq|      max|
-|:--|:-----------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |rowAnys     | 0.008791| 0.009655| 0.0105664| 0.0104280| 0.0108615| 0.039264|
-|3  |rowSums > 0 | 0.014404| 0.015599| 0.0166445| 0.0161830| 0.0166025| 0.045436|
-|2  |apply+any   | 0.087036| 0.089011| 0.0912206| 0.0899235| 0.0915885| 0.152251|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnys     | 0.001710| 0.0020360| 0.0024813| 0.0024500| 0.0026485| 0.010717|
+|3  |rowSums > 0 | 0.003775| 0.0042425| 0.0049749| 0.0047970| 0.0050900| 0.020392|
+|2  |apply+any   | 0.022805| 0.0236490| 0.0248361| 0.0242325| 0.0248520| 0.063273|
 
 
-|   |expr        |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowAnys     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |rowSums > 0 | 1.638494| 1.615640| 1.575231| 1.551880| 1.528564| 1.157192|
-|2  |apply+any   | 9.900580| 9.219161| 8.633100| 8.623274| 8.432399| 3.877623|
+|   |expr        |       min|        lq|      mean|   median|       uq|      max|
+|:--|:-----------|---------:|---------:|---------:|--------:|--------:|--------:|
+|1  |rowAnys     |  1.000000|  1.000000|  1.000000| 1.000000| 1.000000| 1.000000|
+|3  |rowSums > 0 |  2.207602|  2.083743|  2.004965| 1.957959| 1.921843| 1.902771|
+|2  |apply+any   | 13.336257| 11.615422| 10.009366| 9.890816| 9.383425| 5.903984|
 _Figure: Benchmarking of colAnys(), apply+any() and colSums > 0() on 10x10 data  as well as rowAnys(), apply+any() and rowSums > 0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnys,10x10,benchmark.png)
@@ -126,16 +117,16 @@ _Table: Benchmarking of colAnys() and rowAnys() on 10x10 data (original and tran
 
 
 
-|expr    |   min|    lq|     mean| median|      uq|     max|
-|:-------|-----:|-----:|--------:|------:|-------:|-------:|
-|colAnys | 8.208| 9.069| 12.06062|  9.882| 10.2740| 206.140|
-|rowAnys | 8.791| 9.655| 10.56638| 10.428| 10.8615|  39.264|
+|   |expr    |   min|    lq|    mean| median|     uq|    max|
+|:--|:-------|-----:|-----:|-------:|------:|------:|------:|
+|1  |colAnys | 1.703| 1.953| 2.42873|   2.43| 2.6170| 10.359|
+|2  |rowAnys | 1.710| 2.036| 2.48129|   2.45| 2.6485| 10.717|
 
 
-|expr    |      min|       lq|      mean|   median|       uq|       max|
-|:-------|--------:|--------:|---------:|--------:|--------:|---------:|
-|colAnys | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|rowAnys | 1.071028| 1.064616| 0.8761059| 1.055252| 1.057183| 0.1904725|
+|   |expr    |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnys | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnys | 1.00411| 1.042499| 1.021641| 1.008231| 1.012037| 1.034559|
 _Figure: Benchmarking of colAnys() and rowAnys() on 10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnys_vs_rowAnys,10x10,benchmark.png)
@@ -146,54 +137,52 @@ _Figure: Benchmarking of colAnys() and rowAnys() on 10x10 data (original and tra
 ```r
 > X <- data[["100x100"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609789 32.6    1168576 62.5  1168576  62.5
-Vcells 820082  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 2, FUN = any), `colSums > 0` = (colSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1545024 82.6    2637877 140.9  2637877 140.9
+Vcells 2242849 17.2    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, MARGIN = 2L, FUN = any), 
++     `colSums > 0` = (colSums(X) > 0L), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609783 32.6    1168576 62.5  1168576  62.5
-Vcells 825125  6.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 1, FUN = any), `rowSums > 0` = (rowSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1545018 82.6    2637877 140.9  2637877 140.9
+Vcells 2247892 17.2    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, MARGIN = 1L, FUN = any), 
++     `rowSums > 0` = (rowSums(X) > 0L), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnys(), apply+any() and colSums > 0() on 100x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|       lq|      mean|    median|        uq|      max|
-|:--|:-----------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colAnys     | 0.010646| 0.011967| 0.0131456| 0.0128855| 0.0134210| 0.049936|
-|3  |colSums > 0 | 0.112903| 0.115132| 0.1174871| 0.1172060| 0.1192135| 0.134544|
-|2  |apply+any   | 0.887763| 0.898928| 0.9085086| 0.9036710| 0.9122040| 1.036561|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnys     | 0.002321| 0.0028370| 0.0034617| 0.0033820| 0.0038465| 0.012123|
+|3  |colSums > 0 | 0.014888| 0.0160125| 0.0170861| 0.0166730| 0.0173360| 0.037110|
+|2  |apply+any   | 0.185152| 0.1949340| 0.2022646| 0.2014485| 0.2052220| 0.289857|
 
 
-|   |expr        |      min|        lq|      mean|    median|        uq|       max|
-|:--|:-----------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnys     |  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |colSums > 0 | 10.60520|  9.620791|  8.937395|  9.095961|  8.882609|  2.694329|
-|2  |apply+any   | 83.38935| 75.117239| 69.111445| 70.130845| 67.968408| 20.757790|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colAnys     |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|3  |colSums > 0 |  6.414477|  5.644166|  4.935788|  4.929923|  4.506954|  3.061123|
+|2  |apply+any   | 79.772512| 68.711315| 58.429775| 59.564902| 53.352918| 23.909676|
 _Table: Benchmarking of rowAnys(), apply+any() and rowSums > 0() on 100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowAnys     | 0.058655| 0.0607500| 0.0621512| 0.0617115| 0.0628420| 0.089887|
-|3  |rowSums > 0 | 0.121065| 0.1224970| 0.1237856| 0.1232760| 0.1238615| 0.139921|
-|2  |apply+any   | 0.891839| 0.9035435| 0.9117492| 0.9093680| 0.9158905| 1.059919|
+|   |expr        |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |rowAnys     | 0.008646| 0.0093870| 0.0100424| 0.0098585| 0.010230| 0.019906|
+|3  |rowSums > 0 | 0.033795| 0.0353175| 0.0362860| 0.0364210| 0.036865| 0.046932|
+|2  |apply+any   | 0.185632| 0.1909175| 0.1989549| 0.1964920| 0.202006| 0.296215|
 
 
 |   |expr        |       min|        lq|      mean|    median|        uq|       max|
 |:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
 |1  |rowAnys     |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |rowSums > 0 |  2.064018|  2.016411|  1.991685|  1.997618|  1.970999|  1.556632|
-|2  |apply+any   | 15.204825| 14.873144| 14.669859| 14.735795| 14.574496| 11.791683|
+|3  |rowSums > 0 |  3.908744|  3.762384|  3.613271|  3.694375|  3.603617|  2.357681|
+|2  |apply+any   | 21.470275| 20.338500| 19.811447| 19.931227| 19.746432| 14.880689|
 _Figure: Benchmarking of colAnys(), apply+any() and colSums > 0() on 100x100 data  as well as rowAnys(), apply+any() and rowSums > 0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnys,100x100,benchmark.png)
@@ -202,16 +191,16 @@ _Table: Benchmarking of colAnys() and rowAnys() on 100x100 data (original and tr
 
 
 
-|expr    |    min|     lq|     mean|  median|     uq|    max|
-|:-------|------:|------:|--------:|-------:|------:|------:|
-|colAnys | 10.646| 11.967| 13.14556| 12.8855| 13.421| 49.936|
-|rowAnys | 58.655| 60.750| 62.15119| 61.7115| 62.842| 89.887|
+|   |expr    |   min|    lq|     mean| median|      uq|    max|
+|:--|:-------|-----:|-----:|--------:|------:|-------:|------:|
+|1  |colAnys | 2.321| 2.837|  3.46167| 3.3820|  3.8465| 12.123|
+|2  |rowAnys | 8.646| 9.387| 10.04242| 9.8585| 10.2300| 19.906|
 
 
-|expr    |      min|      lq|     mean|  median|       uq|      max|
-|:-------|--------:|-------:|--------:|-------:|--------:|--------:|
-|colAnys | 1.000000| 1.00000| 1.000000| 1.00000| 1.000000| 1.000000|
-|rowAnys | 5.509581| 5.07646| 4.727923| 4.78922| 4.682364| 1.800044|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnys | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnys | 3.725119| 3.308777| 2.901033| 2.914991| 2.659561| 1.642003|
 _Figure: Benchmarking of colAnys() and rowAnys() on 100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnys_vs_rowAnys,100x100,benchmark.png)
@@ -222,54 +211,52 @@ _Figure: Benchmarking of colAnys() and rowAnys() on 100x100 data (original and t
 ```r
 > X <- data[["1000x10"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609821 32.6    1168576 62.5  1168576  62.5
-Vcells 820310  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 2, FUN = any), `colSums > 0` = (colSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546422 82.6    2637877 140.9  2637877 140.9
+Vcells 2246747 17.2    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, MARGIN = 2L, FUN = any), 
++     `colSums > 0` = (colSums(X) > 0L), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609815 32.6    1168576 62.5  1168576  62.5
-Vcells 825353  6.3    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 1, FUN = any), `rowSums > 0` = (rowSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546416 82.6    2637877 140.9  2637877 140.9
+Vcells 2251790 17.2    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, MARGIN = 1L, FUN = any), 
++     `rowSums > 0` = (rowSums(X) > 0L), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnys(), apply+any() and colSums > 0() on 1000x10 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colAnys     | 0.007864| 0.0088885| 0.0101290| 0.0097590| 0.0106975| 0.038813|
-|3  |colSums > 0 | 0.109446| 0.1118260| 0.1163172| 0.1159315| 0.1197210| 0.139366|
-|2  |apply+any   | 0.531568| 0.5370945| 0.5431753| 0.5398720| 0.5433965| 0.679800|
+|   |expr        |      min|        lq|      mean|   median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |colAnys     | 0.001595| 0.0019175| 0.0025591| 0.002552| 0.0027920| 0.014084|
+|3  |colSums > 0 | 0.015346| 0.0158720| 0.0169908| 0.016886| 0.0172690| 0.030113|
+|2  |apply+any   | 0.105275| 0.1076520| 0.1105258| 0.108830| 0.1112315| 0.166336|
 
 
-|   |expr        |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colAnys     |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.000000|
-|3  |colSums > 0 | 13.91734| 12.58098| 11.48355| 11.87944| 11.19149|  3.590704|
-|2  |apply+any   | 67.59512| 60.42577| 53.62565| 55.32042| 50.79659| 17.514750|
+|   |expr        |       min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnys     |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|3  |colSums > 0 |  9.621317|  8.277445|  6.639373|  6.616771|  6.185172|  2.13810|
+|2  |apply+any   | 66.003135| 56.141851| 43.189332| 42.644984| 39.839363| 11.81028|
 _Table: Benchmarking of rowAnys(), apply+any() and rowSums > 0() on 1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-----------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowAnys     | 0.065329| 0.0666380| 0.0692869| 0.0678795| 0.069798| 0.103910|
-|3  |rowSums > 0 | 0.119654| 0.1211655| 0.1235471| 0.1221015| 0.122901| 0.147685|
-|2  |apply+any   | 0.545011| 0.5617175| 0.5700558| 0.5662290| 0.573261| 0.691141|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnys     | 0.008406| 0.0089615| 0.0098161| 0.0094625| 0.0098925| 0.019874|
+|3  |rowSums > 0 | 0.034525| 0.0351650| 0.0366222| 0.0359540| 0.0363430| 0.052746|
+|2  |apply+any   | 0.105887| 0.1082770| 0.1137581| 0.1100135| 0.1138085| 0.183546|
 
 
-|   |expr        |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowAnys     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |rowSums > 0 | 1.831560| 1.818264| 1.783124| 1.798798| 1.760810| 1.421278|
-|2  |apply+any   | 8.342558| 8.429387| 8.227469| 8.341679| 8.213144| 6.651343|
+|   |expr        |       min|        lq|      mean|   median|        uq|      max|
+|:--|:-----------|---------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowAnys     |  1.000000|  1.000000|  1.000000|  1.00000|  1.000000| 1.000000|
+|3  |rowSums > 0 |  4.107185|  3.924008|  3.730845|  3.79963|  3.673793| 2.654020|
+|2  |apply+any   | 12.596598| 12.082464| 11.588965| 11.62626| 11.504524| 9.235484|
 _Figure: Benchmarking of colAnys(), apply+any() and colSums > 0() on 1000x10 data  as well as rowAnys(), apply+any() and rowSums > 0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnys,1000x10,benchmark.png)
@@ -278,16 +265,16 @@ _Table: Benchmarking of colAnys() and rowAnys() on 1000x10 data (original and tr
 
 
 
-|expr    |    min|      lq|     mean|  median|      uq|     max|
-|:-------|------:|-------:|--------:|-------:|-------:|-------:|
-|colAnys |  7.864|  8.8885| 10.12902|  9.7590| 10.6975|  38.813|
-|rowAnys | 65.329| 66.6380| 69.28690| 67.8795| 69.7980| 103.910|
+|   |expr    |   min|     lq|    mean| median|     uq|    max|
+|:--|:-------|-----:|------:|-------:|------:|------:|------:|
+|1  |colAnys | 1.595| 1.9175| 2.55910| 2.5520| 2.7920| 14.084|
+|2  |rowAnys | 8.406| 8.9615| 9.81607| 9.4625| 9.8925| 19.874|
 
 
-|expr    |     min|       lq|     mean|   median|       uq|      max|
-|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
-|colAnys | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|rowAnys | 8.30735| 7.497103| 6.840435| 6.955579| 6.524702| 2.677196|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnys | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnys | 5.270219| 4.673533| 3.835751| 3.707876| 3.543159| 1.411105|
 _Figure: Benchmarking of colAnys() and rowAnys() on 1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnys_vs_rowAnys,1000x10,benchmark.png)
@@ -298,54 +285,52 @@ _Figure: Benchmarking of colAnys() and rowAnys() on 1000x10 data (original and t
 ```r
 > X <- data[["10x1000"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609860 32.6    1168576 62.5  1168576  62.5
-Vcells 820930  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 2, FUN = any), `colSums > 0` = (colSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546522 82.6    2637877 140.9  2637877 140.9
+Vcells 2247409 17.2    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, MARGIN = 2L, FUN = any), 
++     `colSums > 0` = (colSums(X) > 0L), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609854 32.6    1168576 62.5  1168576  62.5
-Vcells 825973  6.4    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 1, FUN = any), `rowSums > 0` = (rowSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546516 82.6    2637877 140.9  2637877 140.9
+Vcells 2252452 17.2    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, MARGIN = 1L, FUN = any), 
++     `rowSums > 0` = (rowSums(X) > 0L), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnys(), apply+any() and colSums > 0() on 10x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colAnys     | 0.039006| 0.0411150| 0.0440303| 0.0424855| 0.0455625| 0.070887|
-|3  |colSums > 0 | 0.131860| 0.1337025| 0.1367339| 0.1353715| 0.1378785| 0.155815|
-|2  |apply+any   | 4.068318| 4.1340610| 4.3218052| 4.2165515| 4.3184480| 7.357807|
+|   |expr        |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colAnys     | 0.006987| 0.0083785| 0.0102824| 0.0098215| 0.011393| 0.024815|
+|3  |colSums > 0 | 0.013284| 0.0149865| 0.0168333| 0.0162495| 0.017935| 0.038836|
+|2  |apply+any   | 0.872251| 0.9157880| 0.9889950| 0.9779865| 1.019747| 2.514878|
 
 
-|   |expr        |        min|         lq|      mean|    median|       uq|        max|
-|:--|:-----------|----------:|----------:|---------:|---------:|--------:|----------:|
-|1  |colAnys     |   1.000000|   1.000000|  1.000000|  1.000000|  1.00000|   1.000000|
-|3  |colSums > 0 |   3.380506|   3.251915|  3.105452|  3.186299|  3.02614|   2.198076|
-|2  |apply+any   | 104.299800| 100.548729| 98.155318| 99.246837| 94.78075| 103.796281|
+|   |expr        |        min|         lq|     mean|    median|        uq|        max|
+|:--|:-----------|----------:|----------:|--------:|---------:|---------:|----------:|
+|1  |colAnys     |   1.000000|   1.000000|  1.00000|  1.000000|  1.000000|   1.000000|
+|3  |colSums > 0 |   1.901245|   1.788685|  1.63710|  1.654483|  1.574212|   1.565021|
+|2  |apply+any   | 124.839130| 109.302142| 96.18319| 99.576083| 89.506451| 101.345073|
 _Table: Benchmarking of rowAnys(), apply+any() and rowSums > 0() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr        |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowAnys     | 0.092508| 0.0946965| 0.0978185| 0.0960280| 0.0981950| 0.137121|
-|3  |rowSums > 0 | 0.141432| 0.1428935| 0.1451014| 0.1438815| 0.1462375| 0.172133|
-|2  |apply+any   | 4.040057| 4.1275185| 4.3054893| 4.1923300| 4.3044870| 7.447980|
+|1  |rowAnys     | 0.018290| 0.0215535| 0.0237549| 0.0233365| 0.0256555| 0.039056|
+|3  |rowSums > 0 | 0.030236| 0.0331615| 0.0368063| 0.0360125| 0.0383990| 0.080718|
+|2  |apply+any   | 0.872326| 0.9133965| 0.9879920| 0.9780370| 1.0143275| 2.603296|
 
 
 |   |expr        |       min|        lq|      mean|    median|        uq|       max|
 |:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
 |1  |rowAnys     |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|3  |rowSums > 0 |  1.528862|  1.508963|  1.483375|  1.498329|  1.489256|  1.255337|
-|2  |apply+any   | 43.672515| 43.586812| 44.015100| 43.657371| 43.836112| 54.316844|
+|3  |rowSums > 0 |  1.653144|  1.538567|  1.549422|  1.543183|  1.496716|  2.066725|
+|2  |apply+any   | 47.694150| 42.378106| 41.591152| 41.910184| 39.536454| 66.655469|
 _Figure: Benchmarking of colAnys(), apply+any() and colSums > 0() on 10x1000 data  as well as rowAnys(), apply+any() and rowSums > 0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnys,10x1000,benchmark.png)
@@ -354,16 +339,16 @@ _Table: Benchmarking of colAnys() and rowAnys() on 10x1000 data (original and tr
 
 
 
-|expr    |    min|      lq|     mean|  median|      uq|     max|
-|:-------|------:|-------:|--------:|-------:|-------:|-------:|
-|colAnys | 39.006| 41.1150| 44.03027| 42.4855| 45.5625|  70.887|
-|rowAnys | 92.508| 94.6965| 97.81846| 96.0280| 98.1950| 137.121|
+|   |expr    |    min|      lq|     mean|  median|      uq|    max|
+|:--|:-------|------:|-------:|--------:|-------:|-------:|------:|
+|1  |colAnys |  6.987|  8.3785| 10.28241|  9.8215| 11.3930| 24.815|
+|2  |rowAnys | 18.290| 21.5535| 23.75486| 23.3365| 25.6555| 39.056|
 
 
-|expr    |      min|       lq|     mean|   median|       uq|     max|
-|:-------|--------:|--------:|--------:|--------:|--------:|-------:|
-|colAnys | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|rowAnys | 2.371635| 2.303211| 2.221618| 2.260254| 2.155171| 1.93436|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnys | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnys | 2.617719| 2.572477| 2.310242| 2.376063| 2.251865| 1.573887|
 _Figure: Benchmarking of colAnys() and rowAnys() on 10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnys_vs_rowAnys,10x1000,benchmark.png)
@@ -374,54 +359,52 @@ _Figure: Benchmarking of colAnys() and rowAnys() on 10x1000 data (original and t
 ```r
 > X <- data[["100x1000"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609894 32.6    1168576 62.5  1168576  62.5
-Vcells 821323  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 2, FUN = any), `colSums > 0` = (colSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546639 82.6    2637877 140.9  2637877 140.9
+Vcells 2247856 17.2    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, MARGIN = 2L, FUN = any), 
++     `colSums > 0` = (colSums(X) > 0L), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609888 32.6    1168576 62.5  1168576  62.5
-Vcells 871366  6.7    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 1, FUN = any), `rowSums > 0` = (rowSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546633 82.6    2637877 140.9  2637877 140.9
+Vcells 2297899 17.6    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, MARGIN = 1L, FUN = any), 
++     `rowSums > 0` = (rowSums(X) > 0L), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnys(), apply+any() and colSums > 0() on 100x1000 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|      mean|   median|        uq|       max|
-|:--|:-----------|--------:|---------:|---------:|--------:|---------:|---------:|
-|1  |colAnys     | 0.039851| 0.0416155| 0.0476044| 0.043174| 0.0507645|  0.086145|
-|3  |colSums > 0 | 0.998985| 1.0116925| 1.0195948| 1.016805| 1.0271710|  1.053715|
-|2  |apply+any   | 8.411276| 8.5289245| 9.0729662| 8.564016| 8.6145920| 14.420546|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnys     | 0.007786| 0.0106910| 0.0149922| 0.0124175| 0.0168370| 0.060268|
+|3  |colSums > 0 | 0.088955| 0.0950635| 0.1053874| 0.1019905| 0.1104035| 0.164139|
+|2  |apply+any   | 1.430840| 1.5435210| 1.8745163| 1.6416605| 1.8169540| 6.930073|
 
 
-|   |expr        |      min|        lq|      mean|    median|        uq|       max|
-|:--|:-----------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnys     |   1.0000|   1.00000|   1.00000|   1.00000|   1.00000|   1.00000|
-|3  |colSums > 0 |  25.0680|  24.31047|  21.41808|  23.55132|  20.23404|  12.23188|
-|2  |apply+any   | 211.0681| 204.94586| 190.59096| 198.36051| 169.69717| 167.39853|
+|   |expr        |       min|         lq|     mean|     median|         uq|        max|
+|:--|:-----------|---------:|----------:|--------:|----------:|----------:|----------:|
+|1  |colAnys     |   1.00000|   1.000000|   1.0000|   1.000000|   1.000000|   1.000000|
+|3  |colSums > 0 |  11.42499|   8.891918|   7.0295|   8.213449|   6.557195|   2.723485|
+|2  |apply+any   | 183.77087| 144.375737| 125.0331| 132.205396| 107.914355| 114.987605|
 _Table: Benchmarking of rowAnys(), apply+any() and rowSums > 0() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|       mean|   median|       uq|        max|
-|:--|:-----------|--------:|---------:|----------:|--------:|--------:|----------:|
-|1  |rowAnys     | 0.521678| 0.5349515|  0.5524578| 0.548217| 0.566695|   0.625422|
-|3  |rowSums > 0 | 1.076895| 1.0798260|  1.0909369| 1.087271| 1.095307|   1.286463|
-|2  |apply+any   | 8.533464| 8.6245940| 10.2099466| 8.676155| 8.749274| 114.973244|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnys     | 0.061020| 0.0666640| 0.0734508| 0.0721190| 0.0777135| 0.095234|
+|3  |rowSums > 0 | 0.245088| 0.2616005| 0.2788443| 0.2768375| 0.2964365| 0.318590|
+|2  |apply+any   | 1.448430| 1.5766800| 1.8873060| 1.6622665| 1.8091635| 6.831310|
 
 
-|   |expr        |       min|        lq|      mean|    median|        uq|        max|
-|:--|:-----------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |rowAnys     |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
-|3  |rowSums > 0 |  2.064291|  2.018549|  1.974697|  1.983287|  1.932798|   2.056952|
-|2  |apply+any   | 16.357723| 16.122198| 18.480954| 15.826133| 15.439123| 183.833066|
+|   |expr        |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowAnys     |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|3  |rowSums > 0 |  4.016519|  3.924164|  3.796342|  3.838621|  3.814479|  3.345339|
+|2  |apply+any   | 23.736971| 23.651146| 25.694836| 23.048940| 23.279913| 71.731840|
 _Figure: Benchmarking of colAnys(), apply+any() and colSums > 0() on 100x1000 data  as well as rowAnys(), apply+any() and rowSums > 0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnys,100x1000,benchmark.png)
@@ -430,16 +413,16 @@ _Table: Benchmarking of colAnys() and rowAnys() on 100x1000 data (original and t
 
 
 
-|expr    |     min|       lq|      mean|  median|       uq|     max|
-|:-------|-------:|--------:|---------:|-------:|--------:|-------:|
-|colAnys |  39.851|  41.6155|  47.60439|  43.174|  50.7645|  86.145|
-|rowAnys | 521.678| 534.9515| 552.45776| 548.217| 566.6950| 625.422|
+|   |expr    |    min|     lq|     mean|  median|      uq|    max|
+|:--|:-------|------:|------:|--------:|-------:|-------:|------:|
+|1  |colAnys |  7.786| 10.691| 14.99216| 12.4175| 16.8370| 60.268|
+|2  |rowAnys | 61.020| 66.664| 73.45079| 72.1190| 77.7135| 95.234|
 
 
-|expr    |      min|       lq|     mean|   median|       uq|      max|
-|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|colAnys |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
-|rowAnys | 13.09071| 12.85462| 11.60519| 12.69785| 11.16321| 7.260108|
+|   |expr    |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colAnys | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |rowAnys | 7.837144| 6.235525| 4.89928| 5.807852| 4.615638| 1.580175|
 _Figure: Benchmarking of colAnys() and rowAnys() on 100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnys_vs_rowAnys,100x1000,benchmark.png)
@@ -450,54 +433,52 @@ _Figure: Benchmarking of colAnys() and rowAnys() on 100x1000 data (original and 
 ```r
 > X <- data[["1000x100"]]
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609930 32.6    1168576 62.5  1168576  62.5
-Vcells 821859  6.3    2720218 20.8 46816319 357.2
-> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 2, FUN = any), `colSums > 0` = (colSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546743 82.7    2637877 140.9  2637877 140.9
+Vcells 2248453 17.2    5986528  45.7 55745682 425.4
+> colStats <- microbenchmark(colAnys = colAnys(X), `apply+any` = apply(X, MARGIN = 2L, FUN = any), 
++     `colSums > 0` = (colSums(X) > 0L), unit = "ms")
 > X <- t(X)
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 609924 32.6    1168576 62.5  1168576  62.5
-Vcells 871902  6.7    2720218 20.8 46816319 357.2
-> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, 
-+     MARGIN = 1, FUN = any), `rowSums > 0` = (rowSums(X) > 0), 
-+     unit = "ms")
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1546737 82.7    2637877 140.9  2637877 140.9
+Vcells 2298496 17.6    5986528  45.7 55745682 425.4
+> rowStats <- microbenchmark(rowAnys = rowAnys(X), `apply+any` = apply(X, MARGIN = 1L, FUN = any), 
++     `rowSums > 0` = (rowSums(X) > 0L), unit = "ms")
 ```
 
 _Table: Benchmarking of colAnys(), apply+any() and colSums > 0() on 1000x100 data. The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-----------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colAnys     | 0.011281| 0.0128980| 0.0177683| 0.015574| 0.0191975| 0.044873|
-|3  |colSums > 0 | 0.963761| 0.9742825| 1.0047728| 0.996334| 1.0276500| 1.125532|
-|2  |apply+any   | 4.893679| 4.9315610| 5.2398953| 4.945896| 4.9852920| 8.665429|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colAnys     | 0.002472| 0.0032485| 0.0058619| 0.0040445| 0.0056120| 0.033964|
+|3  |colSums > 0 | 0.096057| 0.1067210| 0.1137401| 0.1129235| 0.1178005| 0.201351|
+|2  |apply+any   | 0.771917| 0.8310710| 0.9901371| 0.8874650| 0.9178215| 3.451030|
 
 
-|   |expr        |       min|        lq|      mean|    median|        uq|       max|
-|:--|:-----------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colAnys     |   1.00000|   1.00000|   1.00000|   1.00000|   1.00000|   1.00000|
-|3  |colSums > 0 |  85.43223|  75.53749|  56.54874|  63.97419|  53.53041|  25.08261|
-|2  |apply+any   | 433.79833| 382.35083| 294.90199| 317.57391| 259.68444| 193.11009|
+|   |expr        |       min|        lq|      mean|    median|        uq|        max|
+|:--|:-----------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |colAnys     |   1.00000|   1.00000|   1.00000|   1.00000|   1.00000|   1.000000|
+|3  |colSums > 0 |  38.85801|  32.85239|  19.40329|  27.92026|  20.99082|   5.928365|
+|2  |apply+any   | 312.26416| 255.83223| 168.91061| 219.42515| 163.54624| 101.608468|
 _Table: Benchmarking of rowAnys(), apply+any() and rowSums > 0() on 1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr        |      min|       lq|      mean|   median|        uq|      max|
-|:--|:-----------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |rowAnys     | 0.475031| 0.490464| 0.5001486| 0.498712| 0.5065605| 0.536498|
-|3  |rowSums > 0 | 1.067013| 1.069440| 1.0745742| 1.072851| 1.0777070| 1.113528|
-|2  |apply+any   | 4.964915| 5.008239| 5.3207266| 5.024013| 5.0461920| 8.677256|
+|   |expr        |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowAnys     | 0.056711| 0.0608810| 0.0664069| 0.0643285| 0.0708620| 0.088155|
+|3  |rowSums > 0 | 0.248245| 0.2604130| 0.2811023| 0.2798455| 0.3020260| 0.323812|
+|2  |apply+any   | 0.731912| 0.7910725| 0.9393861| 0.8394575| 0.9040805| 3.584851|
 
 
-|   |expr        |       min|        lq|     mean|    median|       uq|       max|
-|:--|:-----------|---------:|---------:|--------:|---------:|--------:|---------:|
-|1  |rowAnys     |  1.000000|  1.000000|  1.00000|  1.000000| 1.000000|  1.000000|
-|3  |rowSums > 0 |  2.246197|  2.180465|  2.14851|  2.151244| 2.127499|  2.075549|
-|2  |apply+any   | 10.451771| 10.211225| 10.63829| 10.073977| 9.961677| 16.173883|
+|   |expr        |      min|       lq|     mean|    median|        uq|       max|
+|:--|:-----------|--------:|--------:|--------:|---------:|---------:|---------:|
+|1  |rowAnys     |  1.00000|  1.00000|  1.00000|  1.000000|  1.000000|  1.000000|
+|3  |rowSums > 0 |  4.37737|  4.27741|  4.23303|  4.350257|  4.262172|  3.673212|
+|2  |apply+any   | 12.90600| 12.99375| 14.14592| 13.049543| 12.758326| 40.665317|
 _Figure: Benchmarking of colAnys(), apply+any() and colSums > 0() on 1000x100 data  as well as rowAnys(), apply+any() and rowSums > 0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colAnys,1000x100,benchmark.png)
@@ -506,16 +487,16 @@ _Table: Benchmarking of colAnys() and rowAnys() on 1000x100 data (original and t
 
 
 
-|expr    |     min|      lq|      mean|  median|       uq|     max|
-|:-------|-------:|-------:|---------:|-------:|--------:|-------:|
-|colAnys |  11.281|  12.898|  17.76826|  15.574|  19.1975|  44.873|
-|rowAnys | 475.031| 490.464| 500.14855| 498.712| 506.5605| 536.498|
+|   |expr    |    min|      lq|     mean|  median|     uq|    max|
+|:--|:-------|------:|-------:|--------:|-------:|------:|------:|
+|1  |colAnys |  2.472|  3.2485|  5.86190|  4.0445|  5.612| 33.964|
+|2  |rowAnys | 56.711| 60.8810| 66.40687| 64.3285| 70.862| 88.155|
 
 
-|expr    |      min|       lq|     mean|   median|      uq|      max|
-|:-------|--------:|--------:|--------:|--------:|-------:|--------:|
-|colAnys |  1.00000|  1.00000|  1.00000|  1.00000|  1.0000|  1.00000|
-|rowAnys | 42.10894| 38.02636| 28.14843| 32.02209| 26.3868| 11.95592|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colAnys |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |rowAnys | 22.94134| 18.74127| 11.32856| 15.90518| 12.62687| 2.595542|
 _Figure: Benchmarking of colAnys() and rowAnys() on 1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colAnys_vs_rowAnys,1000x100,benchmark.png)
@@ -526,29 +507,35 @@ _Figure: Benchmarking of colAnys() and rowAnys() on 1000x100 data (original and 
 
 ### Session information
 ```r
-R version 3.2.2 Patched (2015-10-26 r69575)
+R version 3.4.2 (2017-09-28)
 Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 16.04.3 LTS
+
+Matrix products: default
+BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
+LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
 
 locale:
-[1] C
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] methods   stats     graphics  grDevices utils     datasets  base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.15.0  
-[4] ggplot2_1.0.1        knitr_1.11           R.devices_2.13.1    
-[7] R.utils_2.1.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
+[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.1      magrittr_1.5     MASS_7.3-44      munsell_0.4.2   
- [5] colorspace_1.2-6 R.cache_0.11.0   stringr_1.0.0    highr_0.5.1     
- [9] plyr_1.8.3       tools_3.2.2      grid_3.2.2       gtable_0.1.2    
-[13] digest_0.6.8     R.rsp_0.20.0     reshape2_1.4.1   base64enc_0.1-3 
-[17] mime_0.4         labeling_0.3     stringi_1.0-1    scales_0.3.0    
-[21] proto_0.3-10    
+ [1] Rcpp_0.12.13      compiler_3.4.2    plyr_1.8.4        highr_0.6.1       base64enc_0.1-4   tools_3.4.2      
+ [7] digest_0.6.12     tibble_1.3.4      gtable_0.2.0      R.cache_0.12.0    lattice_0.20-35   rlang_0.1.2      
+[13] Matrix_1.2-11     mvtnorm_1.0-6     R.rsp_0.41.0-9000 grid_3.4.2        prompt_1.0.0      survival_2.41-3  
+[19] multcomp_1.4-7    TH.data_1.0-8     scales_0.5.0      clisymbols_1.2.0  codetools_0.2-15  splines_3.4.2    
+[25] MASS_7.3-47       mime_0.5.1        memuse_3.0-1      colorspace_1.3-2  labeling_0.3      sandwich_2.4-0   
+[31] lazyeval_0.2.1    munsell_0.4.3     markdown_0.8.1    crayon_1.3.4      Cairo_1.5-9       zoo_1.8-0        
 ```
-Total processing time was 14.8 secs.
+Total processing time was 7.13 secs.
 
 
 ### Reproducibility
@@ -565,12 +552,12 @@ html <- matrixStats:::benchmark('colAnys')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-10-27 11:29:55 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:05:38 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABI1BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0GBvkHB/gfH+AgIN8hId4iIt0kJNslJdomJtk+PsE/P8BAQL9yco10dIt1dYp2dol9fYJ/f4CAgH+Dg3yVlWqWlmmYmGeZmWacnGOdnWKenmGfn2CgoF+hoV6iol3l5Rrm5hno6Bfy8g3z8wz39wj4+Af5+Qb//wAmJPJOAAAAYXRSTlMAAQMGBwgJCgsMDiUmKD4/QFlaXF1eY2RmaGprbJ+goaWqrK2vsbu8vsTGx8jh5OXm5/Lz+vv/////////////////////////////////////////////////////////hU9TewAAATpJREFUOI29k9daAjEQhYNuUxewgBV7w4KiyFlQFBbsvRdEdt//KZzwLWy2oFf6XyU5J9/MZCaM/TNqNB6Pyt1UJZXOg8inU0qYnsyiw1YyIMtzXCiYtZpZ4KtZX6D+TTos39dton5Xps2GJuo9y3T72rIdrCsDWIoIhgm68mYLPNPBmKtrO8C57eEUyKodQwI4tLyG5gEw3DEs+AJwnoD5ti7lsN/wGxpF5Hodgw6Yft22S4DuGAaB46BBqONXQ3gIKmPgpyQ/i9htJ8nLfPUbHoUy2QhQanr1L89DaTQKZ17DCbDtPjUbp5RfRP2BDkaFbkao3cal2+4Lavei2G7Wt84H5vaDy+83R7RZU5kHaaY1cpVqtWLw1bTE/CQy7tBmhgIyoUyttsZ+b2UydOw5sh6L6V0/zl/xDYw9kI6Afx8rAAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA21BMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0DA/wdHeIeHuEfH+AgIN8hId4lJdomJtknJ9g+PsE/P8BAQL9yco10dIt1dYp3d4h4eIeVlWqWlmmXl2iYmGeZmWabm2Tn5xjo6Bfp6Rb39wj4+Af//wA2M9hbAAAASXRSTlMAAQIJCgsMJSYnKD4/QGRlZmhpamtsbautrrCxuru8y8zN5ebn6Pn6+///////////////////////////////////////////LsUNcQAAAS9JREFUOI29k21XgkAQhVcFytdSMqMETU26UVqGmpaiFbL//xc1cAhhwVNf6n5i5z67M2dmYOyfJZUqlVLhkKucG7cgmUZTybDz6g0iDeq51PUr37Ds2cy2/C9NeES5puDjxuUk1xnToZsg8pfA3avHQ3lLIi7iWRrkv/OYtkScxBIMgDee0ALoyxHQBJ68JLCjOtQIMIANF7QG9G9fNnHvisCHBVMKgSJgiz7nE+AoBKrAPA3MgepvgR9TSCasrCKH0eB1wBGBFdCO+nAGjMVGPcQb5bd6mQRegN6+1axOs9nGfYcCtfi4NQosdtH7dB+txFIpXQqN1p9B/asRHToyS0jRgpV7nk4nwcq1BJ+x3Gl/v7S9Wmpp/aGquum7w3ZDyrADFYrl8vHBH+ev9AUASW1dmU4h4wAAAABJRU5ErkJggg=="
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

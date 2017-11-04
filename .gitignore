@@ -3,9 +3,13 @@
 **/*~
 .html
 allocMatrix*
+figures/allocMatrix*
 allocVector*
+figures/allocVector*
 meanOver*
 sumOver*
 x_OP_y*
-t_x_OP_y*
+figures/x_OP_y*
+t_tx_OP_y*
+figures/t_tx_OP_y*
 
