@@ -3,7 +3,6 @@
 
 
 
-
 [matrixStats]: Benchmark report
 
 ---------------------------------------
@@ -97,16 +96,16 @@ and
 > X <- data[["10x10"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2578752 137.8    3886542 207.6  3205452 171.2
-Vcells 2834894  21.7    5203696  39.8  3734038  28.5
+Ncells 3052339 163.1    5723390 305.7  5723390 305.7
+Vcells 5413219  41.3   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2582313 138.0    3886542 207.6  3205452 171.2
-Vcells 2843609  21.7    5203696  39.8  3734038  28.5
+Ncells 3051283 163.0    5723390 305.7  5723390 305.7
+Vcells 5410542  41.3   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -116,38 +115,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   | 0.002010| 0.0026450| 0.0048928| 0.0031125| 0.0035345| 0.183388|
-|2  |colVarColMeans            | 0.011208| 0.0122285| 0.0140952| 0.0136580| 0.0145670| 0.049683|
-|4  |genefilter::rowVars(t(.)) | 0.034815| 0.0366170| 0.0456727| 0.0389800| 0.0411860| 0.661023|
-|3  |apply+var                 | 0.177330| 0.1823135| 0.1891580| 0.1855790| 0.1888250| 0.417370|
+|   |expr                      |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colVars                   | 0.001649| 0.0021030| 0.0030846| 0.0028735| 0.003309| 0.013765|
+|2  |colVarColMeans            | 0.009753| 0.0104295| 0.0132316| 0.0122390| 0.013339| 0.045027|
+|4  |genefilter::rowVars(t(.)) | 0.036628| 0.0392095| 0.0528129| 0.0417365| 0.044717| 0.855639|
+|3  |apply+var                 | 0.079004| 0.0822490| 0.0890740| 0.0843025| 0.087653| 0.169997|
 
 
 |   |expr                      |       min|        lq|      mean|    median|        uq|       max|
 |:--|:-------------------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colVars                   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
-|2  |colVarColMeans            |  5.576119|  4.623251|  2.880791|  4.388112|  4.121375| 0.2709174|
-|4  |genefilter::rowVars(t(.)) | 17.320895| 13.843856|  9.334631| 12.523695| 11.652567| 3.6045052|
-|3  |apply+var                 | 88.223881| 68.927599| 38.660329| 59.623775| 53.423398| 2.2758850|
+|1  |colVars                   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|2  |colVarColMeans            |  5.914494|  4.959344|  4.289607|  4.259266|  4.031127|  3.271122|
+|4  |genefilter::rowVars(t(.)) | 22.212250| 18.644555| 17.121709| 14.524622| 13.513750| 62.160480|
+|3  |apply+var                 | 47.910249| 39.110319| 28.877383| 29.337915| 26.489272| 12.349946|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowVars             | 0.001788| 0.0021415| 0.0047695| 0.0027875| 0.0032770| 0.203815|
-|2  |rowVarRowMeans      | 0.010820| 0.0117490| 0.0130763| 0.0128155| 0.0138950| 0.028081|
-|4  |genefilter::rowVars | 0.029095| 0.0309370| 0.0340367| 0.0333580| 0.0354150| 0.089192|
-|3  |apply+var           | 0.176299| 0.1826570| 0.1877903| 0.1858130| 0.1906085| 0.262391|
+|1  |rowVars             | 0.003857| 0.0051165| 0.0077752| 0.0067195| 0.0079420| 0.038191|
+|2  |rowVarRowMeans      | 0.025848| 0.0289835| 0.0357865| 0.0313225| 0.0340590| 0.127854|
+|4  |genefilter::rowVars | 0.078890| 0.0820350| 0.0963818| 0.0902670| 0.0973720| 0.188602|
+|3  |apply+var           | 0.215382| 0.2213415| 0.2527374| 0.2259455| 0.2443795| 0.539522|
 
 
 |   |expr                |       min|        lq|      mean|    median|        uq|       max|
 |:--|:-------------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
-|2  |rowVarRowMeans      |  6.051454|  5.486341|  2.741669|  4.597489|  4.240159| 0.1377769|
-|4  |genefilter::rowVars | 16.272371| 14.446416|  7.136378| 11.966995| 10.807141| 0.4376125|
-|3  |apply+var           | 98.601230| 85.293953| 39.373497| 66.659372| 58.165548| 1.2873979|
+|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|2  |rowVarRowMeans      |  6.701581|  5.664712|  4.602619|  4.661433|  4.288466|  3.347752|
+|4  |genefilter::rowVars | 20.453720| 16.033421| 12.395995| 13.433589| 12.260388|  4.938389|
+|3  |apply+var           | 55.841846| 43.260334| 32.505409| 33.625344| 30.770524| 14.126941|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on integer+10x10 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,integer,10x10,benchmark.png)
@@ -156,16 +155,16 @@ _Table: Benchmarking of colVars() and rowVars() on integer+10x10 data (original 
 
 
 
-|   |expr    |   min|     lq|    mean| median|     uq|     max|
-|:--|:-------|-----:|------:|-------:|------:|------:|-------:|
-|2  |rowVars | 1.788| 2.1415| 4.76946| 2.7875| 3.2770| 203.815|
-|1  |colVars | 2.010| 2.6450| 4.89282| 3.1125| 3.5345| 183.388|
+|   |expr    |   min|     lq|    mean| median|    uq|    max|
+|:--|:-------|-----:|------:|-------:|------:|-----:|------:|
+|1  |colVars | 1.649| 2.1030| 3.08456| 2.8735| 3.309| 13.765|
+|2  |rowVars | 3.857| 5.1165| 7.77524| 6.7195| 7.942| 38.191|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |rowVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colVars | 1.124161| 1.235116| 1.025865| 1.116592| 1.078578| 0.8997768|
+|   |expr    |      min|       lq|     mean|   median|       uq|    max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|------:|
+|1  |colVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000|
+|2  |rowVars | 2.338993| 2.432953| 2.520697| 2.338437| 2.400121| 2.7745|
 _Figure: Benchmarking of colVars() and rowVars() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,integer,10x10,benchmark.png)
@@ -176,16 +175,16 @@ _Figure: Benchmarking of colVars() and rowVars() on integer+10x10 data (original
 > X <- data[["100x100"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2719326 145.3    4703850 251.3  3886542 207.6
-Vcells 3076544  23.5    5203696  39.8  3734038  28.5
+Ncells 3050596 163.0    5723390 305.7  5723390 305.7
+Vcells 5027582  38.4   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2719329 145.3    4703850 251.3  3886542 207.6
-Vcells 3081602  23.6    5203696  39.8  5203696  39.8
+Ncells 3050584 163.0    5723390 305.7  5723390 305.7
+Vcells 5032615  38.4   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -197,36 +196,36 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 |   |expr                      |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   | 0.032585| 0.0341040| 0.0380954| 0.0364720| 0.0406595| 0.056714|
-|2  |colVarColMeans            | 0.052916| 0.0565915| 0.0668607| 0.0639415| 0.0765430| 0.123611|
-|4  |genefilter::rowVars(t(.)) | 0.151205| 0.1608190| 0.2225028| 0.1730045| 0.2368425| 2.914491|
-|3  |apply+var                 | 1.460436| 1.5337545| 1.7093865| 1.6065015| 1.7558975| 4.895395|
+|1  |colVars                   | 0.030912| 0.0335930| 0.0369366| 0.0362700| 0.0397045| 0.050637|
+|2  |colVarColMeans            | 0.052602| 0.0577105| 0.0629748| 0.0615205| 0.0667995| 0.082498|
+|4  |genefilter::rowVars(t(.)) | 0.181404| 0.2029210| 0.2718726| 0.2144130| 0.2252405| 5.804831|
+|3  |apply+var                 | 0.751570| 0.8368395| 0.9118988| 0.9140560| 0.9557160| 1.408559|
 
 
-|   |expr                      |       min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------------------|---------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
-|2  |colVarColMeans            |  1.623937|  1.659380|  1.755087|  1.753167|  1.882537|  2.17955|
-|4  |genefilter::rowVars(t(.)) |  4.640325|  4.715547|  5.840679|  4.743488|  5.825022| 51.38927|
-|3  |apply+var                 | 44.819273| 44.972862| 44.871241| 44.047530| 43.185418| 86.31722|
+|   |expr                      |       min|        lq|      mean|    median|        uq|        max|
+|:--|:-------------------------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |colVars                   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
+|2  |colVarColMeans            |  1.701669|  1.717932|  1.704942|  1.696181|  1.682416|   1.629204|
+|4  |genefilter::rowVars(t(.)) |  5.868401|  6.040574|  7.360515|  5.911580|  5.672921| 114.636155|
+|3  |apply+var                 | 24.313212| 24.911127| 24.688205| 25.201434| 24.070722|  27.816794|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowVars             | 0.032529| 0.0350560| 0.0392115| 0.0372660| 0.0413585| 0.075774|
-|2  |rowVarRowMeans      | 0.084404| 0.0893865| 0.0970908| 0.0938305| 0.1030350| 0.148960|
-|4  |genefilter::rowVars | 0.137814| 0.1457590| 0.1884804| 0.1551265| 0.1711010| 2.846298|
-|3  |apply+var           | 1.468229| 1.5371275| 1.6861985| 1.6045940| 1.7304295| 4.361739|
+|1  |rowVars             | 0.030724| 0.0329870| 0.0341804| 0.0341340| 0.0349265| 0.039995|
+|2  |rowVarRowMeans      | 0.106912| 0.1173865| 0.1747954| 0.1204315| 0.1229355| 5.565926|
+|4  |genefilter::rowVars | 0.163603| 0.1722625| 0.1820855| 0.1785570| 0.1825245| 0.515883|
+|3  |apply+var           | 0.744378| 0.7941275| 0.8211632| 0.8208690| 0.8412145| 0.914539|
 
 
-|   |expr                |       min|       lq|      mean|    median|        uq|       max|
-|:--|:-------------------|---------:|--------:|---------:|---------:|---------:|---------:|
-|1  |rowVars             |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|
-|2  |rowVarRowMeans      |  2.594731|  2.54982|  2.476082|  2.517858|  2.491265|  1.965846|
-|4  |genefilter::rowVars |  4.236650|  4.15789|  4.806766|  4.162682|  4.137021| 37.562990|
-|3  |apply+var           | 45.136002| 43.84777| 43.002674| 43.057854| 41.839755| 57.562475|
+|   |expr                |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.00000|
+|2  |rowVarRowMeans      |  3.479755|  3.558568|  5.113902|  3.528198|  3.519834| 139.16555|
+|4  |genefilter::rowVars |  5.324925|  5.222133|  5.327183|  5.231060|  5.225960|  12.89869|
+|3  |apply+var           | 24.227900| 24.073953| 24.024361| 24.048427| 24.085279|  22.86633|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on integer+100x100 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,integer,100x100,benchmark.png)
@@ -237,14 +236,14 @@ _Table: Benchmarking of colVars() and rowVars() on integer+100x100 data (origina
 
 |   |expr    |    min|     lq|     mean| median|      uq|    max|
 |:--|:-------|------:|------:|--------:|------:|-------:|------:|
-|1  |colVars | 32.585| 34.104| 38.09537| 36.472| 40.6595| 56.714|
-|2  |rowVars | 32.529| 35.056| 39.21148| 37.266| 41.3585| 75.774|
+|2  |rowVars | 30.724| 32.987| 34.18044| 34.134| 34.9265| 39.995|
+|1  |colVars | 30.912| 33.593| 36.93662| 36.270| 39.7045| 50.637|
 
 
-|   |expr    |       min|       lq|     mean|  median|       uq|      max|
-|:--|:-------|---------:|--------:|--------:|-------:|--------:|--------:|
-|1  |colVars | 1.0000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|2  |rowVars | 0.9982814| 1.027915| 1.029298| 1.02177| 1.017192| 1.336072|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colVars | 1.006119| 1.018371| 1.080636| 1.062577| 1.136802| 1.266083|
 _Figure: Benchmarking of colVars() and rowVars() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,integer,100x100,benchmark.png)
@@ -255,16 +254,16 @@ _Figure: Benchmarking of colVars() and rowVars() on integer+100x100 data (origin
 > X <- data[["1000x10"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2720736 145.4    4703850 251.3  4703850 251.3
-Vcells 3081005  23.6    5203696  39.8  5203696  39.8
+Ncells 3051360 163.0    5723390 305.7  5723390 305.7
+Vcells 5031659  38.4   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2720730 145.4    4703850 251.3  4703850 251.3
-Vcells 3086048  23.6    5203696  39.8  5203696  39.8
+Ncells 3051348 163.0    5723390 305.7  5723390 305.7
+Vcells 5036692  38.5   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -274,38 +273,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   | 0.035775| 0.0387940| 0.0411187| 0.0412695| 0.0426560| 0.052991|
-|2  |colVarColMeans            | 0.058661| 0.0645845| 0.0692128| 0.0679675| 0.0704930| 0.117199|
-|4  |genefilter::rowVars(t(.)) | 0.163730| 0.1812115| 0.2366266| 0.1886845| 0.1970055| 2.437081|
-|3  |apply+var                 | 0.297917| 0.3135035| 0.3586671| 0.3363040| 0.3557865| 2.572839|
+|   |expr                      |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colVars                   | 0.028877| 0.0305240| 0.0354364| 0.0313035| 0.035817| 0.222609|
+|2  |colVarColMeans            | 0.047535| 0.0495605| 0.0540314| 0.0507970| 0.055414| 0.112371|
+|3  |apply+var                 | 0.162070| 0.1676615| 0.1855818| 0.1714945| 0.195655| 0.331801|
+|4  |genefilter::rowVars(t(.)) | 0.360665| 0.3680470| 0.4405649| 0.3721155| 0.429518| 4.630014|
 
 
-|   |expr                      |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colVars                   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |colVarColMeans            | 1.639720| 1.664806| 1.683243| 1.646918| 1.652593|  2.211677|
-|4  |genefilter::rowVars(t(.)) | 4.576660| 4.671122| 5.754717| 4.572008| 4.618471| 45.990470|
-|3  |apply+var                 | 8.327519| 8.081237| 8.722723| 8.148972| 8.340831| 48.552377|
+|   |expr                      |       min|        lq|      mean|    median|        uq|        max|
+|:--|:-------------------------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |colVars                   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.0000000|
+|2  |colVarColMeans            |  1.646120|  1.623657|  1.524744|  1.622726|  1.547142|  0.5047909|
+|3  |apply+var                 |  5.612425|  5.492776|  5.237038|  5.478445|  5.462630|  1.4905103|
+|4  |genefilter::rowVars(t(.)) | 12.489698| 12.057627| 12.432551| 11.887345| 11.992015| 20.7988626|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowVars             | 0.035554| 0.0398915| 0.0413905| 0.0414465| 0.0425220| 0.057188|
-|2  |rowVarRowMeans      | 0.088505| 0.0975995| 0.1025305| 0.1031045| 0.1058965| 0.127585|
-|4  |genefilter::rowVars | 0.143982| 0.1612170| 0.2132324| 0.1676735| 0.1760555| 2.397017|
-|3  |apply+var           | 0.279431| 0.3123225| 0.3241703| 0.3214545| 0.3314390| 0.432094|
+|   |expr                |      min|       lq|      mean|    median|       uq|      max|
+|:--|:-------------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |rowVars             | 0.029744| 0.031065| 0.0324457| 0.0318165| 0.032767| 0.050189|
+|3  |apply+var           | 0.161635| 0.167132| 0.2135846| 0.1710725| 0.177772| 3.781231|
+|2  |rowVarRowMeans      | 0.299966| 0.302136| 0.3190758| 0.3040280| 0.327287| 0.456226|
+|4  |genefilter::rowVars | 0.345555| 0.353325| 0.3692476| 0.3568120| 0.371193| 0.591321|
 
 
-|   |expr                |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowVars             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |rowVarRowMeans      | 2.489312| 2.446624| 2.477147| 2.487653| 2.490393|  2.230975|
-|4  |genefilter::rowVars | 4.049671| 4.041387| 5.151717| 4.045541| 4.140339| 41.914685|
-|3  |apply+var           | 7.859341| 7.829300| 7.831990| 7.755890| 7.794530|  7.555676|
+|   |expr                |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|3  |apply+var           |  5.434205|  5.380074|  6.582838|  5.376849|  5.425337| 75.339835|
+|2  |rowVarRowMeans      | 10.084925|  9.725929|  9.834156|  9.555671|  9.988311|  9.090159|
+|4  |genefilter::rowVars | 11.617637| 11.373732| 11.380488| 11.214684| 11.328257| 11.781885|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on integer+1000x10 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,integer,1000x10,benchmark.png)
@@ -314,16 +313,16 @@ _Table: Benchmarking of colVars() and rowVars() on integer+1000x10 data (origina
 
 
 
-|   |expr    |    min|      lq|     mean|  median|     uq|    max|
-|:--|:-------|------:|-------:|--------:|-------:|------:|------:|
-|1  |colVars | 35.775| 38.7940| 41.11871| 41.2695| 42.656| 52.991|
-|2  |rowVars | 35.554| 39.8915| 41.39054| 41.4465| 42.522| 57.188|
+|   |expr    |    min|     lq|     mean|  median|     uq|     max|
+|:--|:-------|------:|------:|--------:|-------:|------:|-------:|
+|1  |colVars | 28.877| 30.524| 35.43640| 31.3035| 35.817| 222.609|
+|2  |rowVars | 29.744| 31.065| 32.44567| 31.8165| 32.767|  50.189|
 
 
-|   |expr    |       min|      lq|     mean|   median|        uq|      max|
-|:--|:-------|---------:|-------:|--------:|--------:|---------:|--------:|
-|1  |colVars | 1.0000000| 1.00000| 1.000000| 1.000000| 1.0000000| 1.000000|
-|2  |rowVars | 0.9938225| 1.02829| 1.006611| 1.004289| 0.9968586| 1.079202|
+|   |expr    |      min|       lq|      mean|   median|        uq|       max|
+|:--|:-------|--------:|--------:|---------:|--------:|---------:|---------:|
+|1  |colVars | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
+|2  |rowVars | 1.030024| 1.017724| 0.9156029| 1.016388| 0.9148449| 0.2254581|
 _Figure: Benchmarking of colVars() and rowVars() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,integer,1000x10,benchmark.png)
@@ -334,16 +333,16 @@ _Figure: Benchmarking of colVars() and rowVars() on integer+1000x10 data (origin
 > X <- data[["10x1000"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2720853 145.4    4703850 251.3  4703850 251.3
-Vcells 3081885  23.6    5203696  39.8  5203696  39.8
+Ncells 3051585 163.0    5723390 305.7  5723390 305.7
+Vcells 5032612  38.4   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2720841 145.4    4703850 251.3  4703850 251.3
-Vcells 3086918  23.6    5203696  39.8  5203696  39.8
+Ncells 3051573 163.0    5723390 305.7  5723390 305.7
+Vcells 5037645  38.5   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -353,38 +352,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |       min|         lq|       mean|    median|         uq|       max|
-|:--|:-------------------------|---------:|----------:|----------:|---------:|----------:|---------:|
-|1  |colVars                   |  0.027697|  0.0304210|  0.0355818|  0.033512|  0.0396850|  0.076706|
-|2  |colVarColMeans            |  0.054894|  0.0602955|  0.0721499|  0.071782|  0.0795385|  0.120102|
-|4  |genefilter::rowVars(t(.)) |  0.158303|  0.1818070|  0.2118326|  0.212908|  0.2325920|  0.333707|
-|3  |apply+var                 | 13.703176| 14.3244710| 15.6030154| 15.482437| 16.4156190| 20.366213|
+|   |expr                      |      min|        lq|      mean|    median|       uq|       max|
+|:--|:-------------------------|--------:|---------:|---------:|---------:|--------:|---------:|
+|1  |colVars                   | 0.024931| 0.0270575| 0.0309760| 0.0289100| 0.032992|  0.051115|
+|2  |colVarColMeans            | 0.051945| 0.0579910| 0.0668361| 0.0628205| 0.069063|  0.132251|
+|4  |genefilter::rowVars(t(.)) | 0.161077| 0.1752355| 0.1975499| 0.1876940| 0.205815|  0.395785|
+|3  |apply+var                 | 6.201500| 6.7689130| 7.6970139| 7.4737190| 7.667855| 15.462279|
 
 
 |   |expr                      |        min|         lq|       mean|     median|         uq|        max|
 |:--|:-------------------------|----------:|----------:|----------:|----------:|----------:|----------:|
 |1  |colVars                   |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|
-|2  |colVarColMeans            |   1.981947|   1.982035|   2.027720|   2.141979|   2.004246|   1.565745|
-|4  |genefilter::rowVars(t(.)) |   5.715529|   5.976365|   5.953403|   6.353187|   5.860955|   4.350468|
-|3  |apply+var                 | 494.753078| 470.874429| 438.511503| 461.996792| 413.647953| 265.510038|
+|2  |colVarColMeans            |   2.083551|   2.143251|   2.157674|   2.172968|   2.093326|   2.587323|
+|4  |genefilter::rowVars(t(.)) |   6.460912|   6.476411|   6.377518|   6.492356|   6.238331|   7.743030|
+|3  |apply+var                 | 248.746541| 250.167717| 248.483306| 258.516742| 232.415586| 302.499834|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                |       min|         lq|       mean|    median|         uq|       max|
-|:--|:-------------------|---------:|----------:|----------:|---------:|----------:|---------:|
-|1  |rowVars             |  0.027716|  0.0306255|  0.0347973|  0.032312|  0.0388125|  0.050252|
-|2  |rowVarRowMeans      |  0.090740|  0.0998845|  0.1083113|  0.106761|  0.1144960|  0.137526|
-|4  |genefilter::rowVars |  0.146838|  0.1620205|  0.1814832|  0.180485|  0.1976020|  0.263908|
-|3  |apply+var           | 13.778949| 14.4296845| 15.5761152| 15.468794| 16.3129550| 18.942302|
+|   |expr                |      min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowVars             | 0.024934| 0.0270765| 0.0333688| 0.0303755| 0.0341430|  0.070671|
+|2  |rowVarRowMeans      | 0.094011| 0.1016500| 0.1229123| 0.1075640| 0.1185650|  0.341399|
+|4  |genefilter::rowVars | 0.148144| 0.1606740| 0.1866104| 0.1720930| 0.1976695|  0.365648|
+|3  |apply+var           | 6.271268| 6.6956625| 8.4093710| 7.3307315| 7.8822180| 22.399543|
 
 
 |   |expr                |        min|         lq|       mean|     median|         uq|        max|
 |:--|:-------------------|----------:|----------:|----------:|----------:|----------:|----------:|
 |1  |rowVars             |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|
-|2  |rowVarRowMeans      |   3.273921|   3.261481|   3.112638|   3.304067|   2.949978|   2.736727|
-|4  |genefilter::rowVars |   5.297951|   5.290379|   5.215442|   5.585696|   5.091195|   5.251691|
-|3  |apply+var           | 497.147821| 471.165679| 447.624632| 478.732189| 420.301578| 376.946231|
+|2  |rowVarRowMeans      |   3.770394|   3.754178|   3.683455|   3.541143|   3.472600|   4.830822|
+|4  |genefilter::rowVars |   5.941445|   5.934076|   5.592368|   5.665520|   5.789459|   5.173947|
+|3  |apply+var           | 251.514719| 247.286854| 252.013291| 241.336982| 230.858976| 316.955229|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on integer+10x1000 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,integer,10x1000,benchmark.png)
@@ -393,16 +392,16 @@ _Table: Benchmarking of colVars() and rowVars() on integer+10x1000 data (origina
 
 
 
-|   |expr    |    min|      lq|     mean| median|      uq|    max|
-|:--|:-------|------:|-------:|--------:|------:|-------:|------:|
-|2  |rowVars | 27.716| 30.6255| 34.79727| 32.312| 38.8125| 50.252|
-|1  |colVars | 27.697| 30.4210| 35.58177| 33.512| 39.6850| 76.706|
+|   |expr    |    min|      lq|     mean|  median|     uq|    max|
+|:--|:-------|------:|-------:|--------:|-------:|------:|------:|
+|1  |colVars | 24.931| 27.0575| 30.97598| 28.9100| 32.992| 51.115|
+|2  |rowVars | 24.934| 27.0765| 33.36876| 30.3755| 34.143| 70.671|
 
 
-|   |expr    |       min|        lq|     mean|   median|      uq|      max|
-|:--|:-------|---------:|---------:|--------:|--------:|-------:|--------:|
-|2  |rowVars | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.00000| 1.000000|
-|1  |colVars | 0.9993145| 0.9933226| 1.022545| 1.037138| 1.02248| 1.526427|
+|   |expr    |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colVars | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowVars | 1.00012| 1.000702| 1.077246| 1.050692| 1.034887| 1.382588|
 _Figure: Benchmarking of colVars() and rowVars() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,integer,10x1000,benchmark.png)
@@ -413,16 +412,16 @@ _Figure: Benchmarking of colVars() and rowVars() on integer+10x1000 data (origin
 > X <- data[["100x1000"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2720952 145.4    4703850 251.3  4703850 251.3
-Vcells 3082469  23.6    5203696  39.8  5203696  39.8
+Ncells 3051810 163.0    5723390 305.7  5723390 305.7
+Vcells 5033279  38.5   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2720946 145.4    4703850 251.3  4703850 251.3
-Vcells 3132512  23.9    5203696  39.8  5203696  39.8
+Ncells 3051798 163.0    5723390 305.7  5723390 305.7
+Vcells 5083312  38.8   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -432,38 +431,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |       min|         lq|       mean|    median|         uq|        max|
-|:--|:-------------------------|---------:|----------:|----------:|---------:|----------:|----------:|
-|1  |colVars                   |  0.312079|  0.3335485|  0.3562665|  0.347946|  0.3725340|   0.609203|
-|2  |colVarColMeans            |  0.438109|  0.4706655|  0.6283221|  0.497236|  0.5253745|   3.895632|
-|4  |genefilter::rowVars(t(.)) |  1.303078|  1.4160955|  2.1879857|  1.525934|  3.7457850|   4.738513|
-|3  |apply+var                 | 14.913068| 15.5291065| 18.7042932| 16.412007| 17.5502405| 217.691492|
+|   |expr                      |      min|        lq|       mean|   median|        uq|       max|
+|:--|:-------------------------|--------:|---------:|----------:|--------:|---------:|---------:|
+|1  |colVars                   | 0.294153| 0.3335545|  0.4248565| 0.351070|  0.383032|  6.790936|
+|2  |colVarColMeans            | 0.406003| 0.4726990|  0.5837994| 0.516135|  0.606241|  1.756583|
+|4  |genefilter::rowVars(t(.)) | 1.265007| 1.5074110|  2.4074963| 1.633444|  2.134495| 11.833872|
+|3  |apply+var                 | 7.832320| 8.9907975| 11.0020104| 9.840590| 11.715191| 28.817506|
 
 
-|   |expr                      |       min|        lq|      mean|    median|        uq|        max|
-|:--|:-------------------------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |colVars                   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
-|2  |colVarColMeans            |  1.403840|  1.411086|  1.763629|  1.429061|  1.410273|   6.394637|
-|4  |genefilter::rowVars(t(.)) |  4.175475|  4.245546|  6.141430|  4.385548| 10.054881|   7.778217|
-|3  |apply+var                 | 47.786195| 46.557267| 52.500846| 47.168257| 47.110440| 357.338181|
+|   |expr                      |       min|        lq|     mean|    median|        uq|       max|
+|:--|:-------------------------|---------:|---------:|--------:|---------:|---------:|---------:|
+|1  |colVars                   |  1.000000|  1.000000|  1.00000|  1.000000|  1.000000| 1.0000000|
+|2  |colVarColMeans            |  1.380244|  1.417157|  1.37411|  1.470177|  1.582742| 0.2586658|
+|4  |genefilter::rowVars(t(.)) |  4.300507|  4.519234|  5.66661|  4.652760|  5.572627| 1.7425981|
+|3  |apply+var                 | 26.626687| 26.954508| 25.89582| 28.030279| 30.585412| 4.2435249|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                |       min|         lq|       mean|     median|        uq|        max|
-|:--|:-------------------|---------:|----------:|----------:|----------:|---------:|----------:|
-|1  |rowVars             |  0.318542|  0.3536335|  0.3830132|  0.3787885|  0.403075|   0.631591|
-|2  |rowVarRowMeans      |  0.746989|  0.7989530|  0.9285222|  0.8422565|  0.895123|   3.764536|
-|4  |genefilter::rowVars |  1.183684|  1.2732845|  3.8618557|  1.3384630|  1.439612| 199.121195|
-|3  |apply+var           | 14.984334| 15.6679395| 16.9391983| 16.6434615| 17.900036|  21.174485|
+|   |expr                |      min|       lq|      mean|    median|        uq|       max|
+|:--|:-------------------|--------:|--------:|---------:|---------:|---------:|---------:|
+|1  |rowVars             | 0.282675| 0.307565| 0.3419911| 0.3242075| 0.3559205|  0.537577|
+|2  |rowVarRowMeans      | 0.782774| 0.831022| 1.0715999| 0.8683295| 0.9570385|  7.528676|
+|4  |genefilter::rowVars | 1.064326| 1.187666| 1.4545624| 1.2315895| 1.3206020|  6.935467|
+|3  |apply+var           | 7.272568| 7.852297| 9.0413719| 8.2398310| 9.1920255| 18.499230|
 
 
-|   |expr                |       min|        lq|      mean|    median|        uq|        max|
-|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
-|2  |rowVarRowMeans      |  2.345025|  2.259268|  2.424256|  2.223553|  2.220736|   5.960402|
-|4  |genefilter::rowVars |  3.715943|  3.600577| 10.082826|  3.533536|  3.571575| 315.269209|
-|3  |apply+var           | 47.040371| 44.305586| 44.226146| 43.938666| 44.408699|  33.525628|
+|   |expr                |       min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|2  |rowVarRowMeans      |  2.769166|  2.701939|  3.133415|  2.678314|  2.688911| 14.00483|
+|4  |genefilter::rowVars |  3.765193|  3.861512|  4.253217|  3.798769|  3.710385| 12.90135|
+|3  |apply+var           | 25.727666| 25.530528| 26.437447| 25.415300| 25.826064| 34.41224|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on integer+100x1000 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,integer,100x1000,benchmark.png)
@@ -472,16 +471,16 @@ _Table: Benchmarking of colVars() and rowVars() on integer+100x1000 data (origin
 
 
 
-|   |expr    |     min|       lq|     mean|   median|      uq|     max|
-|:--|:-------|-------:|--------:|--------:|--------:|-------:|-------:|
-|1  |colVars | 312.079| 333.5485| 356.2665| 347.9460| 372.534| 609.203|
-|2  |rowVars | 318.542| 353.6335| 383.0132| 378.7885| 403.075| 631.591|
+|   |expr    |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowVars | 282.675| 307.5650| 341.9911| 324.2075| 355.9205|  537.577|
+|1  |colVars | 294.153| 333.5545| 424.8565| 351.0700| 383.0320| 6790.936|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|     max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|-------:|
-|1  |colVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|2  |rowVars | 1.020709| 1.060216| 1.075075| 1.088642| 1.081982| 1.03675|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|1  |colVars | 1.040605| 1.084501| 1.242303| 1.082856| 1.076173| 12.63249|
 _Figure: Benchmarking of colVars() and rowVars() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,integer,100x1000,benchmark.png)
@@ -492,16 +491,16 @@ _Figure: Benchmarking of colVars() and rowVars() on integer+100x1000 data (origi
 > X <- data[["1000x100"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721067 145.4    4703850 251.3  4703850 251.3
-Vcells 3083176  23.6    5203696  39.8  5203696  39.8
+Ncells 3052045 163.0    5723390 305.7  5723390 305.7
+Vcells 5034075  38.5   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721055 145.4    4703850 251.3  4703850 251.3
-Vcells 3133209  24.0    5203696  39.8  5203696  39.8
+Ncells 3052033 163.0    5723390 305.7  5723390 305.7
+Vcells 5084108  38.8   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -511,38 +510,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-------------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colVars                   | 0.342983| 0.3678465| 0.4275276| 0.377867| 0.3843625| 3.141841|
-|2  |colVarColMeans            | 0.485398| 0.5394430| 0.6474100| 0.550781| 0.5668580| 3.340349|
-|4  |genefilter::rowVars(t(.)) | 1.382916| 1.5509205| 2.0435327| 1.585911| 2.0767920| 4.434686|
-|3  |apply+var                 | 2.747817| 3.0111700| 3.3878251| 3.081169| 3.2121675| 5.878806|
+|   |expr                      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colVars                   | 0.281527| 0.3086990| 0.3298574| 0.3277585| 0.3475940| 0.418567|
+|2  |colVarColMeans            | 0.412501| 0.4633165| 0.5342985| 0.4868835| 0.5109505| 4.597212|
+|4  |genefilter::rowVars(t(.)) | 1.393603| 1.6324320| 2.1494888| 1.7446195| 1.9008335| 6.129444|
+|3  |apply+var                 | 1.535123| 1.7354700| 2.0597205| 1.8575380| 1.9430525| 7.481442|
 
 
 |   |expr                      |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colVars                   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colVarColMeans            | 1.415225| 1.466489| 1.514311| 1.457606| 1.474800| 1.063182|
-|4  |genefilter::rowVars(t(.)) | 4.032025| 4.216216| 4.779885| 4.197008| 5.403212| 1.411493|
-|3  |apply+var                 | 8.011525| 8.185942| 7.924225| 8.154110| 8.357130| 1.871134|
+|1  |colVars                   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |colVarColMeans            | 1.465227| 1.500868| 1.619786| 1.485495| 1.469963| 10.98322|
+|4  |genefilter::rowVars(t(.)) | 4.950158| 5.288103| 6.516418| 5.322881| 5.468545| 14.64388|
+|3  |apply+var                 | 5.452845| 5.621884| 6.244275| 5.667398| 5.590006| 17.87394|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                |      min|       lq|      mean|    median|        uq|        max|
-|:--|:-------------------|--------:|--------:|---------:|---------:|---------:|----------:|
-|1  |rowVars             | 0.348100| 0.380967| 0.3983423| 0.4020015| 0.4115920|   0.483667|
-|2  |rowVarRowMeans      | 0.801372| 0.858857| 0.9549660| 0.8934070| 0.9218435|   3.015552|
-|4  |genefilter::rowVars | 1.237385| 1.354950| 3.7218385| 1.4161235| 1.5704535| 198.386178|
-|3  |apply+var           | 2.720278| 2.952262| 3.4030361| 3.0486750| 3.2395215|   5.541037|
+|   |expr                |      min|        lq|      mean|   median|       uq|      max|
+|:--|:-------------------|--------:|---------:|---------:|--------:|--------:|--------:|
+|1  |rowVars             | 0.289051| 0.3153115| 0.3504269| 0.339908| 0.376135| 0.638715|
+|2  |rowVarRowMeans      | 0.976072| 1.0578510| 1.1841405| 1.163130| 1.243688| 4.708439|
+|4  |genefilter::rowVars | 1.261544| 1.4132770| 1.8176451| 1.571111| 1.653304| 6.762924|
+|3  |apply+var           | 1.522728| 1.6624485| 2.0396838| 1.784431| 1.942545| 6.202088|
 
 
-|   |expr                |      min|       lq|     mean|   median|       uq|        max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|----------:|
-|1  |rowVars             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   1.000000|
-|2  |rowVarRowMeans      | 2.302132| 2.254413| 2.397350| 2.222397| 2.239702|   6.234769|
-|4  |genefilter::rowVars | 3.554683| 3.556607| 9.343317| 3.522682| 3.815559| 410.171002|
-|3  |apply+var           | 7.814645| 7.749389| 8.542994| 7.583740| 7.870711|  11.456306|
+|   |expr                |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |rowVars             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |rowVarRowMeans      | 3.376816| 3.354939| 3.379137| 3.421896| 3.306494|  7.371737|
+|4  |genefilter::rowVars | 4.364434| 4.482161| 5.186946| 4.622167| 4.395507| 10.588328|
+|3  |apply+var           | 5.268025| 5.272400| 5.820569| 5.249746| 5.164489|  9.710259|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on integer+1000x100 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,integer,1000x100,benchmark.png)
@@ -551,16 +550,16 @@ _Table: Benchmarking of colVars() and rowVars() on integer+1000x100 data (origin
 
 
 
-|   |expr    |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colVars | 342.983| 367.8465| 427.5276| 377.8670| 384.3625| 3141.841|
-|2  |rowVars | 348.100| 380.9670| 398.3423| 402.0015| 411.5920|  483.667|
+|   |expr    |     min|       lq|     mean|   median|      uq|     max|
+|:--|:-------|-------:|--------:|--------:|--------:|-------:|-------:|
+|1  |colVars | 281.527| 308.6990| 329.8574| 327.7585| 347.594| 418.567|
+|2  |rowVars | 289.051| 315.3115| 350.4269| 339.9080| 376.135| 638.715|
 
 
-|   |expr    |      min|       lq|      mean|  median|       uq|       max|
-|:--|:-------|--------:|--------:|---------:|-------:|--------:|---------:|
-|1  |colVars | 1.000000| 1.000000| 1.0000000| 1.00000| 1.000000| 1.0000000|
-|2  |rowVars | 1.014919| 1.035668| 0.9317347| 1.06387| 1.070843| 0.1539438|
+|   |expr    |      min|       lq|     mean|   median|      uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |colVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|2  |rowVars | 1.026726| 1.021421| 1.062358| 1.037068| 1.08211| 1.525956|
 _Figure: Benchmarking of colVars() and rowVars() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,integer,1000x100,benchmark.png)
@@ -612,16 +611,16 @@ _Figure: Benchmarking of colVars() and rowVars() on integer+1000x100 data (origi
 > X <- data[["10x10"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721190 145.4    4703850 251.3  4703850 251.3
-Vcells 3199065  24.5    5203696  39.8  5203696  39.8
+Ncells 3052284 163.1    5723390 305.7  5723390 305.7
+Vcells 5150047  39.3   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721169 145.4    4703850 251.3  4703850 251.3
-Vcells 3199183  24.5    5203696  39.8  5203696  39.8
+Ncells 3052263 163.1    5723390 305.7  5723390 305.7
+Vcells 5150165  39.3   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -633,36 +632,36 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 |   |expr                      |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   | 0.001924| 0.0028590| 0.0031909| 0.0031825| 0.0034925| 0.011354|
-|2  |colVarColMeans            | 0.011102| 0.0123290| 0.0138479| 0.0134570| 0.0145115| 0.031364|
-|4  |genefilter::rowVars(t(.)) | 0.034746| 0.0369215| 0.0407412| 0.0396385| 0.0419445| 0.103726|
-|3  |apply+var                 | 0.176951| 0.1846050| 0.1905771| 0.1877185| 0.1920360| 0.316864|
+|1  |colVars                   | 0.001596| 0.0026665| 0.0035629| 0.0030415| 0.0045440| 0.016144|
+|2  |colVarColMeans            | 0.009490| 0.0110325| 0.0144512| 0.0124590| 0.0170075| 0.039766|
+|4  |genefilter::rowVars(t(.)) | 0.036265| 0.0405150| 0.0537657| 0.0526670| 0.0614985| 0.204320|
+|3  |apply+var                 | 0.078583| 0.0822665| 0.1093607| 0.0868605| 0.1389060| 0.200910|
 
 
-|   |expr                      |      min|        lq|      mean|    median|        uq|       max|
-|:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colVars                   |  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|2  |colVarColMeans            |  5.77027|  4.312347|  4.339834|  4.228437|  4.155047|  2.762374|
-|4  |genefilter::rowVars(t(.)) | 18.05925| 12.914131| 12.768004| 12.455145| 12.009878|  9.135635|
-|3  |apply+var                 | 91.97037| 64.569780| 59.725568| 58.984603| 54.985254| 27.907698|
+|   |expr                      |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colVars                   |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|2  |colVarColMeans            |  5.946115|  4.137446|  4.056044|  4.096334|  3.742848|  2.463206|
+|4  |genefilter::rowVars(t(.)) | 22.722431| 15.194075| 15.090466| 17.316127| 13.534001| 12.656095|
+|3  |apply+var                 | 49.237469| 30.851866| 30.694372| 28.558442| 30.569102| 12.444871|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowVars             | 0.001847| 0.0021190| 0.0033626| 0.0029510| 0.0035150| 0.024877|
-|2  |rowVarRowMeans      | 0.010471| 0.0117565| 0.0137064| 0.0127155| 0.0141480| 0.030041|
-|4  |genefilter::rowVars | 0.029914| 0.0321285| 0.0368829| 0.0343790| 0.0366265| 0.105689|
-|3  |apply+var           | 0.175521| 0.1837180| 0.1975096| 0.1881845| 0.1981655| 0.327713|
+|1  |rowVars             | 0.001388| 0.0018935| 0.0024304| 0.0023885| 0.0026790| 0.010276|
+|2  |rowVarRowMeans      | 0.007722| 0.0087660| 0.0103330| 0.0095725| 0.0106255| 0.047742|
+|4  |genefilter::rowVars | 0.029146| 0.0308805| 0.0343878| 0.0334740| 0.0349045| 0.075155|
+|3  |apply+var           | 0.076670| 0.0781715| 0.0812569| 0.0792540| 0.0807360| 0.188399|
 
 
 |   |expr                |       min|        lq|      mean|    median|        uq|       max|
 |:--|:-------------------|---------:|---------:|---------:|---------:|---------:|---------:|
 |1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|2  |rowVarRowMeans      |  5.669193|  5.548136|  4.076132|  4.308878|  4.025036|  1.207581|
-|4  |genefilter::rowVars | 16.195994| 15.162105| 10.968607| 11.649949| 10.420057|  4.248462|
-|3  |apply+var           | 95.030319| 86.700330| 58.737357| 63.769739| 56.377098| 13.173333|
+|2  |rowVarRowMeans      |  5.563401|  4.629522|  4.251511|  4.007745|  3.966219|  4.645971|
+|4  |genefilter::rowVars | 20.998559| 16.308688| 14.148838| 14.014653| 13.028929|  7.313643|
+|3  |apply+var           | 55.237752| 41.284130| 33.433150| 33.181495| 30.136618| 18.333885|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on double+10x10 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,double,10x10,benchmark.png)
@@ -671,16 +670,16 @@ _Table: Benchmarking of colVars() and rowVars() on double+10x10 data (original a
 
 
 
-|   |expr    |   min|    lq|    mean| median|     uq|    max|
-|:--|:-------|-----:|-----:|-------:|------:|------:|------:|
-|2  |rowVars | 1.847| 2.119| 3.36259| 2.9510| 3.5150| 24.877|
-|1  |colVars | 1.924| 2.859| 3.19088| 3.1825| 3.4925| 11.354|
+|   |expr    |   min|     lq|    mean| median|    uq|    max|
+|:--|:-------|-----:|------:|-------:|------:|-----:|------:|
+|2  |rowVars | 1.388| 1.8935| 2.43043| 2.3885| 2.679| 10.276|
+|1  |colVars | 1.596| 2.6665| 3.56289| 3.0415| 4.544| 16.144|
 
 
-|   |expr    |      min|       lq|      mean|   median|        uq|       max|
-|:--|:-------|--------:|--------:|---------:|--------:|---------:|---------:|
-|2  |rowVars | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
-|1  |colVars | 1.041689| 1.349221| 0.9489352| 1.078448| 0.9935989| 0.4564055|
+|   |expr    |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|-------:|--------:|--------:|--------:|
+|2  |rowVars | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|1  |colVars | 1.149856| 1.408239| 1.46595| 1.273393| 1.696155| 1.571039|
 _Figure: Benchmarking of colVars() and rowVars() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,double,10x10,benchmark.png)
@@ -691,16 +690,16 @@ _Figure: Benchmarking of colVars() and rowVars() on double+10x10 data (original 
 > X <- data[["100x100"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721284 145.4    4703850 251.3  4703850 251.3
-Vcells 3200017  24.5    5203696  39.8  5203696  39.8
+Ncells 3052499 163.1    5723390 305.7  5723390 305.7
+Vcells 5151086  39.3   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721272 145.4    4703850 251.3  4703850 251.3
-Vcells 3210050  24.5    5203696  39.8  5203696  39.8
+Ncells 3052487 163.1    5723390 305.7  5723390 305.7
+Vcells 5161119  39.4   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -712,36 +711,36 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 |   |expr                      |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   | 0.033088| 0.0350640| 0.0386474| 0.0370490| 0.0408485| 0.068226|
-|2  |colVarColMeans            | 0.030704| 0.0342030| 0.0681260| 0.0377605| 0.0457215| 2.685441|
-|4  |genefilter::rowVars(t(.)) | 0.151986| 0.1642875| 0.2768320| 0.1802435| 0.2030735| 3.770609|
-|3  |apply+var                 | 1.468137| 1.5213660| 1.6464308| 1.6139475| 1.7235350| 2.885510|
+|1  |colVars                   | 0.029105| 0.0315035| 0.0337242| 0.0326925| 0.0341050| 0.065658|
+|2  |colVarColMeans            | 0.029779| 0.0349985| 0.0400716| 0.0386235| 0.0407065| 0.090238|
+|4  |genefilter::rowVars(t(.)) | 0.187165| 0.2038330| 0.2764967| 0.2104595| 0.2209125| 5.366517|
+|3  |apply+var                 | 0.751757| 0.8059190| 0.8861448| 0.8363250| 0.8663390| 1.953367|
 
 
-|   |expr                      |        min|         lq|      mean|    median|        uq|      max|
-|:--|:-------------------------|----------:|----------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   |  1.0000000|  1.0000000|  1.000000|  1.000000|  1.000000|  1.00000|
-|2  |colVarColMeans            |  0.9279497|  0.9754449|  1.762759|  1.019204|  1.119295| 39.36096|
-|4  |genefilter::rowVars(t(.)) |  4.5933873|  4.6853611|  7.163017|  4.865003|  4.971382| 55.26645|
-|3  |apply+var                 | 44.3706782| 43.3882615| 42.601333| 43.562512| 42.193349| 42.29341|
+|   |expr                      |       min|       lq|      mean|    median|        uq|       max|
+|:--|:-------------------------|---------:|--------:|---------:|---------:|---------:|---------:|
+|1  |colVars                   |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|
+|2  |colVarColMeans            |  1.023157|  1.11094|  1.188214|  1.181418|  1.193564|  1.374364|
+|4  |genefilter::rowVars(t(.)) |  6.430682|  6.47017|  8.198762|  6.437547|  6.477423| 81.734396|
+|3  |apply+var                 | 25.829136| 25.58189| 26.276228| 25.581555| 25.402111| 29.750632|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowVars             | 0.032903| 0.0349190| 0.0384155| 0.0367675| 0.0413645| 0.054176|
-|2  |rowVarRowMeans      | 0.065887| 0.0701405| 0.1030011| 0.0739265| 0.0815140| 2.691106|
-|4  |genefilter::rowVars | 0.136463| 0.1486155| 0.1877574| 0.1547295| 0.1699650| 2.898352|
-|3  |apply+var           | 1.482065| 1.5645860| 1.6899857| 1.6188950| 1.7575465| 4.309291|
+|1  |rowVars             | 0.029912| 0.0321655| 0.0357762| 0.0334535| 0.0366375| 0.107809|
+|2  |rowVarRowMeans      | 0.053677| 0.0580925| 0.0660096| 0.0609220| 0.0694850| 0.135531|
+|4  |genefilter::rowVars | 0.133734| 0.1461755| 0.1634212| 0.1516105| 0.1634530| 0.397576|
+|3  |apply+var           | 0.725387| 0.7652560| 0.8792793| 0.7989025| 0.8734760| 5.931928|
 
 
-|   |expr                |       min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
-|2  |rowVarRowMeans      |  2.002462|  2.008663|  2.681240|  2.010648|  1.970627| 49.67340|
-|4  |genefilter::rowVars |  4.147433|  4.256007|  4.887544|  4.208323|  4.108958| 53.49882|
-|3  |apply+var           | 45.043461| 44.806151| 43.992309| 44.030598| 42.489248| 79.54244|
+|   |expr                |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|2  |rowVarRowMeans      |  1.794497|  1.806050|  1.845070|  1.821095|  1.896554|  1.257140|
+|4  |genefilter::rowVars |  4.470915|  4.544481|  4.567879|  4.531977|  4.461358|  3.687781|
+|3  |apply+var           | 24.250702| 23.791205| 24.577233| 23.880984| 23.841037| 55.022568|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on double+100x100 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,double,100x100,benchmark.png)
@@ -750,16 +749,16 @@ _Table: Benchmarking of colVars() and rowVars() on double+100x100 data (original
 
 
 
-|   |expr    |    min|     lq|     mean|  median|      uq|    max|
-|:--|:-------|------:|------:|--------:|-------:|-------:|------:|
-|2  |rowVars | 32.903| 34.919| 38.41548| 36.7675| 41.3645| 54.176|
-|1  |colVars | 33.088| 35.064| 38.64740| 37.0490| 40.8485| 68.226|
+|   |expr    |    min|      lq|     mean|  median|      uq|     max|
+|:--|:-------|------:|-------:|--------:|-------:|-------:|-------:|
+|1  |colVars | 29.105| 31.5035| 33.72420| 32.6925| 34.1050|  65.658|
+|2  |rowVars | 29.912| 32.1655| 35.77617| 33.4535| 36.6375| 107.809|
 
 
-|   |expr    |      min|       lq|     mean|   median|        uq|     max|
-|:--|:-------|--------:|--------:|--------:|--------:|---------:|-------:|
-|2  |rowVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.00000|
-|1  |colVars | 1.005623| 1.004153| 1.006037| 1.007656| 0.9875255| 1.25934|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowVars | 1.027727| 1.021014| 1.060846| 1.023278| 1.074256| 1.641978|
 _Figure: Benchmarking of colVars() and rowVars() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,double,100x100,benchmark.png)
@@ -770,16 +769,16 @@ _Figure: Benchmarking of colVars() and rowVars() on double+100x100 data (origina
 > X <- data[["1000x10"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721387 145.4    4703850 251.3  4703850 251.3
-Vcells 3201162  24.5    5203696  39.8  5203696  39.8
+Ncells 3052718 163.1    5723390 305.7  5723390 305.7
+Vcells 5152319  39.4   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721381 145.4    4703850 251.3  4703850 251.3
-Vcells 3211205  24.5    5203696  39.8  5203696  39.8
+Ncells 3052706 163.1    5723390 305.7  5723390 305.7
+Vcells 5162352  39.4   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -791,36 +790,36 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 |   |expr                      |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colVars                   | 0.039970| 0.0413910| 0.0431382| 0.0421985| 0.0438660| 0.058737|
-|2  |colVarColMeans            | 0.041211| 0.0440375| 0.0482305| 0.0457495| 0.0480580| 0.118957|
-|4  |genefilter::rowVars(t(.)) | 0.177381| 0.1811280| 0.2345076| 0.1881235| 0.1970195| 2.343449|
-|3  |apply+var                 | 0.308004| 0.3165540| 0.3510668| 0.3212425| 0.3277345| 2.482181|
+|1  |colVars                   | 0.030090| 0.0316080| 0.0350297| 0.0330450| 0.0364675| 0.091769|
+|2  |colVarColMeans            | 0.033435| 0.0376150| 0.0433693| 0.0396590| 0.0440790| 0.135698|
+|3  |apply+var                 | 0.201113| 0.2094295| 0.2269082| 0.2203805| 0.2341080| 0.456238|
+|4  |genefilter::rowVars(t(.)) | 0.289616| 0.3020650| 0.3558260| 0.3140555| 0.3351360| 3.792566|
 
 
-|   |expr                      |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colVars                   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |colVarColMeans            | 1.031048| 1.063939| 1.118047| 1.084150| 1.095564|  2.025248|
-|4  |genefilter::rowVars(t(.)) | 4.437853| 4.376024| 5.436198| 4.458061| 4.491394| 39.897322|
-|3  |apply+var                 | 7.705879| 7.647894| 8.138196| 7.612652| 7.471265| 42.259240|
+|   |expr                      |      min|       lq|      mean|   median|       uq|       max|
+|:--|:-------------------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|1  |colVars                   | 1.000000| 1.000000|  1.000000| 1.000000| 1.000000|  1.000000|
+|2  |colVarColMeans            | 1.111166| 1.190047|  1.238070| 1.200151| 1.208720|  1.478691|
+|3  |apply+var                 | 6.683715| 6.625838|  6.477592| 6.669103| 6.419634|  4.971592|
+|4  |genefilter::rowVars(t(.)) | 9.624992| 9.556600| 10.157831| 9.503873| 9.189991| 41.327311|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowVars             | 0.041114| 0.0438780| 0.0459248| 0.0449505| 0.0464690| 0.067658|
-|2  |rowVarRowMeans      | 0.074791| 0.0791620| 0.0829853| 0.0813535| 0.0848615| 0.102858|
-|4  |genefilter::rowVars | 0.154314| 0.1643790| 0.1953320| 0.1681080| 0.1737990| 2.321099|
-|3  |apply+var           | 0.296845| 0.3158065| 0.3686358| 0.3224020| 0.3291600| 2.488931|
+|1  |rowVars             | 0.031272| 0.0330410| 0.0343073| 0.0339010| 0.0353200| 0.048498|
+|2  |rowVarRowMeans      | 0.053872| 0.0576800| 0.0978630| 0.0593120| 0.0620115| 3.683127|
+|3  |apply+var           | 0.157405| 0.1632675| 0.1711682| 0.1662270| 0.1753010| 0.234549|
+|4  |genefilter::rowVars | 0.234532| 0.2394410| 0.2495113| 0.2451345| 0.2554910| 0.338479|
 
 
 |   |expr                |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |rowVars             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |rowVarRowMeans      | 1.819113| 1.804139| 1.806983| 1.809846| 1.826196|  1.520264|
-|4  |genefilter::rowVars | 3.753320| 3.746274| 4.253303| 3.739847| 3.740106| 34.306350|
-|3  |apply+var           | 7.220047| 7.197377| 8.026946| 7.172378| 7.083432| 36.786943|
+|2  |rowVarRowMeans      | 1.722691| 1.745710| 2.852546| 1.749565| 1.755705| 75.943895|
+|3  |apply+var           | 5.033417| 4.941361| 4.989270| 4.903307| 4.963222|  4.836261|
+|4  |genefilter::rowVars | 7.499744| 7.246784| 7.272842| 7.230893| 7.233607|  6.979236|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on double+1000x10 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,double,1000x10,benchmark.png)
@@ -829,16 +828,16 @@ _Table: Benchmarking of colVars() and rowVars() on double+1000x10 data (original
 
 
 
-|   |expr    |    min|     lq|     mean|  median|     uq|    max|
-|:--|:-------|------:|------:|--------:|-------:|------:|------:|
-|1  |colVars | 39.970| 41.391| 43.13816| 42.1985| 43.866| 58.737|
-|2  |rowVars | 41.114| 43.878| 45.92479| 44.9505| 46.469| 67.658|
+|   |expr    |    min|     lq|     mean| median|      uq|    max|
+|:--|:-------|------:|------:|--------:|------:|-------:|------:|
+|1  |colVars | 30.090| 31.608| 35.02972| 33.045| 36.4675| 91.769|
+|2  |rowVars | 31.272| 33.041| 34.30726| 33.901| 35.3200| 48.498|
 
 
-|   |expr    |      min|       lq|     mean|   median|      uq|     max|
-|:--|:-------|--------:|--------:|--------:|--------:|-------:|-------:|
-|1  |colVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.00000|
-|2  |rowVars | 1.028622| 1.060086| 1.064598| 1.065216| 1.05934| 1.15188|
+|   |expr    |      min|       lq|      mean|   median|        uq|       max|
+|:--|:-------|--------:|--------:|---------:|--------:|---------:|---------:|
+|1  |colVars | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
+|2  |rowVars | 1.039282| 1.045337| 0.9793758| 1.025904| 0.9685336| 0.5284791|
 _Figure: Benchmarking of colVars() and rowVars() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,double,1000x10,benchmark.png)
@@ -849,16 +848,16 @@ _Figure: Benchmarking of colVars() and rowVars() on double+1000x10 data (origina
 > X <- data[["10x1000"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721504 145.4    4703850 251.3  4703850 251.3
-Vcells 3201247  24.5    5203696  39.8  5203696  39.8
+Ncells 3052943 163.1    5723390 305.7  5723390 305.7
+Vcells 5152469  39.4   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721492 145.4    4703850 251.3  4703850 251.3
-Vcells 3211280  24.6    5203696  39.8  5203696  39.8
+Ncells 3052931 163.1    5723390 305.7  5723390 305.7
+Vcells 5162502  39.4   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -868,38 +867,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |       min|         lq|       mean|     median|         uq|       max|
-|:--|:-------------------------|---------:|----------:|----------:|----------:|----------:|---------:|
-|1  |colVars                   |  0.025678|  0.0282885|  0.0329039|  0.0318530|  0.0374230|  0.053159|
-|2  |colVarColMeans            |  0.032875|  0.0376115|  0.0483271|  0.0447545|  0.0564430|  0.107509|
-|4  |genefilter::rowVars(t(.)) |  0.156613|  0.1790715|  0.2062368|  0.2012525|  0.2288105|  0.394842|
-|3  |apply+var                 | 13.723994| 14.7751470| 15.9018370| 15.7758200| 16.4003580| 19.888247|
+|   |expr                      |      min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colVars                   | 0.026227| 0.0296980| 0.0360829| 0.0340020| 0.0391505|  0.070733|
+|2  |colVarColMeans            | 0.040813| 0.0457665| 0.0658660| 0.0617940| 0.0745900|  0.260800|
+|4  |genefilter::rowVars(t(.)) | 0.161738| 0.1876160| 0.2332686| 0.2334095| 0.2663835|  0.394161|
+|3  |apply+var                 | 6.876403| 7.8504365| 8.8660100| 8.3427210| 9.3121065| 15.598509|
 
 
 |   |expr                      |        min|         lq|       mean|     median|         uq|        max|
 |:--|:-------------------------|----------:|----------:|----------:|----------:|----------:|----------:|
 |1  |colVars                   |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|
-|2  |colVarColMeans            |   1.280279|   1.329569|   1.468734|   1.405032|   1.508244|   2.022404|
-|4  |genefilter::rowVars(t(.)) |   6.099112|   6.330187|   6.267850|   6.318165|   6.114168|   7.427566|
-|3  |apply+var                 | 534.465067| 522.302243| 483.280928| 495.269519| 438.242738| 374.127561|
+|2  |colVarColMeans            |   1.556144|   1.541063|   1.825406|   1.817364|   1.905212|   3.687105|
+|4  |genefilter::rowVars(t(.)) |   6.166851|   6.317463|   6.464792|   6.864581|   6.804089|   5.572519|
+|3  |apply+var                 | 262.187936| 264.342262| 245.712098| 245.359714| 237.854089| 220.526614|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                |       min|         lq|       mean|     median|         uq|        max|
-|:--|:-------------------|---------:|----------:|----------:|----------:|----------:|----------:|
-|1  |rowVars             |  0.026045|  0.0290350|  0.0331717|  0.0314120|  0.0363095|   0.060445|
-|2  |rowVarRowMeans      |  0.071383|  0.0799855|  0.0886640|  0.0870540|  0.0974055|   0.119869|
-|4  |genefilter::rowVars |  0.145674|  0.1579570|  0.1804505|  0.1790145|  0.1953695|   0.255509|
-|3  |apply+var           | 13.795326| 14.6456170| 17.8758557| 15.5121325| 16.1976725| 225.661927|
+|   |expr                |      min|        lq|      mean|   median|        uq|       max|
+|:--|:-------------------|--------:|---------:|---------:|--------:|---------:|---------:|
+|1  |rowVars             | 0.025535| 0.0279825| 0.0305276| 0.029547| 0.0324960|  0.041213|
+|2  |rowVarRowMeans      | 0.062578| 0.0669285| 0.0716421| 0.068567| 0.0743150|  0.118155|
+|4  |genefilter::rowVars | 0.141093| 0.1535325| 0.1685131| 0.159288| 0.1707235|  0.493725|
+|3  |apply+var           | 6.377527| 7.4485365| 7.9966119| 7.906564| 8.1279875| 11.956922|
 
 
-|   |expr                |        min|         lq|       mean|     median|         uq|         max|
-|:--|:-------------------|----------:|----------:|----------:|----------:|----------:|-----------:|
-|1  |rowVars             |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|    1.000000|
-|2  |rowVarRowMeans      |   2.740756|   2.754796|   2.672881|   2.771361|   2.682645|    1.983109|
-|4  |genefilter::rowVars |   5.593166|   5.440227|   5.439890|   5.698921|   5.380672|    4.227132|
-|3  |apply+var           | 529.672720| 504.412502| 538.888580| 493.828234| 446.100125| 3733.343155|
+|   |expr                |        min|         lq|       mean|     median|         uq|        max|
+|:--|:-------------------|----------:|----------:|----------:|----------:|----------:|----------:|
+|1  |rowVars             |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|
+|2  |rowVarRowMeans      |   2.450676|   2.391798|   2.346797|   2.320608|   2.286897|   2.866935|
+|4  |genefilter::rowVars |   5.525475|   5.486733|   5.520021|   5.391004|   5.253677|  11.979836|
+|3  |apply+var           | 249.756295| 266.185527| 261.946783| 267.592784| 250.122707| 290.125009|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on double+10x1000 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,double,10x1000,benchmark.png)
@@ -910,14 +909,14 @@ _Table: Benchmarking of colVars() and rowVars() on double+10x1000 data (original
 
 |   |expr    |    min|      lq|     mean| median|      uq|    max|
 |:--|:-------|------:|-------:|--------:|------:|-------:|------:|
-|2  |rowVars | 26.045| 29.0350| 33.17171| 31.412| 36.3095| 60.445|
-|1  |colVars | 25.678| 28.2885| 32.90392| 31.853| 37.4230| 53.159|
+|2  |rowVars | 25.535| 27.9825| 30.52762| 29.547| 32.4960| 41.213|
+|1  |colVars | 26.227| 29.6980| 36.08292| 34.002| 39.1505| 70.733|
 
 
-|   |expr    |      min|        lq|      mean|   median|       uq|       max|
-|:--|:-------|--------:|---------:|---------:|--------:|--------:|---------:|
-|2  |rowVars | 1.000000| 1.0000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|1  |colVars | 0.985909| 0.9742897| 0.9919272| 1.014039| 1.030667| 0.8794607|
+|   |expr    |    min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowVars | 1.0000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colVars | 1.0271| 1.061306| 1.181976| 1.150777| 1.204779| 1.716279|
 _Figure: Benchmarking of colVars() and rowVars() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,double,10x1000,benchmark.png)
@@ -928,16 +927,16 @@ _Figure: Benchmarking of colVars() and rowVars() on double+10x1000 data (origina
 > X <- data[["100x1000"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721603 145.4    4703850 251.3  4703850 251.3
-Vcells 3202609  24.5    5203696  39.8  5203696  39.8
+Ncells 3053169 163.1    5723390 305.7  5723390 305.7
+Vcells 5153924  39.4   10146329  77.5 10146329  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721597 145.4    4703850 251.3  4703850 251.3
-Vcells 3302652  25.2    5203696  39.8  5203696  39.8
+Ncells 3053157 163.1    5723390 305.7  5723390 305.7
+Vcells 5253957  40.1   10146329  77.5 10146329  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -947,38 +946,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |       min|        lq|       mean|    median|         uq|        max|
-|:--|:-------------------------|---------:|---------:|----------:|---------:|----------:|----------:|
-|2  |colVarColMeans            |  0.239735|  0.283894|  0.4289918|  0.310518|  0.3402915|   3.584865|
-|1  |colVars                   |  0.322473|  0.359191|  0.3888122|  0.389499|  0.4026785|   0.610167|
-|4  |genefilter::rowVars(t(.)) |  1.323128|  1.548399|  2.3598568|  1.612616|  3.7939455|   5.592870|
-|3  |apply+var                 | 15.101800| 16.213137| 20.1299179| 17.863961| 19.2185950| 242.659370|
+|   |expr                      |      min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|2  |colVarColMeans            | 0.226584| 0.2538640| 0.4349750| 0.2732465| 0.3089685|  5.303026|
+|1  |colVars                   | 0.296339| 0.3272735| 0.3357294| 0.3342275| 0.3424050|  0.384179|
+|4  |genefilter::rowVars(t(.)) | 1.609875| 1.7733125| 2.3120779| 1.8397530| 1.9538805|  9.206221|
+|3  |apply+var                 | 8.290485| 8.8534125| 9.5624483| 9.0374285| 9.2626740| 14.891349|
 
 
-|   |expr                      |       min|        lq|       mean|    median|        uq|        max|
-|:--|:-------------------------|---------:|---------:|----------:|---------:|---------:|----------:|
-|2  |colVarColMeans            |  1.000000|  1.000000|  1.0000000|  1.000000|  1.000000|  1.0000000|
-|1  |colVars                   |  1.345123|  1.265229|  0.9063394|  1.254352|  1.183334|  0.1702064|
-|4  |genefilter::rowVars(t(.)) |  5.519127|  5.454147|  5.5009364|  5.193311| 11.149104|  1.5601341|
-|3  |apply+var                 | 62.993722| 57.109826| 46.9237782| 57.529551| 56.476859| 67.6899604|
+|   |expr                      |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |colVarColMeans            |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
+|1  |colVars                   |  1.307855|  1.289169|  0.771836|  1.223172|  1.108220| 0.0724452|
+|4  |genefilter::rowVars(t(.)) |  7.104981|  6.985285|  5.315427|  6.732943|  6.323882| 1.7360317|
+|3  |apply+var                 | 36.589013| 34.874628| 21.983902| 33.074270| 29.979347| 2.8080852|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                |       min|         lq|       mean|     median|        uq|        max|
-|:--|:-------------------|---------:|----------:|----------:|----------:|---------:|----------:|
-|1  |rowVars             |  0.334359|  0.3812135|  0.4110277|  0.4072000|  0.428703|   0.633572|
-|2  |rowVarRowMeans      |  0.593596|  0.6492040|  0.8236964|  0.6818485|  0.711298|   3.272771|
-|4  |genefilter::rowVars |  1.207655|  1.2964115|  1.9335376|  1.3718270|  1.897677|   4.368813|
-|3  |apply+var           | 15.300366| 16.0226255| 21.5913353| 17.1289405| 19.045821| 218.449263|
+|   |expr                |      min|        lq|      mean|   median|       uq|        max|
+|:--|:-------------------|--------:|---------:|---------:|--------:|--------:|----------:|
+|1  |rowVars             | 0.306400| 0.3343170| 0.3632549| 0.351632| 0.383755|   0.532441|
+|2  |rowVarRowMeans      | 0.458067| 0.5193085| 0.5529099| 0.537568| 0.557930|   0.838599|
+|4  |genefilter::rowVars | 1.034880| 1.1379845| 3.8106719| 1.188566| 1.269030| 221.347437|
+|3  |apply+var           | 7.648825| 8.2298580| 8.8996227| 8.467033| 8.801806|  14.395975|
 
 
 |   |expr                |       min|        lq|      mean|    median|        uq|        max|
 |:--|:-------------------|---------:|---------:|---------:|---------:|---------:|----------:|
 |1  |rowVars             |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
-|2  |rowVarRowMeans      |  1.775325|  1.702993|  2.003992|  1.674481|  1.659186|   5.165586|
-|4  |genefilter::rowVars |  3.611851|  3.400749|  4.704154|  3.368927|  4.426554|   6.895527|
-|3  |apply+var           | 45.760294| 42.030583| 52.530125| 42.065178| 44.426609| 344.789958|
+|2  |rowVarRowMeans      |  1.494997|  1.553342|  1.522099|  1.528780|  1.453870|   1.575008|
+|4  |genefilter::rowVars |  3.377546|  3.403909| 10.490351|  3.380142|  3.306874| 415.721999|
+|3  |apply+var           | 24.963528| 24.616929| 24.499661| 24.079246| 22.936005|  27.037691|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on double+100x1000 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,double,100x1000,benchmark.png)
@@ -987,16 +986,16 @@ _Table: Benchmarking of colVars() and rowVars() on double+100x1000 data (origina
 
 
 
-|   |expr    |     min|       lq|     mean|  median|       uq|     max|
-|:--|:-------|-------:|--------:|--------:|-------:|--------:|-------:|
-|1  |colVars | 322.473| 359.1910| 388.8122| 389.499| 402.6785| 610.167|
-|2  |rowVars | 334.359| 381.2135| 411.0277| 407.200| 428.7030| 633.572|
+|   |expr    |     min|       lq|     mean|   median|      uq|     max|
+|:--|:-------|-------:|--------:|--------:|--------:|-------:|-------:|
+|1  |colVars | 296.339| 327.2735| 335.7294| 334.2275| 342.405| 384.179|
+|2  |rowVars | 306.400| 334.3170| 363.2549| 351.6320| 383.755| 532.441|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowVars | 1.036859| 1.061311| 1.057137| 1.045446| 1.064628| 1.038358|
+|2  |rowVars | 1.033951| 1.021522| 1.081987| 1.052074| 1.120763| 1.385919|
 _Figure: Benchmarking of colVars() and rowVars() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,double,100x1000,benchmark.png)
@@ -1007,16 +1006,16 @@ _Figure: Benchmarking of colVars() and rowVars() on double+100x1000 data (origin
 > X <- data[["1000x100"]]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721718 145.4    4703850 251.3  4703850 251.3
-Vcells 3202692  24.5    5203696  39.8  5203696  39.8
+Ncells 3053393 163.1    5723390 305.7  5723390 305.7
+Vcells 5154073  39.4   10147075  77.5 10147075  77.5
 > colStats <- microbenchmark(colVars = colVars(X, na.rm = FALSE), colVarColMeans = colVarColMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 2L, FUN = var, na.rm = FALSE), `genefilter::rowVars(t(.))` = genefilter_colVars(X, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 2721706 145.4    4703850 251.3  4703850 251.3
-Vcells 3302725  25.2    5203696  39.8  5203696  39.8
+Ncells 3053381 163.1    5723390 305.7  5723390 305.7
+Vcells 5254106  40.1   10147075  77.5 10147075  77.5
 > rowStats <- microbenchmark(rowVars = rowVars(X, na.rm = FALSE), rowVarRowMeans = rowVarRowMeans(X, 
 +     na.rm = FALSE), `apply+var` = apply(X, MARGIN = 1L, FUN = var, na.rm = FALSE), `genefilter::rowVars` = genefilter_rowVars(X, 
 +     na.rm = FALSE), unit = "ms")
@@ -1026,38 +1025,38 @@ _Table: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter:
 
 
 
-|   |expr                      |      min|        lq|      mean|    median|        uq|        max|
-|:--|:-------------------------|--------:|---------:|---------:|---------:|---------:|----------:|
-|2  |colVarColMeans            | 0.311445| 0.3282435| 0.4160734| 0.3550085| 0.3744195|   2.542524|
-|1  |colVars                   | 0.371758| 0.3798640| 0.3943291| 0.3890805| 0.3980770|   0.595988|
-|4  |genefilter::rowVars(t(.)) | 1.532578| 1.6106885| 4.4578440| 1.6760205| 3.6149640| 213.983181|
-|3  |apply+var                 | 2.936187| 2.9868485| 3.5429675| 3.0706880| 3.5574480|   5.639806|
+|   |expr                      |      min|        lq|      mean|   median|        uq|      max|
+|:--|:-------------------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |colVarColMeans            | 0.247989| 0.2800265| 0.4788633| 0.301891| 0.3373485| 4.972826|
+|1  |colVars                   | 0.290858| 0.3354635| 0.3595202| 0.350111| 0.3735500| 0.564528|
+|4  |genefilter::rowVars(t(.)) | 1.313267| 1.4666695| 2.0195761| 1.578956| 1.9249880| 7.007924|
+|3  |apply+var                 | 1.571486| 1.7388715| 2.0990839| 1.841823| 1.9930740| 5.842136|
 
 
-|   |expr                      |      min|       lq|       mean|   median|       uq|       max|
-|:--|:-------------------------|--------:|--------:|----------:|--------:|--------:|---------:|
-|2  |colVarColMeans            | 1.000000| 1.000000|  1.0000000| 1.000000| 1.000000|  1.000000|
-|1  |colVars                   | 1.193655| 1.157263|  0.9477394| 1.095975| 1.063184|  0.234408|
-|4  |genefilter::rowVars(t(.)) | 4.920862| 4.906993| 10.7140816| 4.721071| 9.654850| 84.161715|
-|3  |apply+var                 | 9.427626| 9.099490|  8.5152469| 8.649618| 9.501236|  2.218192|
+|   |expr                      |      min|       lq|      mean|   median|       uq|       max|
+|:--|:-------------------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|2  |colVarColMeans            | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |colVars                   | 1.172867| 1.197971| 0.7507783| 1.159727| 1.107312| 0.1135226|
+|4  |genefilter::rowVars(t(.)) | 5.295666| 5.237610| 4.2174375| 5.230219| 5.706230| 1.4092438|
+|3  |apply+var                 | 6.336918| 6.209668| 4.3834718| 6.100954| 5.908056| 1.1748121|
 _Table: Benchmarking of rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                |      min|        lq|      mean|    median|        uq|        max|
-|:--|:-------------------|--------:|---------:|---------:|---------:|---------:|----------:|
-|1  |rowVars             | 0.410352| 0.4209965| 0.4533205| 0.4355975| 0.4556215|   0.749843|
-|2  |rowVarRowMeans      | 0.686800| 0.7008440| 2.8191868| 0.7119390| 0.7316510| 205.572351|
-|4  |genefilter::rowVars | 1.362551| 1.4001480| 3.8484413| 1.4251855| 1.6988490| 201.442767|
-|3  |apply+var           | 2.973087| 3.0570860| 3.6383870| 3.1410795| 3.9409480|   5.825208|
+|   |expr                |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowVars             | 0.301941| 0.3754800| 0.4821938| 0.4110125| 0.4599530| 5.068023|
+|2  |rowVarRowMeans      | 0.483842| 0.5658395| 0.7614367| 0.5988810| 0.6881595| 5.226157|
+|4  |genefilter::rowVars | 1.158235| 1.3575665| 1.9155356| 1.4739575| 1.8657780| 7.547135|
+|3  |apply+var           | 1.527113| 1.8081340| 2.2949723| 2.0369730| 2.3781595| 8.287522|
 
 
-|   |expr                |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowVars             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   1.00000|
-|2  |rowVarRowMeans      | 1.673685| 1.664726| 6.218970| 1.634396| 1.605831| 274.15386|
-|4  |genefilter::rowVars | 3.320444| 3.325795| 8.489449| 3.271794| 3.728641| 268.64659|
-|3  |apply+var           | 7.245211| 7.261547| 8.026081| 7.210968| 8.649609|   7.76857|
+|   |expr                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowVars             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowVarRowMeans      | 1.602439| 1.506976| 1.579109| 1.457087| 1.496152| 1.031202|
+|4  |genefilter::rowVars | 3.835965| 3.615549| 3.972543| 3.586162| 4.056454| 1.489167|
+|3  |apply+var           | 5.057654| 4.815527| 4.759440| 4.955988| 5.170440| 1.635257|
 _Figure: Benchmarking of colVars(), colVarColMeans(), apply+var() and genefilter::rowVars(t(.))() on double+1000x100 data  as well as rowVars(), rowVarRowMeans(), apply+var() and genefilter::rowVars() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colVars,double,1000x100,benchmark.png)
@@ -1066,16 +1065,16 @@ _Table: Benchmarking of colVars() and rowVars() on double+1000x100 data (origina
 
 
 
-|   |expr    |     min|       lq|     mean|   median|       uq|     max|
-|:--|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
-|1  |colVars | 371.758| 379.8640| 394.3291| 389.0805| 398.0770| 595.988|
-|2  |rowVars | 410.352| 420.9965| 453.3205| 435.5975| 455.6215| 749.843|
+|   |expr    |     min|       lq|     mean|   median|      uq|      max|
+|:--|:-------|-------:|--------:|--------:|--------:|-------:|--------:|
+|1  |colVars | 290.858| 335.4635| 359.5202| 350.1110| 373.550|  564.528|
+|2  |rowVars | 301.941| 375.4800| 482.1938| 411.0125| 459.953| 5068.023|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colVars | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowVars | 1.103815| 1.108282| 1.149599| 1.119556| 1.144556| 1.258151|
+|2  |rowVars | 1.038104| 1.119287| 1.341215| 1.173949| 1.231302| 8.977452|
 _Figure: Benchmarking of colVars() and rowVars() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colVars_vs_rowVars,double,1000x100,benchmark.png)
@@ -1087,40 +1086,59 @@ _Figure: Benchmarking of colVars() and rowVars() on double+1000x100 data (origin
 
 ### Session information
 ```r
-R version 3.4.2 (2017-09-28)
+R version 3.6.1 Patched (2019-08-27 r77078)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 16.04.3 LTS
+Running under: Ubuntu 18.04.3 LTS
 
 Matrix products: default
-BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
-LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
+BLAS:   /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRblas.so
+LAPACK: /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRlapack.so
 
 locale:
- [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
- [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
- [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
-[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
+[1] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[4] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[7] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
- [1] genefilter_1.58.1    zoo_1.8-0            clisymbols_1.2.0     memuse_3.0-1         splines_3.4.2       
- [6] lattice_0.20-35      colorspace_1.3-2     stats4_3.4.2         base64enc_0.1-4      blob_1.1.0          
-[11] XML_3.98-1.9         survival_2.41-3      rlang_0.1.2          DBI_0.7              BiocGenerics_0.22.1 
-[16] bit64_0.9-7          multcomp_1.4-7       prompt_1.0.0         R.cache_0.12.0       plyr_1.8.4          
-[21] munsell_0.4.3        gtable_0.2.0         mvtnorm_1.0-6        codetools_0.2-15     memoise_1.1.0       
-[26] labeling_0.3         Biobase_2.36.2       IRanges_2.10.5       Cairo_1.5-9          parallel_3.4.2      
-[31] AnnotationDbi_1.38.2 highr_0.6.1          TH.data_1.0-8        Rcpp_0.12.13         xtable_1.8-2        
-[36] scales_0.5.0         S4Vectors_0.14.7     annotate_1.54.0      R.rsp_0.41.0-9000    bit_1.1-12          
-[41] digest_0.6.12        grid_3.4.2           tools_3.4.2          bitops_1.0-6         sandwich_2.4-0      
-[46] lazyeval_0.2.1       RCurl_1.95-4.8       tibble_1.3.4         RSQLite_2.0          crayon_1.3.4        
-[51] MASS_7.3-47          Matrix_1.2-11        compiler_3.4.2      
+ [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
+ [4] network_1.15         assertthat_0.2.1     highr_0.8           
+ [7] stats4_3.6.1         blob_1.2.0           robustbase_0.93-5   
+[10] pillar_1.4.2         RSQLite_2.1.2        backports_1.1.4     
+[13] lattice_0.20-38      glue_1.3.1           digest_0.6.20       
+[16] colorspace_1.4-1     sandwich_2.5-1       Matrix_1.2-17       
+[19] XML_3.98-1.20        lpSolve_5.6.13.3     pkgconfig_2.0.2     
+[22] genefilter_1.66.0    purrr_0.3.2          ergm_3.10.4         
+[25] xtable_1.8-4         mvtnorm_1.0-11       scales_1.0.0        
+[28] tibble_2.1.3         annotate_1.62.0      IRanges_2.18.2      
+[31] TH.data_1.0-10       withr_2.1.2          BiocGenerics_0.30.0 
+[34] lazyeval_0.2.2       mime_0.7             survival_2.44-1.1   
+[37] magrittr_1.5         crayon_1.3.4         statnet.common_4.3.0
+[40] memoise_1.1.0        laeken_0.5.0         R.cache_0.13.0      
+[43] MASS_7.3-51.4        R.rsp_0.43.1         tools_3.6.1         
+[46] multcomp_1.4-10      S4Vectors_0.22.1     trust_0.1-7         
+[49] munsell_0.5.0        AnnotationDbi_1.46.1 compiler_3.6.1      
+[52] rlang_0.4.0          grid_3.6.1           RCurl_1.95-4.12     
+[55] cwhmisc_6.6          rappdirs_0.3.1       labeling_0.3        
+[58] bitops_1.0-6         base64enc_0.1-3      boot_1.3-23         
+[61] gtable_0.3.0         codetools_0.2-16     DBI_1.0.0           
+[64] markdown_1.1         R6_2.4.0             zoo_1.8-6           
+[67] dplyr_0.8.3          bit_1.1-14           zeallot_0.1.0       
+[70] parallel_3.6.1       Rcpp_1.0.2           vctrs_0.2.0         
+[73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
+[76] coda_0.19-3         
 ```
-Total processing time was 43.56 secs.
+Total processing time was 37.97 secs.
 
 
 ### Reproducibility
@@ -1137,7 +1155,7 @@ html <- matrixStats:::benchmark('colVars')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:28:25 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 18:35:44 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

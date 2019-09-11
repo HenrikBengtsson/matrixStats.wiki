@@ -3,7 +3,6 @@
 
 
 
-
 [matrixStats]: Benchmark report
 
 ---------------------------------------
@@ -58,9 +57,9 @@ which is defined as
 
 ```r
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1533846 82.0    2637877 140.9  2637877 140.9
-Vcells 2161705 16.5    7483161  57.1 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3086388 164.9    4823098 257.6  4823098 257.6
+Vcells 5361318  41.0   18742341 143.0 61159414 466.7
 > stats <- microbenchmark(binMeans = binMeans(x = x, y = y, bx = bx, count = TRUE), binMeans_R = binMeans_R(x = x, 
 +     y = y, bx = bx, count = TRUE), unit = "ms")
 ```
@@ -69,16 +68,16 @@ _Table: Benchmarking of binMeans() and binMeans_R() on unsorted data. The top pa
 
 
 
-|   |expr       |       min|        lq|      mean|     median|         uq|        max|
-|:--|:----------|---------:|---------:|---------:|----------:|----------:|----------:|
-|1  |binMeans   |  0.755861|  0.783764|  0.828601|  0.8117115|  0.8486675|   1.170453|
-|2  |binMeans_R | 89.718878| 91.811441| 98.859555| 93.7833535| 96.2878365| 222.976706|
+|   |expr       |       min|        lq|       mean|     median|        uq|        max|
+|:--|:----------|---------:|---------:|----------:|----------:|---------:|----------:|
+|1  |binMeans   |  0.698223|  0.801203|  0.8680715|  0.8275735|  0.849346|   5.000022|
+|2  |binMeans_R | 91.410785| 92.946426| 98.1313488| 96.1811500| 98.351113| 312.619097|
 
 
-|   |expr       |      min|       lq|    mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |binMeans   |   1.0000|   1.0000|   1.000|   1.0000|   1.0000|   1.0000|
-|2  |binMeans_R | 118.6976| 117.1417| 119.309| 115.5378| 113.4577| 190.5046|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binMeans   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|  1.00000|
+|2  |binMeans_R | 130.9192| 116.0086| 113.0452| 116.2207| 115.7963| 62.52354|
 _Figure: Benchmarking of binMeans() and binMeans_R() on unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans,unsorted,benchmark.png)
 
@@ -89,9 +88,9 @@ _Figure: Benchmarking of binMeans() and binMeans_R() on unsorted data.  Outliers
 ```
 ```r
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1531554 81.8    2637877 140.9  2637877 140.9
-Vcells 2015294 15.4    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3083849 164.7    4823098 257.6  4823098 257.6
+Vcells 5122110  39.1   18742341 143.0 61159414 466.7
 > stats <- microbenchmark(binMeans = binMeans(x = x, y = y, bx = bx, count = TRUE), binMeans_R = binMeans_R(x = x, 
 +     y = y, bx = bx, count = TRUE), unit = "ms")
 ```
@@ -100,16 +99,16 @@ _Table: Benchmarking of binMeans() and binMeans_R() on sorted data. The top pane
 
 
 
-|   |expr       |       min|         lq|       mean|     median|        uq|        max|
-|:--|:----------|---------:|----------:|----------:|----------:|---------:|----------:|
-|1  |binMeans   |  0.276972|  0.3058765|  0.3382116|  0.3348505|  0.353638|   0.626125|
-|2  |binMeans_R | 73.834999| 75.8282050| 82.2084040| 77.2662020| 79.176213| 195.199863|
+|   |expr       |       min|        lq|       mean|    median|        uq|        max|
+|:--|:----------|---------:|---------:|----------:|---------:|---------:|----------:|
+|1  |binMeans   |  0.269936|  0.309656|  0.3425825|  0.349248|  0.372729|   0.433652|
+|2  |binMeans_R | 70.185829| 73.550339| 81.0212810| 76.388857| 77.994565| 322.430651|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |binMeans   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
-|2  |binMeans_R | 266.5793| 247.9046| 243.0679| 230.7484| 223.8906| 311.7586|
+|   |expr       |      min|       lq|     mean|   median|       uq|     max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |binMeans   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.000|
+|2  |binMeans_R | 260.0091| 237.5227| 236.5015| 218.7238| 209.2527| 743.524|
 _Figure: Benchmarking of binMeans() and binMeans_R() on sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans,sorted,benchmark.png)
 
@@ -118,35 +117,59 @@ _Figure: Benchmarking of binMeans() and binMeans_R() on sorted data.  Outliers a
 
 ### Session information
 ```r
-R version 3.4.2 (2017-09-28)
+R version 3.6.1 Patched (2019-08-27 r77078)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 16.04.3 LTS
+Running under: Ubuntu 18.04.3 LTS
 
 Matrix products: default
-BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
-LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
+BLAS:   /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRblas.so
+LAPACK: /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRlapack.so
 
 locale:
- [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
- [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
- [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] grid      stats     graphics  grDevices utils     datasets  methods  
+[8] base     
 
 other attached packages:
-[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
-[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
+ [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
+ [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
+ [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.13      compiler_3.4.2    plyr_1.8.4        highr_0.6.1       base64enc_0.1-4   tools_3.4.2      
- [7] digest_0.6.12     tibble_1.3.4      gtable_0.2.0      R.cache_0.12.0    lattice_0.20-35   rlang_0.1.2      
-[13] Matrix_1.2-11     mvtnorm_1.0-6     R.rsp_0.41.0-9000 grid_3.4.2        prompt_1.0.0      survival_2.41-3  
-[19] multcomp_1.4-7    TH.data_1.0-8     scales_0.5.0      clisymbols_1.2.0  codetools_0.2-15  splines_3.4.2    
-[25] MASS_7.3-47       mime_0.5.1        memuse_3.0-1      colorspace_1.3-2  labeling_0.3      sandwich_2.4-0   
-[31] lazyeval_0.2.1    munsell_0.4.3     markdown_0.8.1    crayon_1.3.4      Cairo_1.5-9       zoo_1.8-0        
+ [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
+ [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
+ [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
+[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
+[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
+[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
+[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
+[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
+[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
+[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
+[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
+[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
+[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
+[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
+[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
+[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
+[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
+[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
+[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
+[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
+[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
+[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
+[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
 ```
-Total processing time was 19.12 secs.
+Total processing time was 19.75 secs.
 
 
 ### Reproducibility
@@ -163,7 +186,7 @@ html <- matrixStats:::benchmark('binMeans')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:04:38 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 14:56:55 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

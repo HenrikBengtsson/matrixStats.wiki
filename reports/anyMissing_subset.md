@@ -3,7 +3,6 @@
 
 
 
-
 [matrixStats]: Benchmark report
 
 ---------------------------------------
@@ -56,8 +55,8 @@ This report benchmark the performance of anyMissing() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1529895  81.8    2637877 140.9  2637877 140.9
-Vcells 18640428 142.3   34635935 264.3 53044221 404.7
+Ncells  3081505 164.6    4823098 257.6  4823098 257.6
+Vcells 21733996 165.9   49033396 374.1 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -68,16 +67,16 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |anyMissing_x_S      | 0.000875| 0.0009035| 0.0009783| 0.0009485| 0.0010095| 0.001751|
-|2  |anyMissing(x, idxs) | 0.002162| 0.0022290| 0.0023132| 0.0022860| 0.0023615| 0.003161|
-|3  |anyMissing(x[idxs]) | 0.004473| 0.0046410| 0.0049001| 0.0047220| 0.0048390| 0.014422|
+|1  |anyMissing_x_S      | 0.000797| 0.0008160| 0.0008726| 0.0008375| 0.0008765| 0.001856|
+|2  |anyMissing(x, idxs) | 0.001443| 0.0014675| 0.0015055| 0.0014785| 0.0015150| 0.002216|
+|3  |anyMissing(x[idxs]) | 0.002270| 0.0023760| 0.0034979| 0.0024210| 0.0024970| 0.106971|
 
 
-|   |expr                |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |anyMissing(x, idxs) | 2.470857| 2.467073| 2.364445| 2.410121| 2.339277| 1.805254|
-|3  |anyMissing(x[idxs]) | 5.112000| 5.136691| 5.008780| 4.978387| 4.793462| 8.236436|
+|   |expr                |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |anyMissing(x, idxs) | 1.810539| 1.798407| 1.725213| 1.765373| 1.728465|  1.193966|
+|3  |anyMissing(x[idxs]) | 2.848181| 2.911765| 4.008411| 2.890746| 2.848831| 57.635237|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,integer,n = 1000,benchmark.png)
 
@@ -88,9 +87,9 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1527646 81.6    2637877 140.9  2637877 140.9
-Vcells 7512182 57.4   27708748 211.5 53044221 404.7
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3077956 164.4    4823098 257.6  4823098 257.6
+Vcells 10598420  80.9   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -101,16 +100,16 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |anyMissing_x_S      | 0.003431| 0.0036085| 0.0038338| 0.0037230| 0.0038885| 0.011130|
-|2  |anyMissing(x, idxs) | 0.014283| 0.0145335| 0.0152086| 0.0147825| 0.0156145| 0.028128|
-|3  |anyMissing(x[idxs]) | 0.031849| 0.0334855| 0.0364596| 0.0352820| 0.0401435| 0.047917|
+|1  |anyMissing_x_S      | 0.004226| 0.0043315| 0.0044823| 0.0044415| 0.0045195| 0.007939|
+|2  |anyMissing(x, idxs) | 0.009937| 0.0101175| 0.0103130| 0.0103020| 0.0104070| 0.011489|
+|3  |anyMissing(x[idxs]) | 0.016195| 0.0164260| 0.0176385| 0.0166775| 0.0172170| 0.049281|
 
 
-|   |expr                |      min|       lq|     mean|   median|        uq|      max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|---------:|--------:|
-|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000|  1.000000| 1.000000|
-|2  |anyMissing(x, idxs) | 4.162926| 4.027574| 3.967043| 3.970588|  4.015559| 2.527224|
-|3  |anyMissing(x[idxs]) | 9.282716| 9.279618| 9.510161| 9.476766| 10.323647| 4.305211|
+|   |expr                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |anyMissing(x, idxs) | 2.351396| 2.335796| 2.300815| 2.319487| 2.302688| 1.447160|
+|3  |anyMissing(x[idxs]) | 3.832229| 3.792220| 3.935125| 3.754925| 3.809492| 6.207457|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,integer,n = 10000,benchmark.png)
 
@@ -121,9 +120,9 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1527682 81.6    2637877 140.9  2637877 140.9
-Vcells 7575718 57.8   22166998 169.2 53044221 404.7
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3078028 164.4    4823098 257.6  4823098 257.6
+Vcells 10661980  81.4   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -134,16 +133,16 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |anyMissing_x_S      | 0.022967| 0.0263640| 0.0295947| 0.0283700| 0.0316130| 0.056277|
-|2  |anyMissing(x, idxs) | 0.141750| 0.1562915| 0.1660099| 0.1622280| 0.1683070| 0.284891|
-|3  |anyMissing(x[idxs]) | 0.366867| 0.4577170| 0.4795305| 0.4793085| 0.4980565| 0.643634|
+|1  |anyMissing_x_S      | 0.036867| 0.0388635| 0.0405329| 0.0401530| 0.0412100| 0.064297|
+|2  |anyMissing(x, idxs) | 0.118756| 0.1259420| 0.1302980| 0.1292660| 0.1330605| 0.207169|
+|3  |anyMissing(x[idxs]) | 0.194077| 0.2122960| 0.2594094| 0.2669955| 0.2875715| 0.318119|
 
 
-|   |expr                |       min|        lq|      mean|    median|        uq|       max|
-|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |anyMissing_x_S      |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|2  |anyMissing(x, idxs) |  6.171899|  5.928216|  5.609452|  5.718294|  5.323981|  5.062299|
-|3  |anyMissing(x[idxs]) | 15.973658| 17.361440| 16.203273| 16.894907| 15.754800| 11.436893|
+|   |expr                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |anyMissing(x, idxs) | 3.221201| 3.240624| 3.214625| 3.219336| 3.228840| 3.222063|
+|3  |anyMissing(x[idxs]) | 5.264247| 5.462606| 6.399973| 6.649453| 6.978197| 4.947649|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,integer,n = 100000,benchmark.png)
 
@@ -154,9 +153,9 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1527718 81.6    2637877 140.9  2637877 140.9
-Vcells 8205742 62.7   22166998 169.2 53044221 404.7
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3078100 164.4    4823098 257.6  4823098 257.6
+Vcells 11292028  86.2   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -165,18 +164,18 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 
 
-|   |expr                |      min|        lq|       mean|    median|         uq|        max|
-|:--|:-------------------|--------:|---------:|----------:|---------:|----------:|----------:|
-|1  |anyMissing_x_S      | 0.352119| 0.4182155|  0.4368829| 0.4353525|  0.4493215|   0.661321|
-|2  |anyMissing(x, idxs) | 4.409483| 4.8099445|  5.1505393| 4.9399670|  5.2857265|   7.298678|
-|3  |anyMissing(x[idxs]) | 8.391909| 9.2006595| 11.4614987| 9.6560955| 11.4115060| 131.986310|
+|   |expr                |      min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |anyMissing_x_S      | 0.369130| 0.4346245| 0.4474617| 0.4552635| 0.4687745|  0.495999|
+|2  |anyMissing(x, idxs) | 1.621355| 1.9873990| 2.1115467| 2.1320250| 2.2414005|  3.530764|
+|3  |anyMissing(x[idxs]) | 2.504538| 3.9677985| 4.1148657| 4.1548985| 4.3111750| 15.785684|
 
 
-|   |expr                |      min|       lq|     mean|   median|      uq|       max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|-------:|---------:|
-|1  |anyMissing_x_S      |  1.00000|  1.00000|  1.00000|  1.00000|  1.0000|   1.00000|
-|2  |anyMissing(x, idxs) | 12.52271| 11.50111| 11.78929| 11.34705| 11.7638|  11.03651|
-|3  |anyMissing(x[idxs]) | 23.83259| 21.99981| 26.23472| 22.17995| 25.3972| 199.57980|
+|   |expr                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |anyMissing(x, idxs) | 4.392368| 4.572681| 4.718944| 4.683057| 4.781404|  7.11849|
+|3  |anyMissing(x[idxs]) | 6.784975| 9.129256| 9.196017| 9.126360| 9.196693| 31.82604|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,integer,n = 1000000,benchmark.png)
 
@@ -188,8 +187,8 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1527754  81.6    2637877 140.9  2637877 140.9
-Vcells 14505978 110.7   22166998 169.2 53044221 404.7
+Ncells  3078172 164.4    4823098 257.6  4823098 257.6
+Vcells 17592284 134.3   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -198,18 +197,18 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 
 
-|   |expr                |        min|         lq|       mean|     median|         uq|      max|
-|:--|:-------------------|----------:|----------:|----------:|----------:|----------:|--------:|
-|1  |anyMissing_x_S      |   3.532031|   4.641595|   5.800772|   5.011286|   7.364917|  11.3810|
-|2  |anyMissing(x, idxs) | 115.197620| 131.063847| 136.676800| 136.459389| 142.130669| 161.9292|
-|3  |anyMissing(x[idxs]) | 173.111316| 183.531229| 203.577324| 198.899543| 206.715190| 316.2694|
+|   |expr                |        min|         lq|       mean|     median|        uq|       max|
+|:--|:-------------------|----------:|----------:|----------:|----------:|---------:|---------:|
+|1  |anyMissing_x_S      |   5.812625|   7.129298|   8.210692|   7.359936|  10.14146|  12.05022|
+|2  |anyMissing(x, idxs) |  97.158026| 112.007797| 117.997489| 116.152660| 124.44834| 135.74292|
+|3  |anyMissing(x[idxs]) | 115.204218| 135.496852| 142.071648| 142.481383| 147.05936| 165.49921|
 
 
 |   |expr                |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |anyMissing_x_S      |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |anyMissing(x, idxs) | 32.61512| 28.23681| 23.56183| 27.23041| 19.29834| 14.22803|
-|3  |anyMissing(x[idxs]) | 49.01183| 39.54055| 35.09487| 39.69032| 28.06755| 27.78924|
+|2  |anyMissing(x, idxs) | 16.71500| 15.71092| 14.37120| 15.78175| 12.27125| 11.26476|
+|3  |anyMissing(x[idxs]) | 19.81965| 19.00564| 17.30325| 19.35905| 14.50081| 13.73412|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on integer+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,integer,n = 10000000,benchmark.png)
 
@@ -254,9 +253,9 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1527799 81.6    2637877 140.9  2637877 140.9
-Vcells 13062821 99.7   32096476 244.9 53044221 404.7
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3078253 164.4    4823098 257.6  4823098 257.6
+Vcells 16149150 123.3   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -267,16 +266,16 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |anyMissing_x_S      | 0.001113| 0.0011615| 0.0012476| 0.0012120| 0.0012960| 0.002031|
-|2  |anyMissing(x, idxs) | 0.002101| 0.0021675| 0.0022514| 0.0022230| 0.0022905| 0.003043|
-|3  |anyMissing(x[idxs]) | 0.005213| 0.0053835| 0.0056386| 0.0054825| 0.0056265| 0.014390|
+|1  |anyMissing_x_S      | 0.000766| 0.0007880| 0.0008524| 0.0008175| 0.0008455| 0.002134|
+|2  |anyMissing(x, idxs) | 0.001396| 0.0014390| 0.0014928| 0.0014690| 0.0014985| 0.002695|
+|3  |anyMissing(x[idxs]) | 0.002253| 0.0024635| 0.0028684| 0.0025395| 0.0026720| 0.031251|
 
 
-|   |expr                |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |anyMissing(x, idxs) | 1.887691| 1.866121| 1.804530| 1.834158| 1.767361| 1.498277|
-|3  |anyMissing(x[idxs]) | 4.683738| 4.634955| 4.519513| 4.523515| 4.341435| 7.085180|
+|   |expr                |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |anyMissing(x, idxs) | 1.822454| 1.826142| 1.751440| 1.796942| 1.772324|  1.262887|
+|3  |anyMissing(x[idxs]) | 2.941253| 3.126269| 3.365261| 3.106422| 3.160260| 14.644330|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,double,n = 1000,benchmark.png)
 
@@ -287,9 +286,9 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1527826 81.6    2637877 140.9  2637877 140.9
-Vcells 13072586 99.8   32096476 244.9 53044221 404.7
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3078316 164.4    4823098 257.6  4823098 257.6
+Vcells 16158941 123.3   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -298,18 +297,18 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 
 
-|   |expr                |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |anyMissing_x_S      | 0.005865| 0.0061540| 0.0065285| 0.006361| 0.0065520| 0.022811|
-|2  |anyMissing(x, idxs) | 0.014524| 0.0148715| 0.0155012| 0.015371| 0.0158645| 0.025085|
-|3  |anyMissing(x[idxs]) | 0.038389| 0.0390465| 0.0415695| 0.040819| 0.0428295| 0.057935|
+|   |expr                |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |anyMissing_x_S      | 0.004155| 0.0042600| 0.0059525| 0.0044255| 0.0058590| 0.024109|
+|2  |anyMissing(x, idxs) | 0.010159| 0.0104565| 0.0151067| 0.0108560| 0.0159065| 0.051401|
+|3  |anyMissing(x[idxs]) | 0.016225| 0.0170395| 0.0256867| 0.0184415| 0.0273820| 0.126890|
 
 
 |   |expr                |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |anyMissing(x, idxs) | 2.476385| 2.416558| 2.374381| 2.416444| 2.421322| 1.099689|
-|3  |anyMissing(x[idxs]) | 6.545439| 6.344898| 6.367376| 6.417073| 6.536859| 2.539783|
+|2  |anyMissing(x, idxs) | 2.445006| 2.454578| 2.537890| 2.453056| 2.714883| 2.132025|
+|3  |anyMissing(x[idxs]) | 3.904934| 3.999883| 4.315296| 4.167100| 4.673494| 5.263180|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,double,n = 10000,benchmark.png)
 
@@ -321,8 +320,8 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1527862  81.6    2637877 140.9  2637877 140.9
-Vcells 13167476 100.5   32096476 244.9 53044221 404.7
+Ncells  3078388 164.5    4823098 257.6  4823098 257.6
+Vcells 16253856 124.1   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -333,16 +332,16 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 |   |expr                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |anyMissing_x_S      | 0.043356| 0.0512220| 0.0559062| 0.0559425| 0.0606305| 0.079054|
-|2  |anyMissing(x, idxs) | 0.152081| 0.1659055| 0.1793511| 0.1787700| 0.1867330| 0.322672|
-|3  |anyMissing(x[idxs]) | 0.428234| 0.5597550| 0.5830275| 0.5863590| 0.6101015| 0.803454|
+|1  |anyMissing_x_S      | 0.036978| 0.0377710| 0.0399828| 0.0390085| 0.0402225| 0.070171|
+|2  |anyMissing(x, idxs) | 0.138290| 0.1387905| 0.1464760| 0.1431105| 0.1472045| 0.310626|
+|3  |anyMissing(x[idxs]) | 0.226258| 0.2366500| 0.2435225| 0.2438345| 0.2487325| 0.267433|
 
 
-|   |expr                |      min|       lq|      mean|    median|        uq|       max|
-|:--|:-------------------|--------:|--------:|---------:|---------:|---------:|---------:|
-|1  |anyMissing_x_S      | 1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|
-|2  |anyMissing(x, idxs) | 3.507727|  3.23895|  3.208071|  3.195603|  3.079852|  4.081666|
-|3  |anyMissing(x[idxs]) | 9.877157| 10.92802| 10.428669| 10.481459| 10.062617| 10.163357|
+|   |expr                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |anyMissing(x, idxs) | 3.739791| 3.674525| 3.663471| 3.668700| 3.659755| 4.426700|
+|3  |anyMissing(x[idxs]) | 6.118719| 6.265389| 6.090674| 6.250804| 6.183915| 3.811161|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,double,n = 100000,benchmark.png)
 
@@ -354,8 +353,8 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1527898  81.6    2637877 140.9  2637877 140.9
-Vcells 14112500 107.7   32096476 244.9 53044221 404.7
+Ncells  3078460 164.5    4823098 257.6  4823098 257.6
+Vcells 17198904 131.3   39226717 299.3 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -364,18 +363,18 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 
 
-|   |expr                |       min|        lq|       mean|    median|        uq|      max|
-|:--|:-------------------|---------:|---------:|----------:|---------:|---------:|--------:|
-|1  |anyMissing_x_S      |  0.618968|  0.913737|  0.9779035|  0.950549|  1.003696|  1.71348|
-|2  |anyMissing(x, idxs) |  6.400175|  7.436399|  7.7460662|  7.589657|  7.788403| 10.48535|
-|3  |anyMissing(x[idxs]) | 14.830547| 15.401512| 18.5766660| 17.399359| 21.537120| 29.96865|
+|   |expr                |      min|       lq|      mean|    median|        uq|       max|
+|:--|:-------------------|--------:|--------:|---------:|---------:|---------:|---------:|
+|1  |anyMissing_x_S      | 0.596122| 0.691591| 0.7247854| 0.7221085|  0.748379|  1.141208|
+|2  |anyMissing(x, idxs) | 4.632724| 4.910929| 5.3131780| 5.0966115|  5.333650|  8.787632|
+|3  |anyMissing(x[idxs]) | 6.554391| 7.680523| 9.5529956| 9.8491955| 10.166164| 18.306705|
 
 
-|   |expr                |      min|        lq|      mean|    median|        uq|       max|
-|:--|:-------------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |anyMissing_x_S      |  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
-|2  |anyMissing(x, idxs) | 10.34007|  8.138446|  7.921095|  7.984498|  7.759719|  6.119328|
-|3  |anyMissing(x[idxs]) | 23.96012| 16.855520| 18.996421| 18.304536| 21.457801| 17.489930|
+|   |expr                |       min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |anyMissing_x_S      |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|2  |anyMissing(x, idxs) |  7.771436|  7.100916|  7.330691|  7.057958|  7.126937|  7.70029|
+|3  |anyMissing(x[idxs]) | 10.995050| 11.105586| 13.180447| 13.639495| 13.584245| 16.04151|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,double,n = 1000000,benchmark.png)
 
@@ -387,8 +386,8 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1527934  81.7    2637877 140.9  2637877 140.9
-Vcells 23562962 179.8   38595771 294.5 53044221 404.7
+Ncells  3078532 164.5    4823098 257.6  4823098 257.6
+Vcells 26649387 203.4   47152060 359.8 61159414 466.7
 > stats <- microbenchmark(anyMissing_x_S = anyMissing(x_S), `anyMissing(x, idxs)` = anyMissing(x, idxs = idxs), 
 +     `anyMissing(x[idxs])` = anyMissing(x[idxs]), unit = "ms")
 ```
@@ -399,16 +398,16 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 
 |   |expr                |        min|         lq|       mean|     median|        uq|       max|
 |:--|:-------------------|----------:|----------:|----------:|----------:|---------:|---------:|
-|1  |anyMissing_x_S      |   6.022686|   7.636755|   9.266467|   8.427734|  11.19664|  15.92571|
-|2  |anyMissing(x, idxs) |  99.265746| 108.140748| 112.940318| 112.616271| 116.78592| 129.01944|
-|3  |anyMissing(x[idxs]) | 216.894464| 232.599638| 248.480070| 241.129493| 253.22647| 373.73994|
+|1  |anyMissing_x_S      |   6.014845|   7.289571|   8.946886|   8.213974|  11.21153|  15.08659|
+|2  |anyMissing(x, idxs) | 101.787329| 145.439912| 157.472788| 157.299548| 169.49015| 206.59348|
+|3  |anyMissing(x[idxs]) | 161.624404| 176.768793| 187.164864| 181.812263| 190.57540| 404.96246|
 
 
-|   |expr                |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |anyMissing_x_S      |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.000000|
-|2  |anyMissing(x, idxs) | 16.48197| 14.16056| 12.18807| 13.36258| 10.43044|  8.101331|
-|3  |anyMissing(x[idxs]) | 36.01291| 30.45792| 26.81497| 28.61143| 22.61628| 23.467710|
+|   |expr                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |anyMissing_x_S      |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |anyMissing(x, idxs) | 16.92269| 19.95178| 17.60085| 19.15024| 15.11749| 13.69384|
+|3  |anyMissing(x[idxs]) | 26.87092| 24.24955| 20.91955| 22.13451| 16.99816| 26.84254|
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on double+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,double,n = 10000000,benchmark.png)
 
@@ -418,35 +417,59 @@ _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(
 
 ### Session information
 ```r
-R version 3.4.2 (2017-09-28)
+R version 3.6.1 Patched (2019-08-27 r77078)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 16.04.3 LTS
+Running under: Ubuntu 18.04.3 LTS
 
 Matrix products: default
-BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
-LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
+BLAS:   /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRblas.so
+LAPACK: /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRlapack.so
 
 locale:
- [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
- [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
- [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] grid      stats     graphics  grDevices utils     datasets  methods  
+[8] base     
 
 other attached packages:
-[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
-[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
+ [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
+ [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
+ [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.13      compiler_3.4.2    plyr_1.8.4        highr_0.6.1       base64enc_0.1-4   tools_3.4.2      
- [7] digest_0.6.12     tibble_1.3.4      gtable_0.2.0      R.cache_0.12.0    lattice_0.20-35   rlang_0.1.2      
-[13] Matrix_1.2-11     mvtnorm_1.0-6     R.rsp_0.41.0-9000 grid_3.4.2        prompt_1.0.0      survival_2.41-3  
-[19] multcomp_1.4-7    TH.data_1.0-8     scales_0.5.0      clisymbols_1.2.0  codetools_0.2-15  splines_3.4.2    
-[25] MASS_7.3-47       mime_0.5.1        memuse_3.0-1      colorspace_1.3-2  labeling_0.3      sandwich_2.4-0   
-[31] lazyeval_0.2.1    munsell_0.4.3     markdown_0.8.1    crayon_1.3.4      Cairo_1.5-9       zoo_1.8-0        
+ [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
+ [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
+ [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
+[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
+[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
+[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
+[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
+[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
+[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
+[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
+[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
+[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
+[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
+[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
+[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
+[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
+[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
+[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
+[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
+[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
+[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
+[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
+[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
 ```
-Total processing time was 1.38 mins.
+Total processing time was 1.28 mins.
 
 
 ### Reproducibility
@@ -463,7 +486,7 @@ html <- matrixStats:::benchmark('anyMissing_subset')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2017-11-04 15:04:02 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 14:55:51 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

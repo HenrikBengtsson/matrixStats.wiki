@@ -3,7 +3,6 @@
 
 
 
-
 [matrixStats]: Benchmark report
 
 ---------------------------------------
@@ -34,9 +33,9 @@ This report benchmark the performance of binMeans() on subsetted computation.
 > x_S <- x[idxs]
 > y_S <- y[idxs]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1534574 82.0    2637877 140.9  2637877 140.9
-Vcells 2413211 18.5    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3084885 164.8    4823098 257.6  4823098 257.6
+Vcells 5567001  42.5   18742341 143.0 61159414 466.7
 > stats <- microbenchmark(binMeans_x_y_S = binMeans(x = x_S, y = y_S, bx = bx, count = TRUE), `binMeans(x, y, idxs)` = binMeans(x = x, 
 +     y = y, idxs = idxs, bx = bx, count = TRUE), `binMeans(x[idxs], y[idxs])` = binMeans(x = x[idxs], 
 +     y = y[idxs], bx = bx, count = TRUE), unit = "ms")
@@ -46,18 +45,18 @@ _Table: Benchmarking of binMeans_x_y_S(), binMeans(x, y, idxs)() and binMeans(x[
 
 
 
-|   |expr                       |      min|       lq|      mean|   median|        uq|        max|
-|:--|:--------------------------|--------:|--------:|---------:|--------:|---------:|----------:|
-|1  |binMeans_x_y_S             | 6.060751| 6.506104|  7.145203| 6.740984|  7.915072|   9.656249|
-|3  |binMeans(x[idxs], y[idxs]) | 7.267461| 7.697817|  9.773105| 8.123321|  9.513976| 126.996730|
-|2  |binMeans(x, y, idxs)       | 7.849731| 8.338250| 10.291729| 8.943461| 10.071473| 120.503182|
-
-
 |   |expr                       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |binMeans_x_y_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|3  |binMeans(x[idxs], y[idxs]) | 1.199102| 1.183168| 1.367786| 1.205065| 1.202007| 13.15177|
-|2  |binMeans(x, y, idxs)       | 1.295175| 1.281604| 1.440369| 1.326729| 1.272442| 12.47930|
+|1  |binMeans_x_y_S             | 5.930435| 6.140252| 6.518997| 6.253685| 6.411058| 12.20927|
+|3  |binMeans(x[idxs], y[idxs]) | 6.269448| 6.736734| 7.161286| 6.880903| 7.070900| 11.58422|
+|2  |binMeans(x, y, idxs)       | 6.719683| 7.075007| 7.711798| 7.217388| 7.452975| 13.93040|
+
+
+|   |expr                       |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |binMeans_x_y_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |binMeans(x[idxs], y[idxs]) | 1.057165| 1.097143| 1.098526| 1.100296| 1.102923| 0.9488046|
+|2  |binMeans(x, y, idxs)       | 1.133084| 1.152234| 1.182973| 1.154101| 1.162519| 1.1409689|
 _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x, y, idxs)() and binMeans(x[idxs], y[idxs])() on unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans_x_y_S,unsorted,benchmark.png)
 
@@ -71,9 +70,9 @@ _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x, y, idxs)() and binMeans(x
 > x_S <- x[idxs]
 > y_S <- y[idxs]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1531720 81.9    2637877 140.9  2637877 140.9
-Vcells 2370162 18.1    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3082835 164.7    4823098 257.6  4823098 257.6
+Vcells 5455539  41.7   18742341 143.0 61159414 466.7
 > stats <- microbenchmark(binMeans_x_y_S = binMeans(x = x_S, y = y_S, bx = bx, count = TRUE), `binMeans(x, y, idxs)` = binMeans(x = x, 
 +     y = y, idxs = idxs, bx = bx, count = TRUE), `binMeans(x[idxs], y[idxs])` = binMeans(x = x[idxs], 
 +     y = y[idxs], bx = bx, count = TRUE), unit = "ms")
@@ -83,18 +82,18 @@ _Table: Benchmarking of binMeans_x_y_S(), binMeans(x, y, idxs)() and binMeans(x[
 
 
 
-|   |expr                       |      min|       lq|     mean|   median|       uq|        max|
-|:--|:--------------------------|--------:|--------:|--------:|--------:|--------:|----------:|
-|1  |binMeans_x_y_S             | 2.255808| 2.353994| 5.015191| 2.392456| 2.946319| 113.483475|
-|3  |binMeans(x[idxs], y[idxs]) | 2.921617| 3.016885| 3.559588| 3.091372| 4.603001|   5.240339|
-|2  |binMeans(x, y, idxs)       | 3.580502| 3.737878| 4.524607| 3.923031| 5.358460|   6.123126|
+|   |expr                       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binMeans_x_y_S             | 1.680777| 1.776123| 1.964477| 1.806150| 1.839045| 5.778168|
+|3  |binMeans(x[idxs], y[idxs]) | 2.152364| 2.241122| 2.558815| 2.262945| 2.290324| 6.423401|
+|2  |binMeans(x, y, idxs)       | 2.475226| 2.590088| 2.851087| 2.622050| 2.652845| 6.598630|
 
 
-|   |expr                       |      min|       lq|      mean|   median|       uq|       max|
-|:--|:--------------------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |binMeans_x_y_S             | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|3  |binMeans(x[idxs], y[idxs]) | 1.295153| 1.281603| 0.7097613| 1.292134| 1.562289| 0.0461771|
-|2  |binMeans(x, y, idxs)       | 1.587237| 1.587888| 0.9021805| 1.639751| 1.818697| 0.0539561|
+|   |expr                       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binMeans_x_y_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |binMeans(x[idxs], y[idxs]) | 1.280577| 1.261805| 1.302543| 1.252911| 1.245388| 1.111667|
+|2  |binMeans(x, y, idxs)       | 1.472668| 1.458281| 1.451321| 1.451734| 1.442512| 1.141993|
 _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x, y, idxs)() and binMeans(x[idxs], y[idxs])() on sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans_x_y_S,sorted,benchmark.png)
 
@@ -103,35 +102,59 @@ _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x, y, idxs)() and binMeans(x
 
 ### Session information
 ```r
-R version 3.4.2 (2017-09-28)
+R version 3.6.1 Patched (2019-08-27 r77078)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 16.04.3 LTS
+Running under: Ubuntu 18.04.3 LTS
 
 Matrix products: default
-BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
-LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
+BLAS:   /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRblas.so
+LAPACK: /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRlapack.so
 
 locale:
- [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
- [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
- [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] grid      stats     graphics  grDevices utils     datasets  methods  
+[8] base     
 
 other attached packages:
-[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
-[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
+ [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
+ [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
+ [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.13      compiler_3.4.2    plyr_1.8.4        highr_0.6.1       base64enc_0.1-4   tools_3.4.2      
- [7] digest_0.6.12     tibble_1.3.4      gtable_0.2.0      R.cache_0.12.0    lattice_0.20-35   rlang_0.1.2      
-[13] Matrix_1.2-11     mvtnorm_1.0-6     R.rsp_0.41.0-9000 grid_3.4.2        prompt_1.0.0      survival_2.41-3  
-[19] multcomp_1.4-7    TH.data_1.0-8     scales_0.5.0      clisymbols_1.2.0  codetools_0.2-15  splines_3.4.2    
-[25] MASS_7.3-47       mime_0.5.1        memuse_3.0-1      colorspace_1.3-2  labeling_0.3      sandwich_2.4-0   
-[31] lazyeval_0.2.1    munsell_0.4.3     markdown_0.8.1    crayon_1.3.4      Cairo_1.5-9       zoo_1.8-0        
+ [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
+ [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
+ [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
+[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
+[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
+[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
+[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
+[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
+[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
+[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
+[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
+[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
+[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
+[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
+[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
+[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
+[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
+[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
+[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
+[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
+[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
+[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
+[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
 ```
-Total processing time was 4.95 secs.
+Total processing time was 4.7 secs.
 
 
 ### Reproducibility
@@ -148,7 +171,7 @@ html <- matrixStats:::benchmark('binMeans')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2017-11-04 15:04:44 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 14:56:34 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

@@ -3,7 +3,6 @@
 
 
 
-
 [matrixStats]: Benchmark report
 
 ---------------------------------------
@@ -60,16 +59,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.001181| 0.0012995| 0.0014406| 0.0013590| 0.0014575| 0.006551|
-|3  |indexByRow_R2 | 0.004724| 0.0049825| 0.0052408| 0.0051115| 0.0052920| 0.008870|
-|2  |indexByRow_R1 | 0.004736| 0.0050255| 0.0053497| 0.0051500| 0.0052995| 0.021954|
+|1  |indexByRow    | 0.000749| 0.0009840| 0.0011745| 0.0010865| 0.0011515| 0.007724|
+|2  |indexByRow_R1 | 0.003443| 0.0040000| 0.0044863| 0.0041770| 0.0043120| 0.036474|
+|3  |indexByRow_R2 | 0.003224| 0.0039935| 0.0043832| 0.0042180| 0.0043215| 0.011836|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |indexByRow_R2 | 4.000000| 3.834167| 3.637993| 3.761221| 3.630875| 1.353992|
-|2  |indexByRow_R1 | 4.010161| 3.867257| 3.713560| 3.789551| 3.636021| 3.351244|
+|2  |indexByRow_R1 | 4.596796| 4.065041| 3.819589| 3.844455| 3.744681| 4.722165|
+|3  |indexByRow_R2 | 4.304406| 4.058435| 3.731861| 3.882191| 3.752931| 1.532367|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x10,all-by-NULL,benchmark.png)
 
@@ -85,18 +84,18 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |indexByRow    | 0.002244| 0.0024390| 0.0026983| 0.0025505| 0.002688| 0.010525|
-|2  |indexByRow_R1 | 0.005538| 0.0058825| 0.0063200| 0.0060680| 0.006251| 0.019284|
-|3  |indexByRow_R2 | 0.006269| 0.0065905| 0.0068601| 0.0067405| 0.006965| 0.013104|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |indexByRow    | 0.001468| 0.0016815| 0.0019297| 0.0018500| 0.0019770| 0.010164|
+|2  |indexByRow_R1 | 0.004106| 0.0046120| 0.0050488| 0.0047655| 0.0049430| 0.027210|
+|3  |indexByRow_R2 | 0.004394| 0.0051810| 0.0056730| 0.0053680| 0.0054885| 0.036421|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |indexByRow_R1 | 2.467914| 2.411849| 2.342166| 2.379141| 2.325521| 1.832209|
-|3  |indexByRow_R2 | 2.793672| 2.702132| 2.542352| 2.642815| 2.591146| 1.245036|
+|2  |indexByRow_R1 | 2.797003| 2.742789| 2.616311| 2.575946| 2.500253| 2.677096|
+|3  |indexByRow_R2 | 2.993188| 3.081177| 2.939754| 2.901622| 2.776176| 3.583333|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x10,all,benchmark.png)
 
@@ -114,16 +113,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.001965| 0.0021725| 0.0023986| 0.0022675| 0.0024105| 0.009929|
-|3  |indexByRow_R2 | 0.004765| 0.0051115| 0.0055189| 0.0052825| 0.0055035| 0.019490|
-|2  |indexByRow_R1 | 0.005408| 0.0057735| 0.0061827| 0.0059595| 0.0061975| 0.020042|
+|1  |indexByRow    | 0.001174| 0.0015360| 0.0018236| 0.0016755| 0.0018275| 0.010625|
+|3  |indexByRow_R2 | 0.003311| 0.0039755| 0.0042582| 0.0041000| 0.0042730| 0.012348|
+|2  |indexByRow_R1 | 0.003992| 0.0046445| 0.0053854| 0.0048315| 0.0050490| 0.050391|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |indexByRow_R2 | 2.424936| 2.352819| 2.300853| 2.329658| 2.283136| 1.962937|
-|2  |indexByRow_R1 | 2.752163| 2.657537| 2.577571| 2.628225| 2.571043| 2.018532|
+|3  |indexByRow_R2 | 2.820273| 2.588216| 2.335086| 2.447031| 2.338167| 1.162165|
+|2  |indexByRow_R1 | 3.400341| 3.023763| 2.953186| 2.883617| 2.762791| 4.742682|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x10+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x10,odd,benchmark.png)
 
@@ -155,18 +154,18 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 
 
-|   |expr          |      min|       lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.011592| 0.018004| 0.0192115| 0.0191730| 0.0210910| 0.032790|
-|3  |indexByRow_R2 | 0.030389| 0.045829| 0.0484828| 0.0506780| 0.0550465| 0.070591|
-|2  |indexByRow_R1 | 0.030302| 0.049366| 0.0506455| 0.0538465| 0.0571935| 0.067906|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |indexByRow    | 0.010433| 0.0108355| 0.0111991| 0.0109850| 0.0112630| 0.019438|
+|3  |indexByRow_R2 | 0.044797| 0.0477505| 0.0496717| 0.0491095| 0.0500535| 0.091034|
+|2  |indexByRow_R1 | 0.044937| 0.0466060| 0.0494184| 0.0494825| 0.0503510| 0.078447|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |indexByRow_R2 | 2.621549| 2.545490| 2.523642| 2.643196| 2.609952| 2.152821|
-|2  |indexByRow_R1 | 2.614044| 2.741946| 2.636215| 2.808455| 2.711749| 2.070936|
+|3  |indexByRow_R2 | 4.293779| 4.406857| 4.435320| 4.470596| 4.444065| 4.683301|
+|2  |indexByRow_R1 | 4.307198| 4.301232| 4.412698| 4.504552| 4.470479| 4.035755|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x100,all-by-NULL,benchmark.png)
 
@@ -184,16 +183,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |indexByRow_R1 | 0.061545| 0.0641860| 0.0820488| 0.0729905| 0.0995130| 0.129713|
-|1  |indexByRow    | 0.099319| 0.1033770| 0.1069233| 0.1075685| 0.1102070| 0.119378|
-|3  |indexByRow_R2 | 0.241542| 0.2510795| 0.2843460| 0.2736155| 0.3215985| 0.355012|
+|2  |indexByRow_R1 | 0.061168| 0.0622940| 0.0637766| 0.0628730| 0.0635405| 0.106954|
+|1  |indexByRow    | 0.071411| 0.0718735| 0.0725991| 0.0721820| 0.0724355| 0.082568|
+|3  |indexByRow_R2 | 0.233360| 0.2350560| 0.2366124| 0.2357155| 0.2369540| 0.255428|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |2  |indexByRow_R1 | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |indexByRow    | 1.613762| 1.610585| 1.303168| 1.473733| 1.107463| 0.9203241|
-|3  |indexByRow_R2 | 3.924641| 3.911749| 3.465573| 3.748645| 3.231724| 2.7369038|
+|1  |indexByRow    | 1.167457| 1.153779| 1.138335| 1.148060| 1.139989| 0.7719954|
+|3  |indexByRow_R2 | 3.815067| 3.773333| 3.710020| 3.749074| 3.729181| 2.3882043|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x100,all,benchmark.png)
 
@@ -211,16 +210,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.058032| 0.0603995| 0.0618888| 0.0608165| 0.0629015| 0.089288|
-|2  |indexByRow_R1 | 0.059755| 0.0620415| 0.0644480| 0.0631595| 0.0654675| 0.091244|
-|3  |indexByRow_R2 | 0.118116| 0.1225510| 0.1268157| 0.1233390| 0.1289355| 0.152355|
+|1  |indexByRow    | 0.043677| 0.0440345| 0.0487422| 0.0442315| 0.0447865| 0.110169|
+|2  |indexByRow_R1 | 0.063257| 0.0642890| 0.0722957| 0.0650135| 0.0671370| 0.263560|
+|3  |indexByRow_R2 | 0.115466| 0.1161685| 0.1241538| 0.1166595| 0.1175970| 0.316228|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |indexByRow_R1 | 1.029691| 1.027186| 1.041352| 1.038526| 1.040794| 1.021907|
-|3  |indexByRow_R2 | 2.035360| 2.029007| 2.049089| 2.028052| 2.049800| 1.706332|
+|2  |indexByRow_R1 | 1.448291| 1.459969| 1.483226| 1.469846| 1.499046| 2.392324|
+|3  |indexByRow_R2 | 2.643634| 2.638125| 2.547154| 2.637476| 2.625724| 2.870390|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x100+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x100,odd,benchmark.png)
 
@@ -254,16 +253,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.009995| 0.0106930| 0.0115726| 0.0109895| 0.0118600| 0.024016|
-|3  |indexByRow_R2 | 0.026447| 0.0274240| 0.0292296| 0.0280470| 0.0295335| 0.062272|
-|2  |indexByRow_R1 | 0.026199| 0.0275445| 0.0293818| 0.0281840| 0.0296735| 0.043490|
+|1  |indexByRow    | 0.009885| 0.0101615| 0.0104923| 0.0103995| 0.0105970| 0.018756|
+|3  |indexByRow_R2 | 0.046843| 0.0480250| 0.0493589| 0.0486975| 0.0494425| 0.091918|
+|2  |indexByRow_R1 | 0.047010| 0.0480455| 0.0489757| 0.0488355| 0.0495995| 0.055255|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |indexByRow_R2 | 2.646023| 2.564668| 2.525761| 2.552163| 2.490177| 2.592938|
-|2  |indexByRow_R1 | 2.621211| 2.575938| 2.538913| 2.564630| 2.501981| 1.810876|
+|3  |indexByRow_R2 | 4.738796| 4.726172| 4.704278| 4.682677| 4.665707| 4.900725|
+|2  |indexByRow_R1 | 4.755690| 4.728190| 4.667753| 4.695947| 4.680523| 2.945991|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x10,all-by-NULL,benchmark.png)
 
@@ -279,18 +278,18 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |indexByRow_R1 | 0.054882| 0.0600385| 0.0619982| 0.0608045| 0.0632120| 0.081678|
-|1  |indexByRow    | 0.089682| 0.0994500| 0.1004943| 0.0998875| 0.1034160| 0.118599|
-|3  |indexByRow_R2 | 0.218965| 0.2416340| 0.2470287| 0.2431300| 0.2523785| 0.290573|
+|   |expr          |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |indexByRow_R1 | 0.058345| 0.0608515| 0.0645807| 0.0624260| 0.063789| 0.115496|
+|1  |indexByRow    | 0.071380| 0.0718955| 0.0729568| 0.0721765| 0.072497| 0.101775|
+|3  |indexByRow_R2 | 0.233101| 0.2346575| 0.2425284| 0.2360415| 0.239519| 0.365399|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |indexByRow_R1 | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |indexByRow    | 1.634088| 1.656437| 1.620925| 1.642765| 1.636019| 1.452031|
-|3  |indexByRow_R2 | 3.989742| 4.024651| 3.984452| 3.998553| 3.992573| 3.557543|
+|   |expr          |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |indexByRow_R1 | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |indexByRow    | 1.223413| 1.181491| 1.129699| 1.156193| 1.136513| 0.8811993|
+|3  |indexByRow_R2 | 3.995218| 3.856232| 3.755429| 3.781141| 3.754864| 3.1637373|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x10,all,benchmark.png)
 
@@ -308,16 +307,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.057964| 0.0591450| 0.0609722| 0.0606240| 0.0610170| 0.076552|
-|2  |indexByRow_R1 | 0.058140| 0.0596810| 0.0633290| 0.0609080| 0.0621655| 0.212258|
-|3  |indexByRow_R2 | 0.118152| 0.1191375| 0.1239931| 0.1229985| 0.1239765| 0.150942|
+|1  |indexByRow    | 0.043812| 0.0440735| 0.0446125| 0.0442335| 0.0444205| 0.056811|
+|2  |indexByRow_R1 | 0.064771| 0.0658140| 0.0667121| 0.0663730| 0.0670940| 0.077448|
+|3  |indexByRow_R2 | 0.117655| 0.1181130| 0.1193051| 0.1184915| 0.1190815| 0.136564|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |indexByRow_R1 | 1.003036| 1.009062| 1.038653| 1.004685| 1.018823| 2.772730|
-|3  |indexByRow_R2 | 2.038369| 2.014329| 2.033601| 2.028875| 2.031835| 1.971758|
+|2  |indexByRow_R1 | 1.478385| 1.493278| 1.495369| 1.500514| 1.510429| 1.363257|
+|3  |indexByRow_R2 | 2.685452| 2.679910| 2.674255| 2.678773| 2.680778| 2.403830|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x10+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x10,odd,benchmark.png)
 
@@ -351,16 +350,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.010382| 0.0111415| 0.0117770| 0.0114850| 0.0117770| 0.030053|
-|3  |indexByRow_R2 | 0.024216| 0.0265315| 0.0286506| 0.0274905| 0.0290715| 0.061982|
-|2  |indexByRow_R1 | 0.024310| 0.0268500| 0.0294076| 0.0276250| 0.0292840| 0.049306|
+|1  |indexByRow    | 0.009608| 0.0101670| 0.0105404| 0.0103495| 0.0105230| 0.021460|
+|2  |indexByRow_R1 | 0.046315| 0.0470445| 0.0482304| 0.0476920| 0.0484020| 0.071031|
+|3  |indexByRow_R2 | 0.046061| 0.0469625| 0.0478020| 0.0477295| 0.0483765| 0.053451|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |indexByRow_R2 | 2.332499| 2.381322| 2.432765| 2.393600| 2.468498| 2.062423|
-|2  |indexByRow_R1 | 2.341553| 2.409909| 2.497043| 2.405311| 2.486542| 1.640635|
+|2  |indexByRow_R1 | 4.820462| 4.627176| 4.575791| 4.608145| 4.599639| 3.309925|
+|3  |indexByRow_R2 | 4.794026| 4.619111| 4.535140| 4.611769| 4.597216| 2.490727|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x1000,all-by-NULL,benchmark.png)
 
@@ -376,18 +375,18 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x
 
 
 
-|   |expr          |      min|       lq|      mean|   median|        uq|      max|
-|:--|:-------------|--------:|--------:|---------:|--------:|---------:|--------:|
-|2  |indexByRow_R1 | 0.054711| 0.058551| 0.0664762| 0.060281| 0.0627210| 0.118795|
-|1  |indexByRow    | 0.092550| 0.099549| 0.1119676| 0.100110| 0.1037315| 0.234835|
-|3  |indexByRow_R2 | 0.225564| 0.241984| 0.2723914| 0.246553| 0.2532910| 0.532651|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |indexByRow_R1 | 0.060275| 0.0610290| 0.0617543| 0.0613790| 0.0618805| 0.073401|
+|1  |indexByRow    | 0.071519| 0.0719670| 0.0722106| 0.0721610| 0.0722905| 0.077490|
+|3  |indexByRow_R2 | 0.233794| 0.2348275| 0.2361974| 0.2353925| 0.2365110| 0.254952|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |indexByRow_R1 | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |indexByRow    | 1.691616| 1.700210| 1.684327| 1.660722| 1.653856| 1.976809|
-|3  |indexByRow_R2 | 4.122827| 4.132876| 4.097581| 4.090062| 4.038376| 4.483783|
+|1  |indexByRow    | 1.186545| 1.179226| 1.169321| 1.175663| 1.168227| 1.055708|
+|3  |indexByRow_R2 | 3.878789| 3.847802| 3.824793| 3.835066| 3.822060| 3.473413|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x1000,all,benchmark.png)
 
@@ -405,16 +404,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |indexByRow_R1 | 0.056154| 0.0577755| 0.0604202| 0.0596105| 0.0614330| 0.078413|
-|1  |indexByRow    | 0.057794| 0.0603595| 0.0621440| 0.0609335| 0.0631310| 0.082470|
-|3  |indexByRow_R2 | 0.118119| 0.1189485| 0.1242406| 0.1230650| 0.1243665| 0.151501|
+|1  |indexByRow    | 0.043775| 0.0440445| 0.0444314| 0.0442445| 0.0444030| 0.052016|
+|2  |indexByRow_R1 | 0.063963| 0.0649990| 0.0660643| 0.0654375| 0.0661805| 0.095604|
+|3  |indexByRow_R2 | 0.117706| 0.1182545| 0.1190314| 0.1186075| 0.1192135| 0.127253|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |indexByRow_R1 | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |indexByRow    | 1.029205| 1.044725| 1.028531| 1.022194| 1.027640| 1.051739|
-|3  |indexByRow_R2 | 2.103483| 2.058805| 2.056276| 2.064485| 2.024425| 1.932090|
+|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |indexByRow_R1 | 1.461177| 1.475758| 1.486884| 1.478997| 1.490451| 1.837973|
+|3  |indexByRow_R2 | 2.688886| 2.684887| 2.678995| 2.680729| 2.684807| 2.446420|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10x1000+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,10x1000,odd,benchmark.png)
 
@@ -446,18 +445,18 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 
 
-|   |expr          |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |indexByRow    | 0.084916| 0.0878425| 0.1338301| 0.089969| 0.0924145| 2.098631|
-|2  |indexByRow_R1 | 0.252128| 0.2582335| 0.2982342| 0.265396| 0.2712665| 2.388414|
-|3  |indexByRow_R2 | 0.250358| 0.2582245| 0.3170722| 0.265609| 0.2753020| 2.346836|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |indexByRow    | 0.091222| 0.0935430| 0.1337131| 0.1002020| 0.1955245| 0.206411|
+|3  |indexByRow_R2 | 0.428548| 0.4339960| 0.6181274| 0.4686280| 0.7227830| 4.614076|
+|2  |indexByRow_R1 | 0.428472| 0.4332915| 0.5758323| 0.4801885| 0.7232810| 0.761765|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |indexByRow_R1 | 2.969146| 2.939733| 2.228454| 2.949861| 2.935324| 1.138082|
-|3  |indexByRow_R2 | 2.948302| 2.939631| 2.369215| 2.952228| 2.978991| 1.118270|
+|   |expr          |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|3  |indexByRow_R2 | 4.697858| 4.639535| 4.622787| 4.676833| 3.696636| 22.353828|
+|2  |indexByRow_R1 | 4.697025| 4.632003| 4.306475| 4.792205| 3.699184|  3.690525|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x1000,all-by-NULL,benchmark.png)
 
@@ -475,16 +474,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |indexByRow_R1 | 0.499801| 0.5214865| 0.5862326| 0.5482820| 0.6044315| 2.372338|
-|1  |indexByRow    | 0.809654| 0.8166145| 0.9035927| 0.8473775| 0.8932860| 2.795472|
-|3  |indexByRow_R2 | 1.984195| 2.0460255| 2.3327549| 2.1215255| 2.3151420| 4.523940|
+|2  |indexByRow_R1 | 0.559724| 0.5863685| 0.7364454| 0.6457275| 0.8568675| 4.207201|
+|1  |indexByRow    | 0.706030| 0.7076775| 0.7735993| 0.7397700| 0.8199060| 1.174472|
+|3  |indexByRow_R2 | 2.257677| 2.3781745| 2.8517282| 2.6366750| 3.1578170| 7.761890|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |indexByRow_R1 | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |indexByRow    | 1.619953| 1.565936| 1.541355| 1.545514| 1.477895| 1.178362|
-|3  |indexByRow_R2 | 3.969970| 3.923449| 3.979231| 3.869406| 3.830280| 1.906954|
+|   |expr          |      min|       lq|     mean|   median|        uq|       max|
+|:--|:-------------|--------:|--------:|--------:|--------:|---------:|---------:|
+|2  |indexByRow_R1 | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.0000000|
+|1  |indexByRow    | 1.261389| 1.206882| 1.050450| 1.145638| 0.9568644| 0.2791576|
+|3  |indexByRow_R2 | 4.033554| 4.055768| 3.872288| 4.083263| 3.6853037| 1.8449059|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x1000,all,benchmark.png)
 
@@ -502,16 +501,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 |   |expr          |      min|       lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.465024| 0.472379| 0.5178161| 0.5097380| 0.5511325| 0.697676|
-|2  |indexByRow_R1 | 0.477627| 0.490418| 0.5808711| 0.5214655| 0.5784220| 2.449330|
-|3  |indexByRow_R2 | 0.955939| 0.974264| 1.1305625| 1.0338680| 1.1107840| 4.082173|
+|1  |indexByRow    | 0.423137| 0.424003| 0.4523612| 0.4253275| 0.4565655| 0.684494|
+|2  |indexByRow_R1 | 0.615513| 0.625250| 0.7747441| 0.6374220| 0.6659595| 7.912474|
+|3  |indexByRow_R2 | 1.132903| 1.163752| 1.2378824| 1.1679380| 1.2089620| 2.408108|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |indexByRow_R1 | 1.027102| 1.038188| 1.121771| 1.023007| 1.049515| 3.510698|
-|3  |indexByRow_R2 | 2.055677| 2.062463| 2.183328| 2.028234| 2.015457| 5.851101|
+|   |expr          |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |indexByRow_R1 | 1.454642| 1.474636| 1.712667| 1.498662| 1.458629| 11.559596|
+|3  |indexByRow_R2 | 2.677391| 2.744680| 2.736491| 2.745973| 2.647949|  3.518085|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100x1000+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,100x1000,odd,benchmark.png)
 
@@ -543,18 +542,18 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.093050| 0.0942655| 0.1199752| 0.0968015| 0.1008445| 2.061304|
-|3  |indexByRow_R2 | 0.236134| 0.2463090| 0.2797767| 0.2526450| 0.2635655| 2.258714|
-|2  |indexByRow_R1 | 0.236287| 0.2451520| 0.3196472| 0.2529795| 0.2652760| 2.335766|
+|   |expr          |      min|        lq|      mean|   median|        uq|        max|
+|:--|:-------------|--------:|---------:|---------:|--------:|---------:|----------:|
+|1  |indexByRow    | 0.087929| 0.1144765| 0.1833978| 0.215996| 0.2324855|   0.286169|
+|3  |indexByRow_R2 | 0.452009| 0.5613645| 0.7767844| 0.773799| 0.8803770|   7.194230|
+|2  |indexByRow_R1 | 0.443153| 0.5900915| 2.9979772| 0.786254| 0.9097855| 225.905155|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|     max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|3  |indexByRow_R2 | 2.537711| 2.612928| 2.331954| 2.609929| 2.613583| 1.09577|
-|2  |indexByRow_R1 | 2.539355| 2.600655| 2.664277| 2.613384| 2.630545| 1.13315|
+|   |expr          |      min|       lq|      mean|   median|       uq|       max|
+|:--|:-------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|1  |indexByRow    | 1.000000| 1.000000|  1.000000| 1.000000| 1.000000|   1.00000|
+|3  |indexByRow_R2 | 5.140613| 4.903753|  4.235517| 3.582469| 3.786804|  25.13979|
+|2  |indexByRow_R1 | 5.039896| 5.154695| 16.346856| 3.640132| 3.913300| 789.41169|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+all-by-NULL data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x100,all-by-NULL,benchmark.png)
 
@@ -570,18 +569,18 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 
 
-|   |expr          |      min|       lq|      mean|    median|       uq|        max|
-|:--|:-------------|--------:|--------:|---------:|---------:|--------:|----------:|
-|2  |indexByRow_R1 | 0.489357| 0.520023| 2.6377428| 0.5510315| 0.585059| 201.666325|
-|1  |indexByRow    | 0.809890| 0.843126| 0.9364119| 0.9068410| 0.986998|   1.480067|
-|3  |indexByRow_R2 | 1.986519| 2.079431| 2.3719909| 2.1776270| 2.417270|   4.564731|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |indexByRow_R1 | 0.575688| 0.6037850| 0.7885648| 0.6314605| 0.7492645| 8.088351|
+|1  |indexByRow    | 0.706107| 0.7074585| 0.7592697| 0.7142965| 0.8105525| 1.164139|
+|3  |indexByRow_R2 | 2.321710| 2.3653615| 2.6473984| 2.4194005| 2.8645695| 6.286278|
 
 
 |   |expr          |      min|       lq|      mean|   median|       uq|       max|
 |:--|:-------------|--------:|--------:|---------:|--------:|--------:|---------:|
 |2  |indexByRow_R1 | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|1  |indexByRow    | 1.655009| 1.621324| 0.3550050| 1.645715| 1.687006| 0.0073392|
-|3  |indexByRow_R2 | 4.059447| 3.998729| 0.8992503| 3.951910| 4.131669| 0.0226351|
+|1  |indexByRow    | 1.226545| 1.171706| 0.9628502| 1.131182| 1.081797| 0.1439279|
+|3  |indexByRow_R2 | 4.032931| 3.917556| 3.3572364| 3.831436| 3.823175| 0.7772014|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x100,all,benchmark.png)
 
@@ -599,16 +598,16 @@ _Table: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 100
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |indexByRow    | 0.465253| 0.4772935| 0.5148375| 0.5014125| 0.5398665| 0.673981|
-|2  |indexByRow_R1 | 0.468642| 0.4907145| 0.6176588| 0.5267975| 0.5819555| 2.782485|
-|3  |indexByRow_R2 | 0.956899| 1.0057195| 1.1221027| 1.0438740| 1.1438560| 3.166807|
+|1  |indexByRow    | 0.423119| 0.4239695| 0.4456691| 0.4270635| 0.4609860| 0.627718|
+|2  |indexByRow_R1 | 0.607699| 0.6315640| 0.7527018| 0.6487910| 0.6873715| 4.743194|
+|3  |indexByRow_R2 | 1.104568| 1.1615485| 1.2014212| 1.1683020| 1.2200375| 1.689393|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |indexByRow    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |indexByRow_R1 | 1.007284| 1.028119| 1.199716| 1.050627| 1.077962| 4.128432|
-|3  |indexByRow_R2 | 2.056728| 2.107130| 2.179528| 2.081867| 2.118776| 4.698659|
+|2  |indexByRow_R1 | 1.436237| 1.489645| 1.688925| 1.519191| 1.491090| 7.556250|
+|3  |indexByRow_R2 | 2.610537| 2.739698| 2.695770| 2.735663| 2.646583| 2.691325|
 _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 1000x100+odd data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/indexByRow,1000x100,odd,benchmark.png)
 
@@ -618,40 +617,59 @@ _Figure: Benchmarking of indexByRow(), indexByRow_R1() and indexByRow_R2() on 10
 
 ### Session information
 ```r
-R version 3.4.2 (2017-09-28)
+R version 3.6.1 Patched (2019-08-27 r77078)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 16.04.3 LTS
+Running under: Ubuntu 18.04.3 LTS
 
 Matrix products: default
-BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
-LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
+BLAS:   /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRblas.so
+LAPACK: /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRlapack.so
 
 locale:
- [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
- [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
- [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
-[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
+[1] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[4] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[7] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
- [1] genefilter_1.58.1    zoo_1.8-0            clisymbols_1.2.0     memuse_3.0-1         splines_3.4.2       
- [6] lattice_0.20-35      colorspace_1.3-2     stats4_3.4.2         base64enc_0.1-4      blob_1.1.0          
-[11] XML_3.98-1.9         survival_2.41-3      rlang_0.1.2          DBI_0.7              BiocGenerics_0.22.1 
-[16] bit64_0.9-7          multcomp_1.4-7       prompt_1.0.0         R.cache_0.12.0       plyr_1.8.4          
-[21] munsell_0.4.3        gtable_0.2.0         mvtnorm_1.0-6        codetools_0.2-15     memoise_1.1.0       
-[26] labeling_0.3         Biobase_2.36.2       IRanges_2.10.5       Cairo_1.5-9          parallel_3.4.2      
-[31] markdown_0.8.1       AnnotationDbi_1.38.2 highr_0.6.1          TH.data_1.0-8        Rcpp_0.12.13        
-[36] xtable_1.8-2         scales_0.5.0         S4Vectors_0.14.7     annotate_1.54.0      mime_0.5.1          
-[41] R.rsp_0.41.0-9000    bit_1.1-12           digest_0.6.12        grid_3.4.2           tools_3.4.2         
-[46] bitops_1.0-6         sandwich_2.4-0       lazyeval_0.2.1       RCurl_1.95-4.8       tibble_1.3.4        
-[51] RSQLite_2.0          crayon_1.3.4         MASS_7.3-47          Matrix_1.2-11        compiler_3.4.2      
+ [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
+ [4] network_1.15         assertthat_0.2.1     highr_0.8           
+ [7] stats4_3.6.1         blob_1.2.0           robustbase_0.93-5   
+[10] pillar_1.4.2         RSQLite_2.1.2        backports_1.1.4     
+[13] lattice_0.20-38      glue_1.3.1           digest_0.6.20       
+[16] colorspace_1.4-1     sandwich_2.5-1       Matrix_1.2-17       
+[19] XML_3.98-1.20        lpSolve_5.6.13.3     pkgconfig_2.0.2     
+[22] genefilter_1.66.0    purrr_0.3.2          ergm_3.10.4         
+[25] xtable_1.8-4         mvtnorm_1.0-11       scales_1.0.0        
+[28] tibble_2.1.3         annotate_1.62.0      IRanges_2.18.2      
+[31] TH.data_1.0-10       withr_2.1.2          BiocGenerics_0.30.0 
+[34] lazyeval_0.2.2       mime_0.7             survival_2.44-1.1   
+[37] magrittr_1.5         crayon_1.3.4         statnet.common_4.3.0
+[40] memoise_1.1.0        laeken_0.5.0         R.cache_0.13.0      
+[43] MASS_7.3-51.4        R.rsp_0.43.1         tools_3.6.1         
+[46] multcomp_1.4-10      S4Vectors_0.22.1     trust_0.1-7         
+[49] munsell_0.5.0        AnnotationDbi_1.46.1 compiler_3.6.1      
+[52] rlang_0.4.0          grid_3.6.1           RCurl_1.95-4.12     
+[55] cwhmisc_6.6          rappdirs_0.3.1       labeling_0.3        
+[58] bitops_1.0-6         base64enc_0.1-3      boot_1.3-23         
+[61] gtable_0.3.0         codetools_0.2-16     DBI_1.0.0           
+[64] markdown_1.1         R6_2.4.0             zoo_1.8-6           
+[67] dplyr_0.8.3          bit_1.1-14           zeallot_0.1.0       
+[70] parallel_3.6.1       Rcpp_1.0.2           vctrs_0.2.0         
+[73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
+[76] coda_0.19-3         
 ```
-Total processing time was 12.9 secs.
+Total processing time was 17.37 secs.
 
 
 ### Reproducibility
@@ -668,7 +686,7 @@ html <- matrixStats:::benchmark('indexByRow')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:31:49 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 18:38:53 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

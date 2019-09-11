@@ -3,7 +3,6 @@
 
 
 
-
 [matrixStats]: Benchmark report
 
 ---------------------------------------
@@ -73,17 +72,17 @@ where
 ```r
 > X <- data[["10x10"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580776 84.5    2637877 140.9  2637877 140.9
-Vcells 3056353 23.4    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3153489 168.5    4823098 257.6  4823098 257.6
+Vcells 6183036  47.2   18742341 143.0 61159414 466.7
 > colStats <- microbenchmark(colLogSumExps = colLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 2L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 2L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580484 84.5    2637877 140.9  2637877 140.9
-Vcells 3056209 23.4    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3152036 168.4    4823098 257.6  4823098 257.6
+Vcells 6179026  47.2   18742341 143.0 61159414 466.7
 > rowStats <- microbenchmark(rowLogSumExps = rowLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 1L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 1L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
@@ -93,34 +92,34 @@ _Table: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0(
 
 
 
-|   |expr             |      min|       lq|      mean|   median|        uq|      max|
-|:--|:----------------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |colLogSumExps    | 0.005942| 0.006658| 0.0085264| 0.007380| 0.0079825| 0.098807|
-|2  |apply+logSumExp  | 0.033646| 0.035396| 0.0398354| 0.037273| 0.0386075| 0.124313|
-|3  |apply+logSumExp0 | 0.050325| 0.052628| 0.0581356| 0.055381| 0.0574655| 0.141327|
+|   |expr             |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colLogSumExps    | 0.004748| 0.005272| 0.0061849| 0.0061140| 0.0065225| 0.024132|
+|2  |apply+logSumExp  | 0.027788| 0.028868| 0.0298925| 0.0291870| 0.0295820| 0.092431|
+|3  |apply+logSumExp0 | 0.040545| 0.041230| 0.0427268| 0.0415145| 0.0419850| 0.128733|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+logSumExp  | 5.662403| 5.316311| 4.672031| 5.050542| 4.836517| 1.258140|
-|3  |apply+logSumExp0 | 8.469371| 7.904476| 6.818344| 7.504200| 7.198935| 1.430334|
+|2  |apply+logSumExp  | 5.852570| 5.475721| 4.833129| 4.773798| 4.535378| 3.830225|
+|3  |apply+logSumExp0 | 8.539385| 7.820562| 6.908235| 6.790072| 6.436949| 5.334535|
 _Table: Benchmarking of rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowLogSumExps    | 0.005296| 0.0058235| 0.0079324| 0.0063300| 0.006726| 0.166141|
-|2  |apply+logSumExp  | 0.032991| 0.0341185| 0.0362538| 0.0348905| 0.036829| 0.091311|
-|3  |apply+logSumExp0 | 0.049480| 0.0511515| 0.0575651| 0.0523785| 0.056061| 0.228971|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowLogSumExps    | 0.004111| 0.0045865| 0.0053685| 0.0054235| 0.0057250| 0.019033|
+|2  |apply+logSumExp  | 0.027638| 0.0283390| 0.0288933| 0.0287070| 0.0290575| 0.036921|
+|3  |apply+logSumExp0 | 0.039676| 0.0406835| 0.0421099| 0.0410055| 0.0414935| 0.125887|
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |apply+logSumExp  | 6.229418| 5.858762| 4.570330| 5.511927| 5.475617| 0.5495994|
-|3  |apply+logSumExp0 | 9.342900| 8.783635| 7.256935| 8.274645| 8.334969| 1.3781728|
+|   |expr             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+logSumExp  | 6.722938| 6.178786| 5.381992| 5.293076| 5.075546| 1.939841|
+|3  |apply+logSumExp0 | 9.651180| 8.870271| 7.843858| 7.560708| 7.247773| 6.614144|
 _Figure: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 10x10 data  as well as rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colLogSumExps,10x10,benchmark.png)
@@ -129,16 +128,16 @@ _Table: Benchmarking of colLogSumExps() and rowLogSumExps() on 10x10 data (origi
 
 
 
-|   |expr          |   min|     lq|    mean| median|     uq|     max|
-|:--|:-------------|-----:|------:|-------:|------:|------:|-------:|
-|2  |rowLogSumExps | 5.296| 5.8235| 7.93243|   6.33| 6.7260| 166.141|
-|1  |colLogSumExps | 5.942| 6.6580| 8.52635|   7.38| 7.9825|  98.807|
+|   |expr          |   min|     lq|    mean| median|     uq|    max|
+|:--|:-------------|-----:|------:|-------:|------:|------:|------:|
+|2  |rowLogSumExps | 4.111| 4.5865| 5.36852| 5.4235| 5.7250| 19.033|
+|1  |colLogSumExps | 4.748| 5.2720| 6.18491| 6.1140| 6.5225| 24.132|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |rowLogSumExps | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colLogSumExps | 1.121979| 1.143299| 1.074872| 1.165877| 1.186812| 0.5947177|
+|   |expr          |     min|      lq|    mean|   median|       uq|      max|
+|:--|:-------------|-------:|-------:|-------:|--------:|--------:|--------:|
+|2  |rowLogSumExps | 1.00000| 1.00000| 1.00000| 1.000000| 1.000000| 1.000000|
+|1  |colLogSumExps | 1.15495| 1.14946| 1.15207| 1.127316| 1.139301| 1.267903|
 _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colLogSumExps_vs_rowLogSumExps,10x10,benchmark.png)
@@ -149,17 +148,17 @@ _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 10x10 data (orig
 ```r
 > X <- data[["100x100"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1579099 84.4    2637877 140.9  2637877 140.9
-Vcells 2672955 20.4    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3150652 168.3    4823098 257.6  4823098 257.6
+Vcells 5795649  44.3   18742341 143.0 61159414 466.7
 > colStats <- microbenchmark(colLogSumExps = colLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 2L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 2L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1579093 84.4    2637877 140.9  2637877 140.9
-Vcells 2682998 20.5    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3150646 168.3    4823098 257.6  4823098 257.6
+Vcells 5805692  44.3   18742341 143.0 61159414 466.7
 > rowStats <- microbenchmark(rowLogSumExps = rowLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 1L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 1L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
@@ -171,32 +170,32 @@ _Table: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0(
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colLogSumExps    | 0.179132| 0.1964195| 0.2101936| 0.2165595| 0.2210625| 0.244722|
-|2  |apply+logSumExp  | 0.395169| 0.4392655| 0.5260961| 0.4845495| 0.4990840| 5.940452|
-|3  |apply+logSumExp0 | 0.599465| 0.6764575| 0.7833503| 0.7430155| 0.7596815| 6.693185|
+|1  |colLogSumExps    | 0.143892| 0.1565290| 0.1633979| 0.1599050| 0.1648405| 0.260928|
+|2  |apply+logSumExp  | 0.396557| 0.4185835| 0.4409940| 0.4248395| 0.4397350| 0.752801|
+|3  |apply+logSumExp0 | 0.575944| 0.6087760| 0.6264938| 0.6140695| 0.6314470| 0.857937|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |apply+logSumExp  | 2.206021| 2.236364| 2.502912| 2.237489| 2.257660| 24.27429|
-|3  |apply+logSumExp0 | 3.346499| 3.443943| 3.726804| 3.430999| 3.436501| 27.35016|
+|1  |colLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+logSumExp  | 2.755935| 2.674159| 2.698896| 2.656824| 2.667639| 2.885091|
+|3  |apply+logSumExp0 | 4.002613| 3.889222| 3.834161| 3.840215| 3.830655| 3.288022|
 _Table: Benchmarking of rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowLogSumExps    | 0.181163| 0.1942445| 0.2098004| 0.2129510| 0.222934| 0.249097|
-|2  |apply+logSumExp  | 0.394669| 0.4355445| 0.4697442| 0.4818260| 0.491910| 0.692460|
-|3  |apply+logSumExp0 | 0.599780| 0.6671985| 0.8331967| 0.7379885| 0.762490| 6.400628|
+|   |expr             |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowLogSumExps    | 0.143865| 0.1478560| 0.1540419| 0.154732| 0.1581960| 0.169659|
+|2  |apply+logSumExp  | 0.347887| 0.3617770| 0.3715445| 0.371040| 0.3774415| 0.429383|
+|3  |apply+logSumExp0 | 0.529050| 0.5482655| 0.5600661| 0.557803| 0.5654700| 0.768547|
 
 
-|   |expr             |     min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------|-------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowLogSumExps    | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |apply+logSumExp  | 2.17853| 2.242249| 2.239005| 2.262614| 2.206527|  2.779881|
-|3  |apply+logSumExp0 | 3.31072| 3.434839| 3.971378| 3.465532| 3.420250| 25.695324|
+|   |expr             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+logSumExp  | 2.418149| 2.446820| 2.411970| 2.397953| 2.385911| 2.530859|
+|3  |apply+logSumExp0 | 3.677406| 3.708105| 3.635803| 3.604962| 3.574490| 4.529951|
 _Figure: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 100x100 data  as well as rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colLogSumExps,100x100,benchmark.png)
@@ -205,16 +204,16 @@ _Table: Benchmarking of colLogSumExps() and rowLogSumExps() on 100x100 data (ori
 
 
 
-|   |expr          |     min|       lq|     mean|   median|       uq|     max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|-------:|
-|2  |rowLogSumExps | 181.163| 194.2445| 209.8004| 212.9510| 222.9340| 249.097|
-|1  |colLogSumExps | 179.132| 196.4195| 210.1936| 216.5595| 221.0625| 244.722|
+|   |expr          |     min|      lq|     mean|  median|       uq|     max|
+|:--|:-------------|-------:|-------:|--------:|-------:|--------:|-------:|
+|2  |rowLogSumExps | 143.865| 147.856| 154.0419| 154.732| 158.1960| 169.659|
+|1  |colLogSumExps | 143.892| 156.529| 163.3979| 159.905| 164.8405| 260.928|
 
 
-|   |expr          |       min|       lq|     mean|   median|        uq|       max|
-|:--|:-------------|---------:|--------:|--------:|--------:|---------:|---------:|
-|2  |rowLogSumExps | 1.0000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.0000000|
-|1  |colLogSumExps | 0.9887891| 1.011197| 1.001874| 1.016945| 0.9916051| 0.9824366|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowLogSumExps | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colLogSumExps | 1.000188| 1.058658| 1.060736| 1.033432| 1.042002| 1.537956|
 _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colLogSumExps_vs_rowLogSumExps,100x100,benchmark.png)
@@ -225,17 +224,17 @@ _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 100x100 data (or
 ```r
 > X <- data[["1000x10"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580497 84.5    2637877 140.9  2637877 140.9
-Vcells 2677101 20.5    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3151409 168.4    4823098 257.6  4823098 257.6
+Vcells 5799431  44.3   18742341 143.0 61159414 466.7
 > colStats <- microbenchmark(colLogSumExps = colLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 2L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 2L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580491 84.5    2637877 140.9  2637877 140.9
-Vcells 2687144 20.6    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3151397 168.4    4823098 257.6  4823098 257.6
+Vcells 5809464  44.4   18742341 143.0 61159414 466.7
 > rowStats <- microbenchmark(rowLogSumExps = rowLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 1L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 1L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
@@ -247,32 +246,32 @@ _Table: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0(
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colLogSumExps    | 0.173462| 0.1887325| 0.2081838| 0.2123400| 0.2179495| 0.281343|
-|2  |apply+logSumExp  | 0.263720| 0.2855630| 0.3414210| 0.3231575| 0.3389450| 2.761410|
-|3  |apply+logSumExp0 | 0.321870| 0.3542170| 0.4093434| 0.3909510| 0.4189285| 2.619580|
+|1  |colLogSumExps    | 0.137967| 0.1458080| 0.1822524| 0.1559635| 0.1776865| 0.412171|
+|2  |apply+logSumExp  | 0.251478| 0.2617005| 0.3140562| 0.2757210| 0.2927270| 0.799645|
+|3  |apply+logSumExp0 | 0.313093| 0.3269865| 0.4099503| 0.3425785| 0.5205395| 0.901079|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+logSumExp  | 1.520333| 1.513057| 1.639998| 1.521887| 1.555154| 9.815101|
-|3  |apply+logSumExp0 | 1.855565| 1.876820| 1.966260| 1.841156| 1.922136| 9.310983|
+|2  |apply+logSumExp  | 1.822740| 1.794830| 1.723194| 1.767856| 1.647435| 1.940081|
+|3  |apply+logSumExp0 | 2.269332| 2.242583| 2.249355| 2.196530| 2.929539| 2.186178|
 _Table: Benchmarking of rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowLogSumExps    | 0.188830| 0.1999260| 0.2118145| 0.2159025| 0.2214725| 0.265432|
-|2  |apply+logSumExp  | 0.281937| 0.3035410| 0.3517128| 0.3240920| 0.3340835| 3.108591|
-|3  |apply+logSumExp0 | 0.343182| 0.3743405| 0.4229752| 0.3927555| 0.4172130| 2.800385|
+|   |expr             |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowLogSumExps    | 0.141433| 0.144895| 0.1497439| 0.1494400| 0.1518935| 0.191133|
+|2  |apply+logSumExp  | 0.210061| 0.213506| 0.2185821| 0.2180845| 0.2202370| 0.276274|
+|3  |apply+logSumExp0 | 0.270689| 0.279358| 0.2833560| 0.2820110| 0.2850510| 0.325038|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |apply+logSumExp  | 1.493073| 1.518267| 1.660476| 1.501103| 1.508465| 11.71144|
-|3  |apply+logSumExp0 | 1.817413| 1.872395| 1.996913| 1.819134| 1.883814| 10.55029|
+|1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+logSumExp  | 1.485233| 1.473522| 1.459706| 1.459345| 1.449944| 1.445454|
+|3  |apply+logSumExp0 | 1.913903| 1.928003| 1.892271| 1.887119| 1.876650| 1.700586|
 _Figure: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 1000x10 data  as well as rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colLogSumExps,1000x10,benchmark.png)
@@ -281,16 +280,16 @@ _Table: Benchmarking of colLogSumExps() and rowLogSumExps() on 1000x10 data (ori
 
 
 
-|   |expr          |     min|       lq|     mean|   median|       uq|     max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|-------:|
-|1  |colLogSumExps | 173.462| 188.7325| 208.1838| 212.3400| 217.9495| 281.343|
-|2  |rowLogSumExps | 188.830| 199.9260| 211.8145| 215.9025| 221.4725| 265.432|
+|   |expr          |     min|      lq|     mean|   median|       uq|     max|
+|:--|:-------------|-------:|-------:|--------:|--------:|--------:|-------:|
+|2  |rowLogSumExps | 141.433| 144.895| 149.7439| 149.4400| 151.8935| 191.133|
+|1  |colLogSumExps | 137.967| 145.808| 182.2524| 155.9635| 177.6865| 412.171|
 
 
-|   |expr          |      min|       lq|    mean|   median|       uq|       max|
-|:--|:-------------|--------:|--------:|-------:|--------:|--------:|---------:|
-|1  |colLogSumExps | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.0000000|
-|2  |rowLogSumExps | 1.088596| 1.059309| 1.01744| 1.016777| 1.016164| 0.9434463|
+|   |expr          |       min|       lq|     mean|   median|      uq|      max|
+|:--|:-------------|---------:|--------:|--------:|--------:|-------:|--------:|
+|2  |rowLogSumExps | 1.0000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|1  |colLogSumExps | 0.9754937| 1.006301| 1.217094| 1.043653| 1.16981| 2.156462|
 _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colLogSumExps_vs_rowLogSumExps,1000x10,benchmark.png)
@@ -301,17 +300,17 @@ _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 1000x10 data (or
 ```r
 > X <- data[["10x1000"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580598 84.5    2637877 140.9  2637877 140.9
-Vcells 2677836 20.5    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3151616 168.4    4823098 257.6  4823098 257.6
+Vcells 5800233  44.3   18742341 143.0 61159414 466.7
 > colStats <- microbenchmark(colLogSumExps = colLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 2L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 2L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580592 84.5    2637877 140.9  2637877 140.9
-Vcells 2687879 20.6    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3151610 168.4    4823098 257.6  4823098 257.6
+Vcells 5810276  44.4   18742341 143.0 61159414 466.7
 > rowStats <- microbenchmark(rowLogSumExps = rowLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 1L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 1L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
@@ -321,34 +320,34 @@ _Table: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0(
 
 
 
-|   |expr             |      min|       lq|      mean|   median|       uq|      max|
-|:--|:----------------|--------:|--------:|---------:|--------:|--------:|--------:|
-|1  |colLogSumExps    | 0.224048| 0.238985| 0.2517154| 0.246784| 0.259155| 0.391740|
-|2  |apply+logSumExp  | 1.684588| 1.846731| 1.9521591| 1.935072| 1.987008| 4.193464|
-|3  |apply+logSumExp0 | 3.237694| 3.565073| 3.8031618| 3.674932| 3.817153| 6.035730|
+|   |expr             |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |colLogSumExps    | 0.175073| 0.1886065| 0.1958267| 0.193137| 0.2012085| 0.248388|
+|2  |apply+logSumExp  | 1.479960| 1.5984870| 1.6599575| 1.653889| 1.6967900| 2.705999|
+|3  |apply+logSumExp0 | 2.682379| 2.9659445| 3.2507390| 3.044577| 3.1401875| 8.530170|
 
 
 |   |expr             |       min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|---------:|---------:|---------:|---------:|---------:|--------:|
 |1  |colLogSumExps    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
-|2  |apply+logSumExp  |  7.518871|  7.727391|  7.755421|  7.841159|  7.667259| 10.70471|
-|3  |apply+logSumExp0 | 14.450895| 14.917560| 15.108974| 14.891288| 14.729228| 15.40749|
+|2  |apply+logSumExp  |  8.453388|  8.475249|  8.476666|  8.563292|  8.432994| 10.89424|
+|3  |apply+logSumExp0 | 15.321489| 15.725569| 16.600081| 15.763820| 15.606634| 34.34212|
 _Table: Benchmarking of rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|       lq|      mean|    median|        uq|      max|
-|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |rowLogSumExps    | 0.226713| 0.236336| 0.2521489| 0.2504175| 0.2623095| 0.346057|
-|2  |apply+logSumExp  | 1.642135| 1.823136| 2.0051890| 1.9105555| 1.9738305| 9.255947|
-|3  |apply+logSumExp0 | 3.172986| 3.415243| 3.6974547| 3.6140700| 3.7670300| 5.754293|
+|   |expr             |      min|       lq|      mean|   median|        uq|      max|
+|:--|:----------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|1  |rowLogSumExps    | 0.171363| 0.184818| 0.1911751| 0.189100| 0.1940885| 0.256995|
+|2  |apply+logSumExp  | 1.487532| 1.610272| 1.7162031| 1.673723| 1.7122190| 6.905436|
+|3  |apply+logSumExp0 | 2.660006| 2.931890| 3.1900043| 3.051133| 3.1503870| 8.390075|
 
 
-|   |expr             |       min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------|---------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowLogSumExps    |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
-|2  |apply+logSumExp  |  7.243233|  7.714172|  7.952401|  7.629481|  7.524815| 26.74689|
-|3  |apply+logSumExp0 | 13.995607| 14.450795| 14.663776| 14.432178| 14.361012| 16.62817|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowLogSumExps    |  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|
+|2  |apply+logSumExp  |  8.68059|  8.712744|  8.977129|  8.850997|  8.821847| 26.86992|
+|3  |apply+logSumExp0 | 15.52264| 15.863660| 16.686300| 16.135021| 16.231704| 32.64684|
 _Figure: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 10x1000 data  as well as rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colLogSumExps,10x1000,benchmark.png)
@@ -357,16 +356,16 @@ _Table: Benchmarking of colLogSumExps() and rowLogSumExps() on 10x1000 data (ori
 
 
 
-|   |expr          |     min|      lq|     mean|   median|       uq|     max|
-|:--|:-------------|-------:|-------:|--------:|--------:|--------:|-------:|
-|1  |colLogSumExps | 224.048| 238.985| 251.7154| 246.7840| 259.1550| 391.740|
-|2  |rowLogSumExps | 226.713| 236.336| 252.1489| 250.4175| 262.3095| 346.057|
+|   |expr          |     min|       lq|     mean|  median|       uq|     max|
+|:--|:-------------|-------:|--------:|--------:|-------:|--------:|-------:|
+|2  |rowLogSumExps | 171.363| 184.8180| 191.1750| 189.100| 194.0885| 256.995|
+|1  |colLogSumExps | 175.073| 188.6065| 195.8267| 193.137| 201.2085| 248.388|
 
 
-|   |expr          |      min|        lq|     mean|   median|       uq|       max|
-|:--|:-------------|--------:|---------:|--------:|--------:|--------:|---------:|
-|1  |colLogSumExps | 1.000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowLogSumExps | 1.011895| 0.9889156| 1.001722| 1.014723| 1.012172| 0.8833844|
+|   |expr          |     min|       lq|     mean|   median|       uq|       max|
+|:--|:-------------|-------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowLogSumExps | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colLogSumExps | 1.02165| 1.020498| 1.024332| 1.021348| 1.036684| 0.9665091|
 _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colLogSumExps_vs_rowLogSumExps,10x1000,benchmark.png)
@@ -377,17 +376,17 @@ _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 10x1000 data (or
 ```r
 > X <- data[["100x1000"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580715 84.5    2637877 140.9  2637877 140.9
-Vcells 2678351 20.5    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3151815 168.4    4823098 257.6  4823098 257.6
+Vcells 5800800  44.3   18742341 143.0 61159414 466.7
 > colStats <- microbenchmark(colLogSumExps = colLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 2L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 2L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580709 84.5    2637877 140.9  2637877 140.9
-Vcells 2778394 21.2    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3151809 168.4    4823098 257.6  4823098 257.6
+Vcells 5900843  45.1   18742341 143.0 61159414 466.7
 > rowStats <- microbenchmark(rowLogSumExps = rowLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 1L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 1L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
@@ -397,34 +396,34 @@ _Table: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0(
 
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|        max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|----------:|
-|1  |colLogSumExps    | 1.752125| 1.886235| 2.027290| 1.981326| 2.121507|   3.503971|
-|2  |apply+logSumExp  | 3.911220| 4.156114| 5.032877| 4.401842| 4.808110|  10.614409|
-|3  |apply+logSumExp0 | 6.092855| 6.677380| 9.204493| 7.103503| 8.045678| 130.128907|
+|   |expr             |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colLogSumExps    | 1.493299| 1.624945| 2.168656| 1.669620| 1.866128| 16.489124|
+|2  |apply+logSumExp  | 3.927434| 4.222354| 4.464130| 4.327315| 4.673491|  5.678486|
+|3  |apply+logSumExp0 | 5.570876| 6.106323| 6.923511| 6.261873| 6.855466| 21.509488|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |apply+logSumExp  | 2.232272| 2.203392| 2.482564| 2.221664| 2.266366|  3.029251|
-|3  |apply+logSumExp0 | 3.477409| 3.540059| 4.540295| 3.585226| 3.792436| 37.137552|
+|1  |colLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |apply+logSumExp  | 2.630039| 2.598459| 2.058477| 2.591796| 2.504379| 0.3443777|
+|3  |apply+logSumExp0 | 3.730583| 3.757863| 3.192535| 3.750478| 3.673631| 1.3044652|
 _Table: Benchmarking of rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowLogSumExps    | 1.797327| 1.963646| 2.097042| 2.099773| 2.234523|  2.463054|
-|2  |apply+logSumExp  | 3.939743| 4.238620| 4.978427| 4.577095| 4.940945| 10.516645|
-|3  |apply+logSumExp0 | 6.099151| 6.732550| 8.312510| 7.403407| 8.690539| 14.238600|
+|   |expr             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowLogSumExps    | 1.495276| 1.611562| 1.797961| 1.656047| 1.702479| 14.81482|
+|2  |apply+logSumExp  | 3.368629| 3.695517| 4.164641| 3.771700| 3.964166| 18.85537|
+|3  |apply+logSumExp0 | 5.145595| 5.558896| 6.189229| 5.705541| 5.845680| 20.67406|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+logSumExp  | 2.192001| 2.158546| 2.374024| 2.179804| 2.211186| 4.269758|
-|3  |apply+logSumExp0 | 3.393457| 3.428597| 3.963922| 3.525812| 3.889215| 5.780872|
+|2  |apply+logSumExp  | 2.252848| 2.293128| 2.316313| 2.277532| 2.328466| 1.272737|
+|3  |apply+logSumExp0 | 3.441234| 3.449385| 3.442359| 3.445277| 3.433627| 1.395499|
 _Figure: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 100x1000 data  as well as rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colLogSumExps,100x1000,benchmark.png)
@@ -435,14 +434,14 @@ _Table: Benchmarking of colLogSumExps() and rowLogSumExps() on 100x1000 data (or
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colLogSumExps | 1.752125| 1.886235| 2.027290| 1.981326| 2.121507| 3.503971|
-|2  |rowLogSumExps | 1.797327| 1.963646| 2.097042| 2.099773| 2.234523| 2.463054|
+|2  |rowLogSumExps | 1.495276| 1.611562| 1.797961| 1.656047| 1.702479| 14.81482|
+|1  |colLogSumExps | 1.493299| 1.624945| 2.168656| 1.669620| 1.866128| 16.48912|
 
 
-|   |expr          |      min|      lq|     mean|   median|       uq|       max|
-|:--|:-------------|--------:|-------:|--------:|--------:|--------:|---------:|
-|1  |colLogSumExps | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowLogSumExps | 1.025798| 1.04104| 1.034407| 1.059782| 1.053272| 0.7029322|
+|   |expr          |       min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|---------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowLogSumExps | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colLogSumExps | 0.9986778| 1.008305| 1.206175| 1.008196| 1.096124| 1.113015|
 _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colLogSumExps_vs_rowLogSumExps,100x1000,benchmark.png)
@@ -453,17 +452,17 @@ _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 100x1000 data (o
 ```r
 > X <- data[["1000x100"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580818 84.5    2637877 140.9  2637877 140.9
-Vcells 2678944 20.5    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3152030 168.4    4823098 257.6  4823098 257.6
+Vcells 5801473  44.3   18742341 143.0 61159414 466.7
 > colStats <- microbenchmark(colLogSumExps = colLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 2L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 2L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1580812 84.5    2637877 140.9  2637877 140.9
-Vcells 2778987 21.3    5986528  45.7 55745682 425.4
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3152018 168.4    4823098 257.6  4823098 257.6
+Vcells 5901506  45.1   18742341 143.0 61159414 466.7
 > rowStats <- microbenchmark(rowLogSumExps = rowLogSumExps(X, na.rm = FALSE), `apply+logSumExp` = apply(X, 
 +     MARGIN = 1L, FUN = logSumExp, na.rm = FALSE), `apply+logSumExp0` = apply(X, MARGIN = 1L, FUN = logSumExp0, 
 +     na.rm = FALSE), unit = "ms")
@@ -473,34 +472,34 @@ _Table: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0(
 
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colLogSumExps    | 1.713436| 1.755545| 1.837006| 1.823646| 1.874388| 2.267117|
-|2  |apply+logSumExp  | 2.550016| 2.635177| 2.891805| 2.731686| 2.858098| 5.385156|
-|3  |apply+logSumExp0 | 3.160473| 3.309215| 4.065374| 3.490333| 5.417333| 7.047858|
+|   |expr             |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colLogSumExps    | 1.345405| 1.453658| 1.493581| 1.488981| 1.525886|  1.745007|
+|2  |apply+logSumExp  | 2.002338| 2.116615| 2.200422| 2.156322| 2.220972|  2.839674|
+|3  |apply+logSumExp0 | 2.528844| 2.741166| 3.211821| 2.773066| 2.859315| 10.183265|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+logSumExp  | 1.488247| 1.501059| 1.574194| 1.497925| 1.524817| 2.375332|
-|3  |apply+logSumExp0 | 1.844523| 1.885007| 2.213043| 1.913930| 2.890189| 3.108732|
+|2  |apply+logSumExp  | 1.488279| 1.456061| 1.473253| 1.448186| 1.455529| 1.627314|
+|3  |apply+logSumExp0 | 1.879615| 1.885701| 2.150417| 1.862391| 1.873872| 5.835659|
 _Table: Benchmarking of rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|        max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|----------:|
-|1  |rowLogSumExps    | 1.747618| 1.795464| 1.912464| 1.859719| 1.948081|   3.067090|
-|2  |apply+logSumExp  | 2.556533| 2.661542| 3.060186| 2.802685| 3.104667|   5.345078|
-|3  |apply+logSumExp0 | 3.154220| 3.365198| 5.085949| 3.514610| 3.938185| 119.452922|
+|   |expr             |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |rowLogSumExps    | 1.392385| 1.505777| 1.712649| 1.554781| 1.613443|  7.868175|
+|2  |apply+logSumExp  | 2.038267| 2.151118| 2.447258| 2.216822| 2.478416|  8.778119|
+|3  |apply+logSumExp0 | 2.600542| 2.788549| 3.104460| 2.852797| 3.135209| 10.640327|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |apply+logSumExp  | 1.462867| 1.482370| 1.600127| 1.507048| 1.593705|  1.74272|
-|3  |apply+logSumExp0 | 1.804868| 1.874278| 2.659370| 1.889862| 2.021572| 38.94666|
+|1  |rowLogSumExps    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+logSumExp  | 1.463867| 1.428577| 1.428931| 1.425810| 1.536104| 1.115649|
+|3  |apply+logSumExp0 | 1.867689| 1.851901| 1.812666| 1.834854| 1.943179| 1.352325|
 _Figure: Benchmarking of colLogSumExps(), apply+logSumExp() and apply+logSumExp0() on 1000x100 data  as well as rowLogSumExps(), apply+logSumExp() and apply+logSumExp0() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colLogSumExps,1000x100,benchmark.png)
@@ -511,14 +510,14 @@ _Table: Benchmarking of colLogSumExps() and rowLogSumExps() on 1000x100 data (or
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colLogSumExps | 1.713436| 1.755545| 1.837006| 1.823646| 1.874388| 2.267117|
-|2  |rowLogSumExps | 1.747618| 1.795464| 1.912464| 1.859719| 1.948081| 3.067090|
+|1  |colLogSumExps | 1.345405| 1.453658| 1.493581| 1.488981| 1.525886| 1.745007|
+|2  |rowLogSumExps | 1.392385| 1.505777| 1.712649| 1.554781| 1.613443| 7.868175|
 
 
-|   |expr          |      min|       lq|     mean|  median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|-------:|--------:|--------:|
-|1  |colLogSumExps | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|2  |rowLogSumExps | 1.019949| 1.022738| 1.041076| 1.01978| 1.039316| 1.352859|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colLogSumExps | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowLogSumExps | 1.034919| 1.035853| 1.146673| 1.044191| 1.057381| 4.508965|
 _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colLogSumExps_vs_rowLogSumExps,1000x100,benchmark.png)
@@ -529,35 +528,59 @@ _Figure: Benchmarking of colLogSumExps() and rowLogSumExps() on 1000x100 data (o
 
 ### Session information
 ```r
-R version 3.4.2 (2017-09-28)
+R version 3.6.1 Patched (2019-08-27 r77078)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 16.04.3 LTS
+Running under: Ubuntu 18.04.3 LTS
 
 Matrix products: default
-BLAS: /usr/lib/atlas-base/atlas/libblas.so.3.0
-LAPACK: /usr/lib/atlas-base/atlas/liblapack.so.3.0
+BLAS:   /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRblas.so
+LAPACK: /home/hb/software/R-devel/R-3-6-branch/lib/R/lib/libRlapack.so
 
 locale:
- [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
- [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
- [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+[1] grid      stats     graphics  grDevices utils     datasets  methods  
+[8] base     
 
 other attached packages:
-[1] microbenchmark_1.4-2.1  matrixStats_0.52.2-9000 ggplot2_2.2.1           knitr_1.17             
-[5] R.devices_2.15.1-9000   R.utils_2.6.0           R.oo_1.21.0             R.methodsS3_1.7.1      
+ [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
+ [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
+ [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.12.13      compiler_3.4.2    plyr_1.8.4        highr_0.6.1       base64enc_0.1-4   tools_3.4.2      
- [7] digest_0.6.12     tibble_1.3.4      gtable_0.2.0      R.cache_0.12.0    lattice_0.20-35   rlang_0.1.2      
-[13] Matrix_1.2-11     mvtnorm_1.0-6     R.rsp_0.41.0-9000 grid_3.4.2        prompt_1.0.0      survival_2.41-3  
-[19] multcomp_1.4-7    TH.data_1.0-8     scales_0.5.0      clisymbols_1.2.0  codetools_0.2-15  splines_3.4.2    
-[25] MASS_7.3-47       mime_0.5.1        memuse_3.0-1      colorspace_1.3-2  labeling_0.3      sandwich_2.4-0   
-[31] lazyeval_0.2.1    munsell_0.4.3     markdown_0.8.1    crayon_1.3.4      Cairo_1.5-9       zoo_1.8-0        
+ [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
+ [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
+ [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
+[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
+[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
+[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
+[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
+[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
+[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
+[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
+[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
+[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
+[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
+[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
+[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
+[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
+[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
+[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
+[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
+[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
+[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
+[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
+[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
 ```
-Total processing time was 13.18 secs.
+Total processing time was 17.36 secs.
 
 
 ### Reproducibility
@@ -574,7 +597,7 @@ html <- matrixStats:::benchmark('colLogSumExps')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2017-11-04 15:09:06 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 15:04:21 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
