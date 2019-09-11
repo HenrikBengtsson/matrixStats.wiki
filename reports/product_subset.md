@@ -54,8 +54,8 @@ This report benchmark the performance of product() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079802 164.5    5723390 305.7  5723390 305.7
-Vcells 21302338 162.6   43746533 333.8 86252176 658.1
+Ncells  3241875 173.2    5709258 305.0  5709258 305.0
+Vcells 22502024 171.7   45062178 343.8 87357391 666.5
 > stats <- microbenchmark(product_x_S = product(x_S, na.rm = FALSE), `product(x, idxs)` = product(x, 
 +     idxs = idxs, na.rm = FALSE), `product(x[idxs])` = product(x[idxs], na.rm = FALSE), unit = "ms")
 ```
@@ -64,20 +64,22 @@ _Table: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])()
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |product_x_S      | 0.013059| 0.0135155| 0.0137111| 0.0136990| 0.013886| 0.016196|
-|2  |product(x, idxs) | 0.014373| 0.0146845| 0.0151025| 0.0150085| 0.015215| 0.022331|
-|3  |product(x[idxs]) | 0.014615| 0.0151835| 0.0161377| 0.0153580| 0.015692| 0.085369|
+|   |expr             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |product_x_S      | 0.013097| 0.0134985| 0.0136697| 0.0136450| 0.0138260| 0.014607|
+|2  |product(x, idxs) | 0.013833| 0.0143995| 0.0147004| 0.0146490| 0.0148715| 0.018537|
+|3  |product(x[idxs]) | 0.014758| 0.0151945| 0.0157799| 0.0153405| 0.0155625| 0.046348|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |product_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |product(x, idxs) | 1.100620| 1.086493| 1.101480| 1.095591| 1.095708| 1.378797|
-|3  |product(x[idxs]) | 1.119152| 1.123414| 1.176981| 1.121104| 1.130059| 5.270993|
+|2  |product(x, idxs) | 1.056196| 1.066748| 1.075403| 1.073580| 1.075618| 1.269049|
+|3  |product(x[idxs]) | 1.126823| 1.125644| 1.154374| 1.124258| 1.125597| 3.172999|
+
 _Figure: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])() on n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/product_x_S,n = 1000,benchmark.png)
+
+![](figures/product_x_S,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -87,8 +89,8 @@ _Figure: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])(
 > x_S <- x[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3076622 164.4    5723390 305.7  5723390 305.7
-Vcells 6171431  47.1   34997227 267.1 86252176 658.1
+Ncells 3238002 173.0    5709258 305.0  5709258 305.0
+Vcells 7368594  56.3   36049743 275.1 87357391 666.5
 > stats <- microbenchmark(product_x_S = product(x_S, na.rm = FALSE), `product(x, idxs)` = product(x, 
 +     idxs = idxs, na.rm = FALSE), `product(x[idxs])` = product(x[idxs], na.rm = FALSE), unit = "ms")
 ```
@@ -99,18 +101,20 @@ _Table: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])()
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |product_x_S      | 0.150905| 0.1513385| 0.1530912| 0.1516685| 0.1549250| 0.172479|
-|3  |product(x[idxs]) | 0.164614| 0.1652820| 0.1674428| 0.1656740| 0.1684180| 0.195993|
-|2  |product(x, idxs) | 0.170326| 0.1716165| 0.1741273| 0.1726625| 0.1737945| 0.193300|
+|1  |product_x_S      | 0.151525| 0.1558065| 0.1609891| 0.1607430| 0.1647510| 0.181187|
+|3  |product(x[idxs]) | 0.165618| 0.1678545| 0.1752373| 0.1753845| 0.1797005| 0.204904|
+|2  |product(x, idxs) | 0.174239| 0.1789610| 0.1853582| 0.1848830| 0.1897760| 0.207322|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |product_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |product(x[idxs]) | 1.090845| 1.092135| 1.093746| 1.092343| 1.087094| 1.136330|
-|2  |product(x, idxs) | 1.128697| 1.133991| 1.137409| 1.138420| 1.121798| 1.120716|
+|3  |product(x[idxs]) | 1.093008| 1.077327| 1.088504| 1.091086| 1.090740| 1.130898|
+|2  |product(x, idxs) | 1.149903| 1.148611| 1.151371| 1.150178| 1.151896| 1.144243|
+
 _Figure: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])() on n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/product_x_S,n = 10000,benchmark.png)
+
+![](figures/product_x_S,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -119,9 +123,9 @@ _Figure: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])(
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-          used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3076694 164.4    5723390 305.7  5723390 305.7
-Vcells 6266491  47.9   22398226 170.9 86252176 658.1
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3238074  173    5709258 305.0  5709258 305.0
+Vcells 7463654   57   28839795 220.1 87357391 666.5
 > stats <- microbenchmark(product_x_S = product(x_S, na.rm = FALSE), `product(x, idxs)` = product(x, 
 +     idxs = idxs, na.rm = FALSE), `product(x[idxs])` = product(x[idxs], na.rm = FALSE), unit = "ms")
 ```
@@ -132,18 +136,20 @@ _Table: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])()
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |product_x_S      | 1.514896| 1.551173| 1.564233| 1.557235| 1.596375| 1.697676|
-|3  |product(x[idxs]) | 1.693630| 1.746849| 1.841108| 1.882268| 1.903146| 1.962381|
-|2  |product(x, idxs) | 2.122243| 2.217261| 2.234094| 2.220730| 2.255609| 2.722081|
+|1  |product_x_S      | 1.494555| 1.592543| 1.641614| 1.614740| 1.644912| 2.147136|
+|3  |product(x[idxs]) | 1.673141| 1.784554| 1.844739| 1.794579| 1.836298| 2.663072|
+|2  |product(x, idxs) | 2.142434| 2.262939| 2.327280| 2.322249| 2.330865| 3.082758|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |product_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |product(x[idxs]) | 1.117984| 1.126148| 1.177004| 1.208725| 1.192168| 1.155922|
-|2  |product(x, idxs) | 1.400917| 1.429410| 1.428236| 1.426073| 1.412957| 1.603416|
+|3  |product(x[idxs]) | 1.119491| 1.120569| 1.123735| 1.111373| 1.116350| 1.240290|
+|2  |product(x, idxs) | 1.433493| 1.420959| 1.417678| 1.438156| 1.417015| 1.435753|
+
 _Figure: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])() on n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/product_x_S,n = 100000,benchmark.png)
+
+![](figures/product_x_S,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -153,8 +159,8 @@ _Figure: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])(
 > x_S <- x[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3076766 164.4    5723390 305.7  5723390 305.7
-Vcells 7211539  55.1   22398226 170.9 86252176 658.1
+Ncells 3238146 173.0    5709258 305.0  5709258 305.0
+Vcells 8408703  64.2   28839795 220.1 87357391 666.5
 > stats <- microbenchmark(product_x_S = product(x_S, na.rm = FALSE), `product(x, idxs)` = product(x, 
 +     idxs = idxs, na.rm = FALSE), `product(x[idxs])` = product(x[idxs], na.rm = FALSE), unit = "ms")
 ```
@@ -165,18 +171,20 @@ _Table: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])()
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |product_x_S      | 15.14750| 16.59727| 18.66618| 18.29545| 19.73342| 26.68118|
-|3  |product(x[idxs]) | 23.94040| 26.01747| 29.08296| 28.55483| 31.63234| 38.80136|
-|2  |product(x, idxs) | 38.19023| 44.04791| 57.53937| 54.86244| 66.32334| 99.27234|
+|1  |product_x_S      | 15.13279| 15.91471| 17.79098| 17.73090| 19.10965| 23.61119|
+|3  |product(x[idxs]) | 23.34935| 26.21922| 27.67434| 26.89137| 28.74615| 43.28268|
+|2  |product(x, idxs) | 41.12062| 42.84058| 47.22270| 44.96709| 49.25474| 67.80077|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |product_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |product(x[idxs]) | 1.580486| 1.567575| 1.558057| 1.560761| 1.602983| 1.454259|
-|2  |product(x, idxs) | 2.521224| 2.653925| 3.082547| 2.998693| 3.360966| 3.720687|
+|3  |product(x[idxs]) | 1.542965| 1.647483| 1.555526| 1.516638| 1.504274| 1.833143|
+|2  |product(x, idxs) | 2.717320| 2.691885| 2.654305| 2.536086| 2.577480| 2.871552|
+
 _Figure: Benchmarking of product_x_S(), product(x, idxs)() and product(x[idxs])() on n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/product_x_S,n = 1000000,benchmark.png)
+
+![](figures/product_x_S,n=1000000,benchmark.png)
 
 
 
@@ -236,7 +244,7 @@ loaded via a namespace (and not attached):
 [73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
 [76] coda_0.19-3         
 ```
-Total processing time was 14.86 secs.
+Total processing time was 13.9 secs.
 
 
 ### Reproducibility
@@ -245,15 +253,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('product_subset')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 18:49:50 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 21:09:01 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

@@ -49,8 +49,8 @@ as below
 ```r
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3082811 164.7    4823098 257.6  4823098 257.6
-Vcells 5262586  40.2   18648409 142.3 61159414 466.7
+Ncells 3054193 163.2    5709258 305.0  5709258 305.0
+Vcells 5150348  39.3   22221311 169.6 56666022 432.4
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -58,17 +58,19 @@ _Table: Benchmarking of binCounts() and hist() on integer+unsorted data. The top
 
 
 
+|   |expr      |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |binCounts | 4.906438| 4.981776| 5.203014| 5.038877| 5.086733|  9.428698|
+|2  |hist      | 8.540419| 8.707266| 8.860796| 8.834853| 8.920008| 13.046789|
+
+
 |   |expr      |      min|       lq|     mean|   median|       uq|      max|
 |:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |binCounts | 4.925603| 5.282756| 5.477660| 5.351034| 5.446931| 10.93671|
-|2  |hist      | 8.805249| 9.271869| 9.757655| 9.438469| 9.755337| 16.35101|
+|1  |binCounts | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |hist      | 1.740656| 1.747824| 1.703012| 1.753338| 1.753583| 1.383732|
 
-
-|   |expr      |      min|      lq|     mean|   median|       uq|      max|
-|:--|:---------|--------:|-------:|--------:|--------:|--------:|--------:|
-|1  |binCounts | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |hist      | 1.787649| 1.75512| 1.781355| 1.763859| 1.790979| 1.495057|
 _Figure: Benchmarking of binCounts() and hist() on integer+unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
+
 ![](figures/binCounts,integer,unsorted,benchmark.png)
 
 
@@ -80,8 +82,8 @@ _Figure: Benchmarking of binCounts() and hist() on integer+unsorted data.  Outli
 ```r
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3081827 164.6    4823098 257.6  4823098 257.6
-Vcells 5118586  39.1   18648409 142.3 61159414 466.7
+Ncells 3053148 163.1    5709258 305.0  5709258 305.0
+Vcells 5006313  38.2   22221311 169.6 56666022 432.4
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -89,17 +91,19 @@ _Table: Benchmarking of binCounts() and hist() on integer+sorted data. The top p
 
 
 
-|   |expr      |      min|        lq|      mean|    median|       uq|        max|
-|:--|:---------|--------:|---------:|---------:|---------:|--------:|----------:|
-|1  |binCounts | 0.763024| 0.8283715| 0.9898466| 0.8533125| 0.870276|   4.745032|
-|2  |hist      | 3.665470| 3.9700440| 6.5526281| 4.0831590| 4.280644| 230.408225|
+|   |expr      |      min|       lq|      mean|    median|        uq|        max|
+|:--|:---------|--------:|--------:|---------:|---------:|---------:|----------:|
+|1  |binCounts | 0.746109| 0.787845| 0.8582377| 0.8051165| 0.8251675|   4.630643|
+|2  |hist      | 3.649455| 3.757657| 6.1436541| 3.8502230| 3.9923265| 217.726446|
 
 
-|   |expr      |      min|       lq|     mean|   median|      uq|      max|
-|:--|:---------|--------:|--------:|--------:|--------:|-------:|--------:|
-|1  |binCounts | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|  1.00000|
-|2  |hist      | 4.803872| 4.792589| 6.619842| 4.785069| 4.91872| 48.55778|
+|   |expr      |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binCounts | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |hist      | 4.891316| 4.769538| 7.158453| 4.782194| 4.838201| 47.01862|
+
 _Figure: Benchmarking of binCounts() and hist() on integer+sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
+
 ![](figures/binCounts,integer,sorted,benchmark.png)
 
 
@@ -127,8 +131,8 @@ _Figure: Benchmarking of binCounts() and hist() on integer+sorted data.  Outlier
 ```r
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3081896 164.6    4823098 257.6  4823098 257.6
-Vcells 5168638  39.5   18648409 142.3 61159414 466.7
+Ncells 3053211 163.1    5709258 305.0  5709258 305.0
+Vcells 5056355  38.6   22221311 169.6 56666022 432.4
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -136,17 +140,19 @@ _Table: Benchmarking of binCounts() and hist() on double+unsorted data. The top 
 
 
 
-|   |expr      |      min|       lq|      mean|   median|       uq|      max|
-|:--|:---------|--------:|--------:|---------:|--------:|--------:|--------:|
-|1  |binCounts | 7.195358| 7.671204|  7.988719| 7.805314| 8.043513| 13.56133|
-|2  |hist      | 9.031074| 9.546840| 10.009623| 9.665456| 9.927416| 18.05939|
+|   |expr      |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binCounts | 7.074370| 7.339281| 7.665371| 7.397135| 7.530170| 12.55017|
+|2  |hist      | 8.758879| 9.131600| 9.299926| 9.230472| 9.331357| 14.05749|
 
 
-|   |expr      |      min|       lq|    mean|   median|       uq|      max|
-|:--|:---------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |binCounts | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|2  |hist      | 1.255125| 1.244503| 1.25297| 1.238317| 1.234214| 1.331683|
+|   |expr      |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binCounts | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |hist      | 1.238114| 1.244209| 1.213239| 1.247844| 1.239196| 1.120103|
+
 _Figure: Benchmarking of binCounts() and hist() on double+unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
+
 ![](figures/binCounts,double,unsorted,benchmark.png)
 
 
@@ -158,8 +164,8 @@ _Figure: Benchmarking of binCounts() and hist() on double+unsorted data.  Outlie
 ```r
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3081962 164.6    4823098 257.6  4823098 257.6
-Vcells 5169194  39.5   18742341 143.0 61159414 466.7
+Ncells 3053277 163.1    5709258 305.0  5709258 305.0
+Vcells 5056911  38.6   22267496 169.9 56666022 432.4
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -167,17 +173,19 @@ _Table: Benchmarking of binCounts() and hist() on double+sorted data. The top pa
 
 
 
-|   |expr      |      min|       lq|     mean|   median|       uq|       max|
-|:--|:---------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |binCounts | 0.651958| 1.978019| 2.159571| 2.016222| 2.062636|  6.538579|
-|2  |hist      | 4.272338| 4.611233| 4.908814| 4.708289| 4.815491| 10.006335|
+|   |expr      |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binCounts | 0.627017| 1.858442| 2.001282| 1.899146| 1.933372| 5.737497|
+|2  |hist      | 4.172153| 4.382178| 4.590442| 4.465838| 4.560886| 8.298852|
 
 
-|   |expr      |      min|       lq|     mean|   median|      uq|      max|
-|:--|:---------|--------:|--------:|--------:|--------:|-------:|--------:|
-|1  |binCounts | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
-|2  |hist      | 6.553088| 2.331238| 2.273051| 2.335203| 2.33463| 1.530353|
+|   |expr      |      min|       lq|    mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |binCounts | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |hist      | 6.653971| 2.357984| 2.29375| 2.351498| 2.359031| 1.446424|
+
 _Figure: Benchmarking of binCounts() and hist() on double+sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
+
 ![](figures/binCounts,double,sorted,benchmark.png)
 
 
@@ -205,42 +213,42 @@ locale:
 [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] grid      stats     graphics  grDevices utils     datasets  methods  
-[8] base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
- [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
- [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
-[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
-[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
+[1] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[4] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[7] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
  [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
- [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
- [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
-[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
-[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
-[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
-[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
-[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
-[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
-[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
-[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
-[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
-[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
-[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
-[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
-[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
-[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
-[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
-[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
-[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
-[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
-[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
-[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
+ [4] network_1.15         assertthat_0.2.1     highr_0.8           
+ [7] stats4_3.6.1         blob_1.2.0           robustbase_0.93-5   
+[10] pillar_1.4.2         RSQLite_2.1.2        backports_1.1.4     
+[13] lattice_0.20-38      glue_1.3.1           digest_0.6.20       
+[16] colorspace_1.4-1     sandwich_2.5-1       Matrix_1.2-17       
+[19] XML_3.98-1.20        lpSolve_5.6.13.3     pkgconfig_2.0.2     
+[22] genefilter_1.66.0    purrr_0.3.2          ergm_3.10.4         
+[25] xtable_1.8-4         mvtnorm_1.0-11       scales_1.0.0        
+[28] tibble_2.1.3         annotate_1.62.0      IRanges_2.18.2      
+[31] TH.data_1.0-10       withr_2.1.2          BiocGenerics_0.30.0 
+[34] lazyeval_0.2.2       mime_0.7             survival_2.44-1.1   
+[37] magrittr_1.5         crayon_1.3.4         statnet.common_4.3.0
+[40] memoise_1.1.0        laeken_0.5.0         R.cache_0.13.0      
+[43] MASS_7.3-51.4        R.rsp_0.43.1         tools_3.6.1         
+[46] multcomp_1.4-10      S4Vectors_0.22.1     trust_0.1-7         
+[49] munsell_0.5.0        AnnotationDbi_1.46.1 compiler_3.6.1      
+[52] rlang_0.4.0          grid_3.6.1           RCurl_1.95-4.12     
+[55] cwhmisc_6.6          rappdirs_0.3.1       labeling_0.3        
+[58] bitops_1.0-6         base64enc_0.1-3      boot_1.3-23         
+[61] gtable_0.3.0         codetools_0.2-16     DBI_1.0.0           
+[64] markdown_1.1         R6_2.4.0             zoo_1.8-6           
+[67] dplyr_0.8.3          bit_1.1-14           zeallot_0.1.0       
+[70] parallel_3.6.1       Rcpp_1.0.2           vctrs_0.2.0         
+[73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
+[76] coda_0.19-3         
 ```
-Total processing time was 8.25 secs.
+Total processing time was 7.73 secs.
 
 
 ### Reproducibility
@@ -249,15 +257,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('binCounts')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2019-09-10 14:56:28 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 20:34:10 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

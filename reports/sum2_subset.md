@@ -55,8 +55,8 @@ This report benchmark the performance of sum2() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079879 164.5    5723390 305.7  5723390 305.7
-Vcells 11744306  89.7   22398226 170.9 86252176 658.1
+Ncells  3240858 173.1    5709258 305.0  5709258 305.0
+Vcells 12921254  98.6   28839795 220.1 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -66,20 +66,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integ
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |sum2_x_S      | 0.002244| 0.0022745| 0.0023741| 0.0023070| 0.0024595| 0.003347|
-|2  |sum2(x, idxs) | 0.002872| 0.0029380| 0.0030260| 0.0029755| 0.0030530| 0.003909|
-|3  |sum2(x[idxs]) | 0.003753| 0.0039020| 0.0054978| 0.0039860| 0.0041500| 0.149310|
+|   |expr          |      min|        lq|      mean|   median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |sum2_x_S      | 0.002190| 0.0022480| 0.0023238| 0.002268| 0.0023555| 0.002870|
+|2  |sum2(x, idxs) | 0.002872| 0.0029195| 0.0030163| 0.002966| 0.0031015| 0.003742|
+|3  |sum2(x[idxs]) | 0.003755| 0.0038740| 0.0053282| 0.003972| 0.0040930| 0.136824|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |sum2(x, idxs) | 1.279857| 1.291713| 1.274558| 1.289770| 1.241309|  1.167912|
-|3  |sum2(x[idxs]) | 1.672460| 1.715542| 2.315685| 1.727785| 1.687335| 44.610099|
+|   |expr          |      min|      lq|     mean|   median|       uq|       max|
+|:--|:-------------|--------:|-------:|--------:|--------:|--------:|---------:|
+|1  |sum2_x_S      | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |sum2(x, idxs) | 1.311416| 1.29871| 1.298030| 1.307760| 1.316706|  1.303833|
+|3  |sum2(x[idxs]) | 1.714612| 1.72331| 2.292913| 1.751323| 1.737635| 47.673868|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,integer,n = 1000,benchmark.png)
+
+![](figures/sum2_x_S,integer,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -89,9 +91,9 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on inte
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3077883 164.4    5723390 305.7  5723390 305.7
-Vcells 10615462  81.0   22398226 170.9 86252176 658.1
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3238800  173    5709258 305.0  5709258 305.0
+Vcells 11791872   90   28839795 220.1 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -101,20 +103,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integ
 
 
 
-|   |expr          |      min|       lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |sum2_x_S      | 0.008924| 0.009096| 0.0092488| 0.0091945| 0.0093280| 0.011607|
-|2  |sum2(x, idxs) | 0.014541| 0.014672| 0.0148099| 0.0147815| 0.0148865| 0.016280|
-|3  |sum2(x[idxs]) | 0.020711| 0.020987| 0.0214497| 0.0211425| 0.0213015| 0.046249|
+|   |expr          |      min|       lq|      mean|    median|       uq|      max|
+|:--|:-------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |sum2_x_S      | 0.008838| 0.008996| 0.0091332| 0.0090765| 0.009198| 0.011473|
+|2  |sum2(x, idxs) | 0.014471| 0.014606| 0.0148497| 0.0146760| 0.014792| 0.021946|
+|3  |sum2(x[idxs]) | 0.020736| 0.021109| 0.0219148| 0.0212720| 0.021467| 0.064195|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |sum2(x, idxs) | 1.629426| 1.613017| 1.601276| 1.607646| 1.595894| 1.402602|
-|3  |sum2(x[idxs]) | 2.320820| 2.307278| 2.319187| 2.299472| 2.283609| 3.984578|
+|2  |sum2(x, idxs) | 1.637361| 1.623611| 1.625896| 1.616923| 1.608176| 1.912839|
+|3  |sum2(x[idxs]) | 2.346232| 2.346487| 2.399457| 2.343635| 2.333877| 5.595311|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,integer,n = 10000,benchmark.png)
+
+![](figures/sum2_x_S,integer,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -125,8 +129,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on inte
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3077955 164.4    5723390 305.7  5723390 305.7
-Vcells 10679022  81.5   22398226 170.9 86252176 658.1
+Ncells  3238872 173.0    5709258 305.0  5709258 305.0
+Vcells 11855432  90.5   28839795 220.1 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -136,20 +140,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integ
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |sum2_x_S      | 0.076504| 0.0806210| 0.0828536| 0.0813325| 0.0828915| 0.119291|
-|2  |sum2(x, idxs) | 0.140989| 0.1491760| 0.1579856| 0.1499870| 0.1563925| 0.300374|
-|3  |sum2(x[idxs]) | 0.236125| 0.2433575| 0.2597361| 0.2477595| 0.2562085| 0.578419|
+|   |expr          |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |sum2_x_S      | 0.074186| 0.074325| 0.0746227| 0.0744155| 0.0746215| 0.077288|
+|2  |sum2(x, idxs) | 0.134825| 0.135009| 0.1354628| 0.1351140| 0.1353220| 0.143342|
+|3  |sum2(x[idxs]) | 0.221791| 0.222845| 0.2255470| 0.2233340| 0.2245325| 0.349794|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |sum2(x, idxs) | 1.842897| 1.850337| 1.906803| 1.844121| 1.886713| 2.517994|
-|3  |sum2(x[idxs]) | 3.086440| 3.018537| 3.134879| 3.046255| 3.090890| 4.848807|
+|2  |sum2(x, idxs) | 1.817391| 1.816468| 1.815302| 1.815670| 1.813445| 1.854648|
+|3  |sum2(x[idxs]) | 2.989661| 2.998251| 3.022497| 3.001176| 3.008952| 4.525851|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,integer,n = 100000,benchmark.png)
+
+![](figures/sum2_x_S,integer,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -160,8 +166,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on inte
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078027 164.4    5723390 305.7  5723390 305.7
-Vcells 11309070  86.3   22398226 170.9 86252176 658.1
+Ncells  3238944 173.0    5709258 305.0  5709258 305.0
+Vcells 12485481  95.3   28839795 220.1 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -171,20 +177,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integ
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|       max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |sum2_x_S      | 0.729924| 0.8082075| 0.9216866| 0.8728245| 0.9919665|  1.227865|
-|2  |sum2(x, idxs) | 1.775569| 2.1556475| 3.1655431| 2.4505465| 3.7425090|  9.563767|
-|3  |sum2(x[idxs]) | 3.775610| 4.4179555| 5.6240003| 4.8285815| 5.6623285| 15.461298|
+|   |expr          |      min|       lq|      mean|    median|        uq|       max|
+|:--|:-------------|--------:|--------:|---------:|---------:|---------:|---------:|
+|1  |sum2_x_S      | 0.732001| 0.814316| 0.8467126| 0.8446555| 0.8714105|  1.007080|
+|2  |sum2(x, idxs) | 1.769217| 2.101954| 2.2156949| 2.2194915| 2.3216820|  3.110682|
+|3  |sum2(x[idxs]) | 2.809793| 4.210238| 4.6073393| 4.3763790| 4.6239305| 16.027118|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |sum2(x, idxs) | 2.432540| 2.667196| 3.434511| 2.807605| 3.772818|  7.78894|
-|3  |sum2(x[idxs]) | 5.172607| 5.466363| 6.101857| 5.532133| 5.708185| 12.59202|
+|   |expr          |     min|       lq|     mean|   median|      uq|       max|
+|:--|:-------------|-------:|--------:|--------:|--------:|-------:|---------:|
+|1  |sum2_x_S      | 1.00000| 1.000000| 1.000000| 1.000000| 1.00000|  1.000000|
+|2  |sum2(x, idxs) | 2.41696| 2.581250| 2.616821| 2.627688| 2.66428|  3.088813|
+|3  |sum2(x[idxs]) | 3.83851| 5.170275| 5.441444| 5.181259| 5.30626| 15.914444|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,integer,n = 1000000,benchmark.png)
+
+![](figures/sum2_x_S,integer,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
@@ -195,8 +203,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on inte
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078099 164.4    5723390 305.7  5723390 305.7
-Vcells 17609118 134.4   26957871 205.7 86252176 658.1
+Ncells  3239016 173.0    5709258 305.0  5709258 305.0
+Vcells 18785529 143.4   34687754 264.7 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -206,20 +214,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integ
 
 
 
-|   |expr          |        min|        lq|      mean|    median|        uq|       max|
-|:--|:-------------|----------:|---------:|---------:|---------:|---------:|---------:|
-|1  |sum2_x_S      |   9.067909|  11.70789|  13.35324|  12.29256|  16.81862|  17.97238|
-|2  |sum2(x, idxs) |  87.234600|  96.94835| 101.19910|  99.32671| 106.61226| 120.25910|
-|3  |sum2(x[idxs]) | 119.437684| 135.95949| 142.85608| 138.52851| 146.62231| 379.93752|
+|   |expr          |       min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |sum2_x_S      |   9.60869|  12.10403|  13.99947|  12.71874|  16.89679|  17.78463|
+|2  |sum2(x, idxs) |  86.94654|  96.47109|  99.66171|  98.27021| 103.18522| 109.55295|
+|3  |sum2(x[idxs]) | 129.36483| 136.79755| 147.68536| 139.58785| 148.21950| 409.31043|
 
 
 |   |expr          |       min|        lq|      mean|    median|       uq|       max|
 |:--|:-------------|---------:|---------:|---------:|---------:|--------:|---------:|
 |1  |sum2_x_S      |  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|  1.000000|
-|2  |sum2(x, idxs) |  9.620145|  8.280597|  7.578615|  8.080232| 6.338940|  6.691328|
-|3  |sum2(x[idxs]) | 13.171469| 11.612635| 10.698230| 11.269300| 8.717854| 21.140076|
+|2  |sum2(x, idxs) |  9.048741|  7.970161|  7.118964|  7.726411| 6.106793|  6.159981|
+|3  |sum2(x[idxs]) | 13.463316| 11.301816| 10.549356| 10.974975| 8.772049| 23.014846|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on integer+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,integer,n = 10000000,benchmark.png)
+
+![](figures/sum2_x_S,integer,n=10000000,benchmark.png)
 
 
 
@@ -263,8 +273,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on inte
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078171 164.4    5723390 305.7  5723390 305.7
-Vcells 16166277 123.4   38995334 297.6 86252176 658.1
+Ncells  3239088 173.0    5709258 305.0  5709258 305.0
+Vcells 17342682 132.4   41705304 318.2 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -274,20 +284,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doubl
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |sum2_x_S      | 0.002188| 0.0022505| 0.0023372| 0.0022865| 0.0023945| 0.003138|
-|2  |sum2(x, idxs) | 0.002865| 0.0029195| 0.0030143| 0.0029640| 0.0030860| 0.003781|
-|3  |sum2(x[idxs]) | 0.003856| 0.0040040| 0.0043864| 0.0041630| 0.0043045| 0.021280|
+|   |expr          |      min|        lq|      mean|   median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |sum2_x_S      | 0.002153| 0.0022240| 0.0023368| 0.002276| 0.0024410| 0.002854|
+|2  |sum2(x, idxs) | 0.002838| 0.0028990| 0.0029866| 0.002927| 0.0030115| 0.004507|
+|3  |sum2(x[idxs]) | 0.003739| 0.0039885| 0.0043585| 0.004075| 0.0042040| 0.026651|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |sum2(x, idxs) | 1.309415| 1.297267| 1.289711| 1.296304| 1.288787| 1.204908|
-|3  |sum2(x[idxs]) | 1.762340| 1.779160| 1.876792| 1.820687| 1.797661| 6.781389|
+|2  |sum2(x, idxs) | 1.318161| 1.303507| 1.278056| 1.286028| 1.233716| 1.579187|
+|3  |sum2(x[idxs]) | 1.736646| 1.793390| 1.865153| 1.790422| 1.722245| 9.338122|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,double,n = 1000,benchmark.png)
+
+![](figures/sum2_x_S,double,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -298,8 +310,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doub
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078243 164.4    5723390 305.7  5723390 305.7
-Vcells 16175775 123.5   38995334 297.6 86252176 658.1
+Ncells  3239160 173.0    5709258 305.0  5709258 305.0
+Vcells 17352179 132.4   41705304 318.2 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -309,20 +321,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doubl
 
 
 
-|   |expr          |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |sum2_x_S      | 0.008968| 0.0091140| 0.0092496| 0.009213| 0.0093290| 0.011208|
-|2  |sum2(x, idxs) | 0.014679| 0.0147820| 0.0148999| 0.014866| 0.0149795| 0.016292|
-|3  |sum2(x[idxs]) | 0.022599| 0.0230245| 0.0236540| 0.023274| 0.0234830| 0.052116|
+|   |expr          |      min|       lq|      mean|    median|       uq|      max|
+|:--|:-------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |sum2_x_S      | 0.008890| 0.009032| 0.0091546| 0.0091230| 0.009226| 0.011079|
+|2  |sum2(x, idxs) | 0.014576| 0.014711| 0.0148620| 0.0147845| 0.014884| 0.017632|
+|3  |sum2(x[idxs]) | 0.022720| 0.023244| 0.0240554| 0.0235210| 0.023820| 0.058946|
 
 
-|   |expr          |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |sum2_x_S      | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |sum2(x, idxs) | 1.63682| 1.621900| 1.610873| 1.613590| 1.605692| 1.453605|
-|3  |sum2(x[idxs]) | 2.51996| 2.526278| 2.557312| 2.526213| 2.517204| 4.649893|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |sum2(x, idxs) | 1.639595| 1.628764| 1.623442| 1.620574| 1.613267| 1.591479|
+|3  |sum2(x[idxs]) | 2.555680| 2.573516| 2.627679| 2.578209| 2.581834| 5.320516|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,double,n = 10000,benchmark.png)
+
+![](figures/sum2_x_S,double,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -333,8 +347,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doub
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078315 164.4    5723390 305.7  5723390 305.7
-Vcells 16270642 124.2   38995334 297.6 86252176 658.1
+Ncells  3239232 173.0    5709258 305.0  5709258 305.0
+Vcells 17447046 133.2   41705304 318.2 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -346,18 +360,20 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doubl
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |sum2_x_S      | 0.074205| 0.0744250| 0.0750880| 0.0745955| 0.0749175| 0.096319|
-|2  |sum2(x, idxs) | 0.146355| 0.1466505| 0.1492698| 0.1467900| 0.1469730| 0.330360|
-|3  |sum2(x[idxs]) | 0.256262| 0.2586125| 0.2612667| 0.2596190| 0.2607640| 0.326211|
+|1  |sum2_x_S      | 0.074257| 0.0744585| 0.0752039| 0.0747345| 0.0753900| 0.082771|
+|2  |sum2(x, idxs) | 0.146503| 0.1467050| 0.1472006| 0.1468430| 0.1469555| 0.163726|
+|3  |sum2(x[idxs]) | 0.257554| 0.2612740| 0.3219299| 0.2669460| 0.3883100| 0.453088|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |sum2(x, idxs) | 1.972306| 1.970447| 1.987933| 1.967813| 1.961798| 3.429853|
-|3  |sum2(x[idxs]) | 3.453433| 3.474807| 3.479475| 3.480357| 3.480682| 3.386777|
+|2  |sum2(x, idxs) | 1.972918| 1.970292| 1.957354| 1.964862| 1.949270| 1.978060|
+|3  |sum2(x[idxs]) | 3.468414| 3.508988| 4.280762| 3.571925| 5.150683| 5.473994|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,double,n = 100000,benchmark.png)
+
+![](figures/sum2_x_S,double,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -368,8 +384,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doub
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078387 164.5    5723390 305.7  5723390 305.7
-Vcells 17216071 131.4   38995334 297.6 86252176 658.1
+Ncells  3239304 173.0    5709258 305.0  5709258 305.0
+Vcells 18392476 140.4   41705304 318.2 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -379,20 +395,22 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doubl
 
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |sum2_x_S      | 1.088243| 1.215576| 1.277328| 1.256574| 1.331938|  1.521772|
-|2  |sum2(x, idxs) | 4.372188| 5.178037| 5.525043| 5.316565| 5.481124|  9.742350|
-|3  |sum2(x[idxs]) | 6.679485| 7.398539| 9.335019| 9.486217| 9.764553| 17.686357|
+|   |expr          |      min|       lq|      mean|   median|        uq|       max|
+|:--|:-------------|--------:|--------:|---------:|--------:|---------:|---------:|
+|1  |sum2_x_S      | 0.796457| 1.240280|  1.258551| 1.257955|  1.290671|  1.392572|
+|2  |sum2(x, idxs) | 4.741483| 5.288318|  5.366747| 5.380356|  5.445163|  5.830528|
+|3  |sum2(x[idxs]) | 5.928098| 9.805182| 10.399687| 9.983529| 10.196608| 26.636727|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |sum2_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |sum2(x, idxs) | 4.017658| 4.259739| 4.325469| 4.230998| 4.115150|  6.401977|
-|3  |sum2(x[idxs]) | 6.137862| 6.086447| 7.308237| 7.549268| 7.331086| 11.622212|
+|2  |sum2(x, idxs) | 5.953219| 4.263808| 4.264226| 4.277067| 4.218864|  4.186877|
+|3  |sum2(x[idxs]) | 7.443086| 7.905616| 8.263221| 7.936320| 7.900241| 19.127720|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,double,n = 1000000,benchmark.png)
+
+![](figures/sum2_x_S,double,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
@@ -403,8 +421,8 @@ _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doub
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078459 164.5    5723390 305.7  5723390 305.7
-Vcells 26666119 203.5   46874400 357.7 86252176 658.1
+Ncells  3239376 173.1    5709258 305.0  5709258 305.0
+Vcells 27842524 212.5   50126364 382.5 87357391 666.5
 > stats <- microbenchmark(sum2_x_S = sum2(x_S), `sum2(x, idxs)` = sum2(x, idxs = idxs), `sum2(x[idxs])` = sum2(x[idxs]), 
 +     unit = "ms")
 ```
@@ -416,18 +434,20 @@ _Table: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on doubl
 
 |   |expr          |        min|        lq|      mean|    median|        uq|       max|
 |:--|:-------------|----------:|---------:|---------:|---------:|---------:|---------:|
-|1  |sum2_x_S      |   9.317751|  12.17173|  14.56586|  12.57251|  18.23687|  22.28086|
-|2  |sum2(x, idxs) | 106.205005| 142.13966| 155.73012| 155.37950| 166.62424| 221.29696|
-|3  |sum2(x[idxs]) | 154.745289| 177.51787| 189.86520| 184.14643| 192.57837| 432.36884|
+|1  |sum2_x_S      |   9.611336|  12.09921|  15.44088|  13.55772|  20.02822|  22.08697|
+|2  |sum2(x, idxs) |  92.115922| 140.56294| 149.20767| 147.07898| 159.33201| 191.04255|
+|3  |sum2(x[idxs]) | 133.500922| 169.75578| 184.78027| 180.82242| 186.80018| 460.96444|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |sum2_x_S      |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.000000|
-|2  |sum2(x, idxs) | 11.39814| 11.67785| 10.69145| 12.35867|  9.13667|  9.932154|
-|3  |sum2(x[idxs]) | 16.60758| 14.58444| 13.03495| 14.64675| 10.55984| 19.405390|
+|   |expr          |       min|       lq|      mean|   median|       uq|       max|
+|:--|:-------------|---------:|--------:|---------:|--------:|--------:|---------:|
+|1  |sum2_x_S      |  1.000000|  1.00000|  1.000000|  1.00000| 1.000000|  1.000000|
+|2  |sum2(x, idxs) |  9.584091| 11.61753|  9.663161| 10.84835| 7.955376|  8.649558|
+|3  |sum2(x[idxs]) | 13.889944| 14.03032| 11.966955| 13.33722| 9.326849| 20.870423|
+
 _Figure: Benchmarking of sum2_x_S(), sum2(x, idxs)() and sum2(x[idxs])() on double+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/sum2_x_S,double,n = 10000000,benchmark.png)
+
+![](figures/sum2_x_S,double,n=10000000,benchmark.png)
 
 
 
@@ -496,15 +516,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('sum2_subset')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 18:51:32 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 21:10:42 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

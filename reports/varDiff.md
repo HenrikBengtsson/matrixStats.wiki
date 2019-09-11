@@ -62,20 +62,22 @@ _Table: Benchmarking of varDiff(), var() and diff() on integer+n = 1000 data. Th
 
 
 
-|   |expr    |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-------|--------:|---------:|---------:|--------:|---------:|--------:|
-|2  |var     | 0.008877| 0.0097235| 0.0106105| 0.010024| 0.0104365| 0.064140|
-|3  |diff    | 0.011694| 0.0126490| 0.0136846| 0.012968| 0.0137245| 0.044652|
-|1  |varDiff | 0.012755| 0.0133860| 0.0142149| 0.013760| 0.0145705| 0.035706|
+|   |expr    |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |var     | 0.009196| 0.0096955| 0.0103208| 0.0098975| 0.0103485| 0.041973|
+|3  |diff    | 0.011785| 0.0125135| 0.0137085| 0.0131970| 0.0139860| 0.040098|
+|1  |varDiff | 0.012780| 0.0135215| 0.0141981| 0.0139610| 0.0144280| 0.032514|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
 |2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |diff    | 1.317337| 1.300869| 1.289722| 1.293695| 1.315048| 0.6961646|
-|1  |varDiff | 1.436859| 1.376665| 1.339709| 1.372705| 1.396110| 0.5566885|
+|3  |diff    | 1.281535| 1.290650| 1.328243| 1.333367| 1.351500| 0.9553284|
+|1  |varDiff | 1.389735| 1.394616| 1.375682| 1.410558| 1.394212| 0.7746408|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n = 1000,benchmark.png)
+
+![](figures/varDiff,integer,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -91,18 +93,20 @@ _Table: Benchmarking of varDiff(), var() and diff() on integer+n = 10000 data. T
 
 |   |expr    |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |var     | 0.042866| 0.0451430| 0.0474515| 0.0459935| 0.0480475| 0.064854|
-|1  |varDiff | 0.054175| 0.0566705| 0.0599464| 0.0583020| 0.0600375| 0.143236|
-|3  |diff    | 0.092009| 0.0963940| 0.1036148| 0.0998460| 0.1033150| 0.228118|
+|2  |var     | 0.045200| 0.0465395| 0.0477511| 0.0469645| 0.0477805| 0.079852|
+|1  |varDiff | 0.057211| 0.0583670| 0.0600053| 0.0591335| 0.0604620| 0.086723|
+|3  |diff    | 0.099175| 0.1013915| 0.1043614| 0.1026815| 0.1048740| 0.140382|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |varDiff | 1.263822| 1.255355| 1.263319| 1.267614| 1.249545| 2.208592|
-|3  |diff    | 2.146433| 2.135303| 2.183593| 2.170872| 2.150268| 3.517408|
+|1  |varDiff | 1.265730| 1.254139| 1.256627| 1.259111| 1.265412| 1.086047|
+|3  |diff    | 2.194137| 2.178612| 2.185531| 2.186364| 2.194912| 1.758027|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n = 10000,benchmark.png)
+
+![](figures/varDiff,integer,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -116,20 +120,22 @@ _Table: Benchmarking of varDiff(), var() and diff() on integer+n = 100000 data. 
 
 
 
-|   |expr    |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |var     | 0.384297| 0.3940410| 0.4516862| 0.4101770| 0.4473290| 1.401206|
-|1  |varDiff | 0.462585| 0.4751740| 0.5730019| 0.4931020| 0.5442825| 4.444683|
-|3  |diff    | 0.884379| 0.9136435| 1.1191229| 0.9563075| 1.0298650| 5.515490|
+|   |expr    |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-------|--------:|--------:|---------:|---------:|---------:|--------:|
+|2  |var     | 0.383199| 0.396390| 0.4407531| 0.4204120| 0.4543865| 0.608532|
+|1  |varDiff | 0.463319| 0.487432| 0.5980133| 0.5089645| 0.5516310| 6.296745|
+|3  |diff    | 0.888659| 0.923009| 1.1508867| 0.9727050| 1.0786070| 7.790968|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |varDiff | 1.203717| 1.205900| 1.268584| 1.202169| 1.216739| 3.172041|
-|3  |diff    | 2.301290| 2.318651| 2.477656| 2.331451| 2.302254| 3.936245|
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|1  |varDiff | 1.209082| 1.229678| 1.356799| 1.210633| 1.214013| 10.34743|
+|3  |diff    | 2.319053| 2.328538| 2.611182| 2.313695| 2.373766| 12.80289|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n = 100000,benchmark.png)
+
+![](figures/varDiff,integer,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -143,20 +149,22 @@ _Table: Benchmarking of varDiff(), var() and diff() on integer+n = 1000000 data.
 
 
 
-|   |expr    |      min|       lq|      mean|    median|        uq|       max|
-|:--|:-------|--------:|--------:|---------:|---------:|---------:|---------:|
-|2  |var     | 4.009231| 4.102607|  5.036463|  4.276474|  5.061758|  20.71417|
-|1  |varDiff | 4.841056| 4.927546|  6.162851|  5.111917|  7.386734|  18.35511|
-|3  |diff    | 9.247040| 9.677777| 15.797516| 13.681384| 16.529076| 252.20622|
+|   |expr    |      min|        lq|      mean|    median|        uq|       max|
+|:--|:-------|--------:|---------:|---------:|---------:|---------:|---------:|
+|2  |var     | 4.041583|  4.288999|  5.469295|  4.622446|  5.887681|  14.62338|
+|1  |varDiff | 4.843936|  5.389989|  6.739284|  5.786107|  7.697941|  14.49699|
+|3  |diff    | 9.188005| 10.093262| 15.969191| 11.128606| 17.095768| 274.79025|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|        max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|----------:|
 |2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.0000000|
-|1  |varDiff | 1.207477| 1.201077| 1.223647| 1.195358| 1.459322|  0.8861135|
-|3  |diff    | 2.306437| 2.358934| 3.136629| 3.199221| 3.265481| 12.1755386|
+|1  |varDiff | 1.198524| 1.256701| 1.232204| 1.251741| 1.307466|  0.9913573|
+|3  |diff    | 2.273368| 2.353291| 2.919790| 2.407514| 2.903651| 18.7911624|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,integer,n = 1000000,benchmark.png)
+
+![](figures/varDiff,integer,n=1000000,benchmark.png)
 
 
 
@@ -206,18 +214,20 @@ _Table: Benchmarking of varDiff(), var() and diff() on double+n = 1000 data. The
 
 |   |expr    |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |var     | 0.008006| 0.0083875| 0.0092366| 0.0085750| 0.0091125| 0.044146|
-|3  |diff    | 0.010527| 0.0116545| 0.0127757| 0.0121230| 0.0132130| 0.041378|
-|1  |varDiff | 0.011646| 0.0121615| 0.0132754| 0.0127585| 0.0133895| 0.030154|
+|2  |var     | 0.008009| 0.0083305| 0.0090801| 0.0085575| 0.0092100| 0.038115|
+|3  |diff    | 0.011062| 0.0120450| 0.0130484| 0.0125550| 0.0131955| 0.039849|
+|1  |varDiff | 0.011718| 0.0123075| 0.0131388| 0.0126810| 0.0135545| 0.030608|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
 |2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |diff    | 1.314889| 1.389508| 1.383163| 1.413761| 1.449986| 0.9372990|
-|1  |varDiff | 1.454659| 1.449955| 1.437265| 1.487872| 1.469355| 0.6830517|
+|3  |diff    | 1.381196| 1.445892| 1.437032| 1.467134| 1.432736| 1.0454939|
+|1  |varDiff | 1.463104| 1.477402| 1.446985| 1.481858| 1.471715| 0.8030434|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n = 1000,benchmark.png)
+
+![](figures/varDiff,double,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -233,18 +243,20 @@ _Table: Benchmarking of varDiff(), var() and diff() on double+n = 10000 data. Th
 
 |   |expr    |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |var     | 0.038679| 0.0399500| 0.0413357| 0.0402155| 0.0412480| 0.071012|
-|1  |varDiff | 0.049176| 0.0510730| 0.0534912| 0.0518925| 0.0532635| 0.101750|
-|3  |diff    | 0.057750| 0.0595885| 0.0636586| 0.0610270| 0.0638650| 0.141120|
+|2  |var     | 0.035529| 0.0358335| 0.0367964| 0.0361120| 0.0370675| 0.068853|
+|1  |varDiff | 0.045229| 0.0459790| 0.0475691| 0.0465260| 0.0474675| 0.079934|
+|3  |diff    | 0.052307| 0.0550845| 0.0587569| 0.0562325| 0.0621470| 0.091947|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |varDiff | 1.271388| 1.278423| 1.294067| 1.290361| 1.291299| 1.432856|
-|3  |diff    | 1.493058| 1.491577| 1.540040| 1.517500| 1.548318| 1.987270|
+|1  |varDiff | 1.273016| 1.283129| 1.292764| 1.288381| 1.280569| 1.160937|
+|3  |diff    | 1.472234| 1.537235| 1.596808| 1.557169| 1.676590| 1.335410|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n = 10000,benchmark.png)
+
+![](figures/varDiff,double,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -258,20 +270,22 @@ _Table: Benchmarking of varDiff(), var() and diff() on double+n = 100000 data. T
 
 
 
-|   |expr    |      min|        lq|      mean|   median|       uq|      max|
-|:--|:-------|--------:|---------:|---------:|--------:|--------:|--------:|
-|2  |var     | 0.314340| 0.3533635| 0.3824532| 0.373303| 0.405278| 0.573536|
-|1  |varDiff | 0.406615| 0.4421525| 0.5394226| 0.473082| 0.514579| 4.691481|
-|3  |diff    | 0.500174| 0.5684485| 0.7412179| 0.608270| 0.707127| 4.519455|
+|   |expr    |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |var     | 0.305579| 0.3103610| 0.3373515| 0.3252020| 0.3630905| 0.420421|
+|1  |varDiff | 0.387143| 0.4148355| 0.4605390| 0.4550165| 0.4769440| 0.621061|
+|3  |diff    | 0.488172| 0.5153175| 0.9228420| 0.5699755| 0.6264650| 7.441260|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |varDiff | 1.293552| 1.251268| 1.410428| 1.267287| 1.269694| 8.179924|
-|3  |diff    | 1.591188| 1.608679| 1.938062| 1.629427| 1.744795| 7.879985|
+|   |expr    |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|1  |varDiff | 1.266916| 1.336623| 1.365161| 1.399181| 1.313568|  1.477236|
+|3  |diff    | 1.597531| 1.660381| 2.735550| 1.752681| 1.725369| 17.699544|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n = 100000,benchmark.png)
+
+![](figures/varDiff,double,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -285,20 +299,22 @@ _Table: Benchmarking of varDiff(), var() and diff() on double+n = 1000000 data. 
 
 
 
-|   |expr    |      min|       lq|      mean|   median|        uq|        max|
-|:--|:-------|--------:|--------:|---------:|--------:|---------:|----------:|
-|2  |var     | 3.322730| 3.819086|  4.076903| 4.051840|  4.291365|   5.302251|
-|1  |varDiff | 4.275462| 4.951376|  5.743763| 5.268859|  5.713892|  10.222869|
-|3  |diff    | 6.179110| 7.214533| 11.932779| 8.662262| 11.603984| 246.625856|
+|   |expr    |      min|       lq|      mean|    median|        uq|       max|
+|:--|:-------|--------:|--------:|---------:|---------:|---------:|---------:|
+|2  |var     | 3.100131| 3.695467|  3.876914|  3.883719|  4.073515|   4.99572|
+|1  |varDiff | 4.027280| 4.660096|  5.380448|  5.038323|  5.268857|  16.74503|
+|3  |diff    | 6.217304| 6.938252| 13.940960| 12.984295| 13.872761| 267.65223|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
 |2  |var     | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|1  |varDiff | 1.286732| 1.296482| 1.408855| 1.300362| 1.331486|  1.928024|
-|3  |diff    | 1.859649| 1.889073| 2.926923| 2.137859| 2.704031| 46.513425|
+|1  |varDiff | 1.299068| 1.261030| 1.387817| 1.297294| 1.293442|  3.351876|
+|3  |diff    | 2.005497| 1.877503| 3.595891| 3.343263| 3.405600| 53.576308|
+
 _Figure: Benchmarking of varDiff(), var() and diff() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/varDiff,double,n = 1000000,benchmark.png)
+
+![](figures/varDiff,double,n=1000000,benchmark.png)
 
 
 
@@ -358,7 +374,7 @@ loaded via a namespace (and not attached):
 [73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
 [76] coda_0.19-3         
 ```
-Total processing time was 13.2 secs.
+Total processing time was 13.34 secs.
 
 
 ### Reproducibility
@@ -367,15 +383,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('varDiff')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2019-09-10 18:54:54 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 21:14:13 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

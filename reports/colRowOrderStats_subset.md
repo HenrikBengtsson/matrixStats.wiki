@@ -64,8 +64,8 @@ This report benchmark the performance of colOrderStats() and rowOrderStats() on 
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3189350 170.4    4823098 257.6  4823098 257.6
-Vcells 6267341  47.9   18742341 143.0 61159414 466.7
+Ncells 3160715 168.9    5709258 305.0  5709258 305.0
+Vcells 6170406  47.1   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -76,8 +76,8 @@ Vcells 6267341  47.9   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187322 170.3    4823098 257.6  4823098 257.6
-Vcells 6261449  47.8   18742341 143.0 61159414 466.7
+Ncells 3159093 168.8    5709258 305.0  5709258 305.0
+Vcells 6165814  47.1   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -89,37 +89,41 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|       lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.002318| 0.002404| 0.0038321| 0.0024475| 0.0026840| 0.114925|
-|2  |colOrderStats(X, rows, cols) | 0.002565| 0.002664| 0.0027952| 0.0026990| 0.0027975| 0.005338|
-|3  |colOrderStats(X[rows, cols]) | 0.003026| 0.003456| 0.0036900| 0.0035160| 0.0037520| 0.009969|
+|   |expr                         |      min|        lq|      mean|   median|       uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S            | 0.001679| 0.0017115| 0.0028944| 0.001741| 0.001896| 0.110035|
+|2  |colOrderStats(X, rows, cols) | 0.001831| 0.0019415| 0.0020506| 0.001986| 0.002089| 0.003936|
+|3  |colOrderStats(X[rows, cols]) | 0.002197| 0.0024350| 0.0026608| 0.002531| 0.002690| 0.009370|
 
 
-|   |expr                         |      min|       lq|      mean|   median|       uq|       max|
-|:--|:----------------------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|2  |colOrderStats(X, rows, cols) | 1.106557| 1.108153| 0.7294166| 1.102758| 1.042288| 0.0464477|
-|3  |colOrderStats(X[rows, cols]) | 1.305436| 1.437604| 0.9629158| 1.436568| 1.397914| 0.0867435|
+|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |colOrderStats(X, rows, cols) | 1.090530| 1.134385| 0.708472| 1.140724| 1.101793| 0.0357704|
+|3  |colOrderStats(X[rows, cols]) | 1.308517| 1.422729| 0.919295| 1.453762| 1.418776| 0.0851547|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.002335| 0.0024635| 0.0026351| 0.0025185| 0.0027080| 0.005390|
-|2  |rowOrderStats(X, cols, rows) | 0.002561| 0.0027225| 0.0042571| 0.0027785| 0.0029850| 0.142218|
-|3  |rowOrderStats(X[cols, rows]) | 0.003193| 0.0034465| 0.0040632| 0.0035525| 0.0037525| 0.018257|
+|   |expr                         |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowOrderStats_X_S            | 0.001644| 0.001686| 0.0018210| 0.0017225| 0.0019030| 0.004463|
+|2  |rowOrderStats(X, cols, rows) | 0.001829| 0.001910| 0.0031059| 0.0019580| 0.0021190| 0.108610|
+|3  |rowOrderStats(X[cols, rows]) | 0.002221| 0.002407| 0.0026516| 0.0025335| 0.0027135| 0.007356|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |rowOrderStats(X, cols, rows) | 1.096788| 1.105135| 1.615536| 1.103236| 1.102289| 26.385529|
-|3  |rowOrderStats(X[cols, rows]) | 1.367452| 1.399026| 1.541957| 1.410562| 1.385709|  3.387198|
+|2  |rowOrderStats(X, cols, rows) | 1.112530| 1.132859| 1.705618| 1.136720| 1.113505| 24.335649|
+|3  |rowOrderStats(X[cols, rows]) | 1.350973| 1.427639| 1.456139| 1.470827| 1.425906|  1.648219|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on integer+10x10 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,integer,10x10,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,integer,10x10,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+10x10 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
@@ -127,15 +131,17 @@ _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+1
 
 |   |expr              |   min|     lq|    mean| median|    uq|     max|
 |:--|:-----------------|-----:|------:|-------:|------:|-----:|-------:|
-|1  |colOrderStats_X_S | 2.318| 2.4040| 3.83209| 2.4475| 2.684| 114.925|
-|2  |rowOrderStats_X_S | 2.335| 2.4635| 2.63510| 2.5185| 2.708|   5.390|
+|2  |rowOrderStats_X_S | 1.644| 1.6860| 1.82100| 1.7225| 1.903|   4.463|
+|1  |colOrderStats_X_S | 1.679| 1.7115| 2.89437| 1.7410| 1.896| 110.035|
 
 
-|   |expr              |      min|      lq|      mean|   median|       uq|       max|
-|:--|:-----------------|--------:|-------:|---------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S | 1.000000| 1.00000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats_X_S | 1.007334| 1.02475| 0.6876404| 1.029009| 1.008942| 0.0469002|
+|   |expr              |      min|       lq|    mean|  median|        uq|      max|
+|:--|:-----------------|--------:|--------:|-------:|-------:|---------:|--------:|
+|2  |rowOrderStats_X_S | 1.000000| 1.000000| 1.00000| 1.00000| 1.0000000|  1.00000|
+|1  |colOrderStats_X_S | 1.021289| 1.015125| 1.58944| 1.01074| 0.9963216| 24.65494|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,integer,10x10,benchmark.png)
 
@@ -149,8 +155,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3186012 170.2    4823098 257.6  4823098 257.6
-Vcells 5929809  45.3   18742341 143.0 61159414 466.7
+Ncells 3157722 168.7    5709258 305.0  5709258 305.0
+Vcells 5834137  44.6   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -161,8 +167,8 @@ Vcells 5929809  45.3   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3186005 170.2    4823098 257.6  4823098 257.6
-Vcells 5934891  45.3   18742341 143.0 61159414 466.7
+Ncells 3157715 168.7    5709258 305.0  5709258 305.0
+Vcells 5839219  44.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -176,51 +182,57 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.058232| 0.0603115| 0.0621588| 0.0611995| 0.0624810| 0.078681|
-|2  |colOrderStats(X, rows, cols) | 0.065275| 0.0666655| 0.0691826| 0.0677235| 0.0702180| 0.090640|
-|3  |colOrderStats(X[rows, cols]) | 0.070146| 0.0714705| 0.0738222| 0.0725190| 0.0749235| 0.124459|
+|1  |colOrderStats_X_S            | 0.045465| 0.0464495| 0.0468889| 0.0468450| 0.0473160| 0.051183|
+|2  |colOrderStats(X, rows, cols) | 0.050398| 0.0515100| 0.0520990| 0.0518795| 0.0523495| 0.060443|
+|3  |colOrderStats(X[rows, cols]) | 0.053829| 0.0549355| 0.0558574| 0.0553235| 0.0558250| 0.093930|
 
 
-|   |expr                         |      min|       lq|     mean|   median|      uq|      max|
-|:--|:----------------------------|--------:|--------:|--------:|--------:|-------:|--------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
-|2  |colOrderStats(X, rows, cols) | 1.120947| 1.105353| 1.112998| 1.106602| 1.12383| 1.151993|
-|3  |colOrderStats(X[rows, cols]) | 1.204595| 1.185023| 1.187640| 1.184961| 1.19914| 1.581818|
+|   |expr                         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |colOrderStats(X, rows, cols) | 1.108501| 1.108946| 1.111117| 1.107471| 1.106380| 1.180919|
+|3  |colOrderStats(X[rows, cols]) | 1.183966| 1.182693| 1.191273| 1.180991| 1.179833| 1.835180|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.055521| 0.0592690| 0.0618787| 0.0610995| 0.0631375| 0.091364|
-|2  |rowOrderStats(X, cols, rows) | 0.059854| 0.0641750| 0.0667267| 0.0660925| 0.0679695| 0.084496|
-|3  |rowOrderStats(X[cols, rows]) | 0.065310| 0.0704225| 0.0729979| 0.0718805| 0.0741805| 0.126076|
+|1  |rowOrderStats_X_S            | 0.047157| 0.0479810| 0.0487817| 0.0484515| 0.0489790| 0.057191|
+|2  |rowOrderStats(X, cols, rows) | 0.050720| 0.0515625| 0.0525264| 0.0519995| 0.0523430| 0.091926|
+|3  |rowOrderStats(X[cols, rows]) | 0.055143| 0.0566260| 0.0581534| 0.0571055| 0.0578135| 0.097305|
 
 
-|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats(X, cols, rows) | 1.078043| 1.082775| 1.078348| 1.081719| 1.076531| 0.9248282|
-|3  |rowOrderStats(X[cols, rows]) | 1.176312| 1.188184| 1.179694| 1.176450| 1.174904| 1.3799308|
+|   |expr                         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowOrderStats(X, cols, rows) | 1.075556| 1.074644| 1.076763| 1.073228| 1.068682| 1.607351|
+|3  |rowOrderStats(X[cols, rows]) | 1.169349| 1.180176| 1.192115| 1.178612| 1.180373| 1.701404|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on integer+100x100 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,integer,100x100,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,integer,100x100,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+100x100 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |    min|      lq|     mean|  median|      uq|    max|
-|:--|:-----------------|------:|-------:|--------:|-------:|-------:|------:|
-|2  |rowOrderStats_X_S | 55.521| 59.2690| 61.87869| 61.0995| 63.1375| 91.364|
-|1  |colOrderStats_X_S | 58.232| 60.3115| 62.15877| 61.1995| 62.4810| 78.681|
+|   |expr              |    min|      lq|     mean|  median|     uq|    max|
+|:--|:-----------------|------:|-------:|--------:|-------:|------:|------:|
+|1  |colOrderStats_X_S | 45.465| 46.4495| 46.88887| 46.8450| 47.316| 51.183|
+|2  |rowOrderStats_X_S | 47.157| 47.9810| 48.78173| 48.4515| 48.979| 57.191|
 
 
-|   |expr              |      min|       lq|     mean|   median|        uq|       max|
-|:--|:-----------------|--------:|--------:|--------:|--------:|---------:|---------:|
-|2  |rowOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.0000000|
-|1  |colOrderStats_X_S | 1.048828| 1.017589| 1.004526| 1.001637| 0.9896021| 0.8611816|
+|   |expr              |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowOrderStats_X_S | 1.037215| 1.032971| 1.040369| 1.034294| 1.035147| 1.117383|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,integer,100x100,benchmark.png)
 
@@ -234,8 +246,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3186767 170.2    4823098 257.6  4823098 257.6
-Vcells 5934177  45.3   18742341 143.0 61159414 466.7
+Ncells 3158479 168.7    5709258 305.0  5709258 305.0
+Vcells 5838506  44.6   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -246,8 +258,8 @@ Vcells 5934177  45.3   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3186760 170.2    4823098 257.6  4823098 257.6
-Vcells 5939259  45.4   18742341 143.0 61159414 466.7
+Ncells 3158469 168.7    5709258 305.0  5709258 305.0
+Vcells 5843583  44.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -259,37 +271,41 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|       lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.047008| 0.049183| 0.0509565| 0.0501700| 0.0511235| 0.064376|
-|2  |colOrderStats(X, rows, cols) | 0.052636| 0.056114| 0.0577510| 0.0571610| 0.0577735| 0.104654|
-|3  |colOrderStats(X[rows, cols]) | 0.056788| 0.060074| 0.0616302| 0.0611395| 0.0619225| 0.081178|
+|   |expr                         |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |colOrderStats_X_S            | 0.040612| 0.0416015| 0.0422597| 0.042175| 0.0425080| 0.053002|
+|2  |colOrderStats(X, rows, cols) | 0.046201| 0.0468570| 0.0477479| 0.047254| 0.0476280| 0.091428|
+|3  |colOrderStats(X[rows, cols]) | 0.048938| 0.0500370| 0.0508741| 0.050405| 0.0508885| 0.064984|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colOrderStats(X, rows, cols) | 1.119724| 1.140923| 1.133338| 1.139346| 1.130077| 1.625668|
-|3  |colOrderStats(X[rows, cols]) | 1.208050| 1.221438| 1.209466| 1.218647| 1.211234| 1.260998|
+|2  |colOrderStats(X, rows, cols) | 1.137619| 1.126330| 1.129867| 1.120427| 1.120448| 1.724992|
+|3  |colOrderStats(X[rows, cols]) | 1.205013| 1.202769| 1.203843| 1.195139| 1.197151| 1.226067|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.050693| 0.0515475| 0.0529967| 0.0520570| 0.0531565| 0.094388|
-|2  |rowOrderStats(X, cols, rows) | 0.055325| 0.0565070| 0.0580363| 0.0573315| 0.0581705| 0.072710|
-|3  |rowOrderStats(X[cols, rows]) | 0.062628| 0.0634585| 0.0650137| 0.0641470| 0.0654400| 0.081044|
+|   |expr                         |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowOrderStats_X_S            | 0.043081| 0.0440415| 0.0451259| 0.044399| 0.0449625| 0.088380|
+|2  |rowOrderStats(X, cols, rows) | 0.047081| 0.0481515| 0.0491258| 0.048543| 0.0489885| 0.072370|
+|3  |rowOrderStats(X[cols, rows]) | 0.052782| 0.0536900| 0.0553989| 0.054027| 0.0548870| 0.092495|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats(X, cols, rows) | 1.091374| 1.096212| 1.095091| 1.101322| 1.094325| 0.7703310|
-|3  |rowOrderStats(X[cols, rows]) | 1.235437| 1.231068| 1.226750| 1.232245| 1.231082| 0.8586261|
+|2  |rowOrderStats(X, cols, rows) | 1.092848| 1.093321| 1.088639| 1.093335| 1.089541| 0.8188504|
+|3  |rowOrderStats(X[cols, rows]) | 1.225181| 1.219078| 1.227652| 1.216852| 1.220728| 1.0465603|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on integer+1000x10 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,integer,1000x10,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,integer,1000x10,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+1000x10 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
@@ -297,15 +313,17 @@ _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+1
 
 |   |expr              |    min|      lq|     mean| median|      uq|    max|
 |:--|:-----------------|------:|-------:|--------:|------:|-------:|------:|
-|1  |colOrderStats_X_S | 47.008| 49.1830| 50.95653| 50.170| 51.1235| 64.376|
-|2  |rowOrderStats_X_S | 50.693| 51.5475| 52.99674| 52.057| 53.1565| 94.388|
+|1  |colOrderStats_X_S | 40.612| 41.6015| 42.25973| 42.175| 42.5080| 53.002|
+|2  |rowOrderStats_X_S | 43.081| 44.0415| 45.12588| 44.399| 44.9625| 88.380|
 
 
 |   |expr              |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats_X_S | 1.078391| 1.048076| 1.040038| 1.037612| 1.039766| 1.466199|
+|2  |rowOrderStats_X_S | 1.060795| 1.058652| 1.067822| 1.052733| 1.057742| 1.667484|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,integer,1000x10,benchmark.png)
 
@@ -319,8 +337,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3186964 170.3    4823098 257.6  4823098 257.6
-Vcells 5935102  45.3   18742341 143.0 61159414 466.7
+Ncells 3158685 168.7    5709258 305.0  5709258 305.0
+Vcells 5839445  44.6   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -331,8 +349,8 @@ Vcells 5935102  45.3   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3186966 170.3    4823098 257.6  4823098 257.6
-Vcells 5940199  45.4   18742341 143.0 61159414 466.7
+Ncells 3158675 168.7    5709258 305.0  5709258 305.0
+Vcells 5844522  44.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -344,53 +362,59 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|       lq|      mean|   median|        uq|      max|
-|:--|:----------------------------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.041447| 0.044248| 0.0466574| 0.045757| 0.0476335| 0.091540|
-|2  |colOrderStats(X, rows, cols) | 0.050207| 0.053789| 0.0556455| 0.055199| 0.0565910| 0.071686|
-|3  |colOrderStats(X[rows, cols]) | 0.051560| 0.055914| 0.0579430| 0.057629| 0.0595770| 0.073523|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colOrderStats_X_S            | 0.035543| 0.0379300| 0.0395150| 0.0393480| 0.0406585| 0.047658|
+|2  |colOrderStats(X, rows, cols) | 0.043625| 0.0459880| 0.0472274| 0.0468690| 0.0477795| 0.089594|
+|3  |colOrderStats(X[rows, cols]) | 0.045421| 0.0473875| 0.0491550| 0.0491935| 0.0505995| 0.060045|
 
 
-|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |colOrderStats(X, rows, cols) | 1.211354| 1.215626| 1.192640| 1.206351| 1.188050| 0.7831112|
-|3  |colOrderStats(X[rows, cols]) | 1.243998| 1.263650| 1.241882| 1.259458| 1.250737| 0.8031789|
+|   |expr                         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |colOrderStats(X, rows, cols) | 1.227386| 1.212444| 1.195178| 1.191141| 1.175142| 1.879936|
+|3  |colOrderStats(X[rows, cols]) | 1.277917| 1.249341| 1.243958| 1.250216| 1.244500| 1.259914|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.042912| 0.0456365| 0.0484054| 0.0473755| 0.0493535| 0.087270|
-|2  |rowOrderStats(X, cols, rows) | 0.051312| 0.0544205| 0.0557768| 0.0563220| 0.0569165| 0.061350|
-|3  |rowOrderStats(X[cols, rows]) | 0.052889| 0.0556760| 0.0581742| 0.0576130| 0.0593480| 0.076543|
+|   |expr                         |      min|       lq|      mean|   median|        uq|      max|
+|:--|:----------------------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|1  |rowOrderStats_X_S            | 0.036867| 0.038759| 0.0406265| 0.040116| 0.0413585| 0.088381|
+|2  |rowOrderStats(X, cols, rows) | 0.042657| 0.045875| 0.0466163| 0.046849| 0.0476395| 0.050586|
+|3  |rowOrderStats(X[cols, rows]) | 0.044834| 0.047037| 0.0485303| 0.048292| 0.0496065| 0.067829|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats(X, cols, rows) | 1.195749| 1.192478| 1.152284| 1.188842| 1.153241| 0.7029907|
-|3  |rowOrderStats(X[cols, rows]) | 1.232499| 1.219988| 1.201812| 1.216093| 1.202508| 0.8770826|
+|2  |rowOrderStats(X, cols, rows) | 1.157051| 1.183596| 1.147435| 1.167838| 1.151867| 0.5723628|
+|3  |rowOrderStats(X[cols, rows]) | 1.216101| 1.213576| 1.194548| 1.203809| 1.199427| 0.7674613|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on integer+10x1000 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,integer,10x1000,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,integer,10x1000,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+10x1000 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |    min|      lq|     mean|  median|      uq|   max|
-|:--|:-----------------|------:|-------:|--------:|-------:|-------:|-----:|
-|1  |colOrderStats_X_S | 41.447| 44.2480| 46.65744| 45.7570| 47.6335| 91.54|
-|2  |rowOrderStats_X_S | 42.912| 45.6365| 48.40540| 47.3755| 49.3535| 87.27|
+|   |expr              |    min|     lq|     mean| median|      uq|    max|
+|:--|:-----------------|------:|------:|--------:|------:|-------:|------:|
+|1  |colOrderStats_X_S | 35.543| 37.930| 39.51499| 39.348| 40.6585| 47.658|
+|2  |rowOrderStats_X_S | 36.867| 38.759| 40.62648| 40.116| 41.3585| 88.381|
 
 
-|   |expr              |      min|      lq|     mean|   median|       uq|       max|
-|:--|:-----------------|--------:|-------:|--------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats_X_S | 1.035346| 1.03138| 1.037464| 1.035372| 1.036109| 0.9533537|
+|   |expr              |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowOrderStats_X_S | 1.037251| 1.021856| 1.028128| 1.019518| 1.017217| 1.854484|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,integer,10x1000,benchmark.png)
 
@@ -404,8 +428,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187172 170.3    4823098 257.6  4823098 257.6
-Vcells 5957853  45.5   18742341 143.0 61159414 466.7
+Ncells 3158884 168.8    5709258 305.0  5709258 305.0
+Vcells 5862181  44.8   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -416,8 +440,8 @@ Vcells 5957853  45.5   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187165 170.3    4823098 257.6  4823098 257.6
-Vcells 6007935  45.9   18742341 143.0 61159414 466.7
+Ncells 3158874 168.8    5709258 305.0  5709258 305.0
+Vcells 5912258  45.2   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -431,51 +455,57 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.600306| 0.6340615| 0.6375449| 0.6358440| 0.6410610| 0.696065|
-|2  |colOrderStats(X, rows, cols) | 0.633232| 0.6862610| 0.6891345| 0.6881705| 0.6954470| 0.760380|
-|3  |colOrderStats(X[rows, cols]) | 0.683436| 0.7222510| 0.7300149| 0.7245440| 0.7370305| 0.839348|
+|1  |colOrderStats_X_S            | 0.511953| 0.5136960| 0.5164118| 0.5144935| 0.5156305| 0.582297|
+|2  |colOrderStats(X, rows, cols) | 0.553590| 0.5558820| 0.5663287| 0.5565210| 0.5574335| 0.980120|
+|3  |colOrderStats(X[rows, cols]) | 0.584424| 0.5857075| 0.5918786| 0.5873245| 0.5894085| 0.730817|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colOrderStats(X, rows, cols) | 1.054849| 1.082326| 1.080919| 1.082295| 1.084837| 1.092398|
-|3  |colOrderStats(X[rows, cols]) | 1.138479| 1.139087| 1.145041| 1.139500| 1.149704| 1.205847|
+|2  |colOrderStats(X, rows, cols) | 1.081330| 1.082123| 1.096661| 1.081687| 1.081072| 1.683196|
+|3  |colOrderStats(X[rows, cols]) | 1.141558| 1.140183| 1.146137| 1.141559| 1.143083| 1.255059|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.614765| 0.6499925| 0.6543250| 0.6516560| 0.6559860| 0.707571|
-|2  |rowOrderStats(X, cols, rows) | 0.657970| 0.6959370| 0.6988960| 0.6977140| 0.7017165| 0.739645|
-|3  |rowOrderStats(X[cols, rows]) | 0.709886| 0.7279880| 0.7346902| 0.7307905| 0.7408965| 0.782655|
+|1  |rowOrderStats_X_S            | 0.524200| 0.5264185| 0.5313409| 0.5273445| 0.5287520| 0.685987|
+|2  |rowOrderStats(X, cols, rows) | 0.562353| 0.5651015| 0.5770728| 0.5664360| 0.5684105| 1.222077|
+|3  |rowOrderStats(X[cols, rows]) | 0.588049| 0.5904985| 0.6012168| 0.5920775| 0.5935995| 0.986854|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats(X, cols, rows) | 1.070279| 1.070685| 1.068118| 1.070678| 1.069713| 1.045330|
-|3  |rowOrderStats(X[cols, rows]) | 1.154727| 1.119995| 1.122821| 1.121436| 1.129439| 1.106115|
+|2  |rowOrderStats(X, cols, rows) | 1.072783| 1.073483| 1.086069| 1.074129| 1.075004| 1.781487|
+|3  |rowOrderStats(X[cols, rows]) | 1.121803| 1.121728| 1.131508| 1.122753| 1.122643| 1.438590|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on integer+100x1000 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,integer,100x1000,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,integer,100x1000,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+100x1000 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |     min|       lq|     mean|  median|      uq|     max|
-|:--|:-----------------|-------:|--------:|--------:|-------:|-------:|-------:|
-|1  |colOrderStats_X_S | 600.306| 634.0615| 637.5448| 635.844| 641.061| 696.065|
-|2  |rowOrderStats_X_S | 614.765| 649.9925| 654.3250| 651.656| 655.986| 707.571|
+|   |expr              |     min|       lq|     mean|   median|       uq|     max|
+|:--|:-----------------|-------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colOrderStats_X_S | 511.953| 513.6960| 516.4118| 514.4935| 515.6305| 582.297|
+|2  |rowOrderStats_X_S | 524.200| 526.4185| 531.3409| 527.3445| 528.7520| 685.987|
 
 
-|   |expr              |      min|       lq|    mean|   median|       uq|     max|
-|:--|:-----------------|--------:|--------:|-------:|--------:|--------:|-------:|
-|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.00000|
-|2  |rowOrderStats_X_S | 1.024086| 1.025125| 1.02632| 1.024868| 1.023282| 1.01653|
+|   |expr              |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowOrderStats_X_S | 1.023922| 1.024767| 1.028909| 1.024978| 1.025448| 1.178071|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,integer,100x1000,benchmark.png)
 
@@ -489,8 +519,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187384 170.3    4823098 257.6  4823098 257.6
-Vcells 5958634  45.5   18742341 143.0 61159414 466.7
+Ncells 3159100 168.8    5709258 305.0  5709258 305.0
+Vcells 5862952  44.8   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -501,8 +531,8 @@ Vcells 5958634  45.5   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187377 170.3    4823098 257.6  4823098 257.6
-Vcells 6008716  45.9   18742341 143.0 61159414 466.7
+Ncells 3159090 168.8    5709258 305.0  5709258 305.0
+Vcells 5913029  45.2   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -514,53 +544,59 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.521270| 0.5369500| 0.5472350| 0.5387075| 0.5439645| 1.022012|
-|2  |colOrderStats(X, rows, cols) | 0.569113| 0.5874555| 0.5989791| 0.5887410| 0.6024675| 1.147248|
-|3  |colOrderStats(X[rows, cols]) | 0.596623| 0.6150235| 0.6202581| 0.6166250| 0.6241940| 0.707090|
+|   |expr                         |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colOrderStats_X_S            | 0.468832| 0.470952| 0.4723511| 0.4715670| 0.4726180| 0.509464|
+|2  |colOrderStats(X, rows, cols) | 0.510461| 0.511813| 0.5131895| 0.5126730| 0.5137085| 0.531828|
+|3  |colOrderStats(X[rows, cols]) | 0.533324| 0.534661| 0.5369369| 0.5352865| 0.5364225| 0.646107|
 
 
-|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |colOrderStats(X, rows, cols) | 1.091782| 1.094060| 1.094556| 1.092877| 1.107549| 1.1225387|
-|3  |colOrderStats(X[rows, cols]) | 1.144557| 1.145402| 1.133440| 1.144638| 1.147490| 0.6918608|
+|   |expr                         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |colOrderStats(X, rows, cols) | 1.088793| 1.086763| 1.086458| 1.087169| 1.086942| 1.043897|
+|3  |colOrderStats(X[rows, cols]) | 1.137559| 1.135277| 1.136733| 1.135123| 1.135002| 1.268209|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.534378| 0.5689590| 0.5788366| 0.5731660| 0.5879430| 0.649004|
-|2  |rowOrderStats(X, cols, rows) | 0.569600| 0.6066095| 0.6151464| 0.6086560| 0.6262245| 0.682606|
-|3  |rowOrderStats(X[cols, rows]) | 0.613618| 0.6514045| 0.6639659| 0.6580415| 0.6762935| 0.731628|
+|1  |rowOrderStats_X_S            | 0.491882| 0.4935045| 0.4950448| 0.4943935| 0.4958175| 0.520219|
+|2  |rowOrderStats(X, cols, rows) | 0.526540| 0.5287630| 0.5295081| 0.5293495| 0.5302955| 0.533636|
+|3  |rowOrderStats(X[cols, rows]) | 0.562691| 0.5647765| 0.5680307| 0.5658485| 0.5683605| 0.672219|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats(X, cols, rows) | 1.065912| 1.066174| 1.062729| 1.061919| 1.065111| 1.051775|
-|3  |rowOrderStats(X[cols, rows]) | 1.148284| 1.144906| 1.147069| 1.148082| 1.150270| 1.127309|
+|2  |rowOrderStats(X, cols, rows) | 1.070460| 1.071445| 1.069616| 1.070705| 1.069538| 1.025791|
+|3  |rowOrderStats(X[cols, rows]) | 1.143955| 1.144420| 1.147433| 1.144531| 1.146310| 1.292185|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on integer+1000x100 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,integer,1000x100,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,integer,1000x100,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+1000x100 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |     min|      lq|     mean|   median|       uq|      max|
-|:--|:-----------------|-------:|-------:|--------:|--------:|--------:|--------:|
-|1  |colOrderStats_X_S | 521.270| 536.950| 547.2350| 538.7075| 543.9645| 1022.012|
-|2  |rowOrderStats_X_S | 534.378| 568.959| 578.8366| 573.1660| 587.9430|  649.004|
+|   |expr              |     min|       lq|     mean|   median|       uq|     max|
+|:--|:-----------------|-------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colOrderStats_X_S | 468.832| 470.9520| 472.3511| 471.5670| 472.6180| 509.464|
+|2  |rowOrderStats_X_S | 491.882| 493.5045| 495.0448| 494.3935| 495.8175| 520.219|
 
 
-|   |expr              |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats_X_S | 1.025146| 1.059613| 1.057748| 1.063965| 1.080848| 0.6350258|
+|   |expr              |      min|       lq|     mean|   median|       uq|     max|
+|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|2  |rowOrderStats_X_S | 1.049165| 1.047887| 1.048044| 1.048406| 1.049087| 1.02111|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,integer,1000x100,benchmark.png)
 
@@ -615,8 +651,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on integer+
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187608 170.3    4823098 257.6  4823098 257.6
-Vcells 6049777  46.2   18742341 143.0 61159414 466.7
+Ncells 3159318 168.8    5709258 305.0  5709258 305.0
+Vcells 5954077  45.5   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -627,8 +663,8 @@ Vcells 6049777  46.2   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187592 170.3    4823098 257.6  4823098 257.6
-Vcells 6049944  46.2   18742341 143.0 61159414 466.7
+Ncells 3159299 168.8    5709258 305.0  5709258 305.0
+Vcells 5954239  45.5   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -642,51 +678,57 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.002472| 0.0025385| 0.0031299| 0.0025945| 0.0027950| 0.039632|
-|2  |colOrderStats(X, rows, cols) | 0.002732| 0.0028275| 0.0030080| 0.0028935| 0.0030745| 0.006783|
-|3  |colOrderStats(X[rows, cols]) | 0.003360| 0.0037170| 0.0041273| 0.0038610| 0.0039950| 0.014106|
+|1  |colOrderStats_X_S            | 0.001858| 0.0019260| 0.0021853| 0.0019720| 0.0020450| 0.018716|
+|2  |colOrderStats(X, rows, cols) | 0.002082| 0.0021705| 0.0023088| 0.0022235| 0.0023195| 0.005371|
+|3  |colOrderStats(X[rows, cols]) | 0.002534| 0.0028185| 0.0029899| 0.0029035| 0.0030220| 0.008190|
 
 
-|   |expr                         |      min|       lq|      mean|   median|       uq|       max|
-|:--|:----------------------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|2  |colOrderStats(X, rows, cols) | 1.105178| 1.113847| 0.9610472| 1.115244| 1.100000| 0.1711496|
-|3  |colOrderStats(X[rows, cols]) | 1.359223| 1.464250| 1.3186387| 1.488148| 1.429338| 0.3559245|
+|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |colOrderStats(X, rows, cols) | 1.120560| 1.126947| 1.056518| 1.127536| 1.134230| 0.2869737|
+|3  |colOrderStats(X[rows, cols]) | 1.363832| 1.463396| 1.368193| 1.472363| 1.477751| 0.4375935|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.002383| 0.0024655| 0.0026250| 0.0025295| 0.0027405| 0.005147|
-|2  |rowOrderStats(X, cols, rows) | 0.002620| 0.0027140| 0.0032162| 0.0027905| 0.0029600| 0.037974|
-|3  |rowOrderStats(X[cols, rows]) | 0.003194| 0.0035610| 0.0037542| 0.0036530| 0.0037975| 0.010609|
+|1  |rowOrderStats_X_S            | 0.001846| 0.0018910| 0.0020326| 0.0019495| 0.0020870| 0.004615|
+|2  |rowOrderStats(X, cols, rows) | 0.002075| 0.0021185| 0.0026252| 0.0021980| 0.0023625| 0.038320|
+|3  |rowOrderStats(X[cols, rows]) | 0.002401| 0.0026410| 0.0028597| 0.0027630| 0.0028915| 0.008576|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats(X, cols, rows) | 1.099455| 1.100791| 1.225215| 1.103182| 1.080095| 7.377890|
-|3  |rowOrderStats(X[cols, rows]) | 1.340327| 1.444332| 1.430164| 1.444159| 1.385696| 2.061201|
+|2  |rowOrderStats(X, cols, rows) | 1.124052| 1.120307| 1.291514| 1.127469| 1.132008| 8.303359|
+|3  |rowOrderStats(X[cols, rows]) | 1.300650| 1.396616| 1.406877| 1.417286| 1.385482| 1.858288|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on double+10x10 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,double,10x10,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,double,10x10,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+10x10 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |   min|     lq|    mean| median|     uq|    max|
-|:--|:-----------------|-----:|------:|-------:|------:|------:|------:|
-|2  |rowOrderStats_X_S | 2.383| 2.4655| 2.62500| 2.5295| 2.7405|  5.147|
-|1  |colOrderStats_X_S | 2.472| 2.5385| 3.12994| 2.5945| 2.7950| 39.632|
+|   |expr              |   min|    lq|    mean| median|    uq|    max|
+|:--|:-----------------|-----:|-----:|-------:|------:|-----:|------:|
+|2  |rowOrderStats_X_S | 1.846| 1.891| 2.03263| 1.9495| 2.087|  4.615|
+|1  |colOrderStats_X_S | 1.858| 1.926| 2.18532| 1.9720| 2.045| 18.716|
 
 
-|   |expr              |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colOrderStats_X_S | 1.037348| 1.029609| 1.192358| 1.025697| 1.019887| 7.700019|
+|   |expr              |      min|       lq|     mean|   median|        uq|      max|
+|:--|:-----------------|--------:|--------:|--------:|--------:|---------:|--------:|
+|2  |rowOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.000000|
+|1  |colOrderStats_X_S | 1.006501| 1.018509| 1.075119| 1.011541| 0.9798754| 4.055471|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,double,10x10,benchmark.png)
 
@@ -700,8 +742,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187807 170.3    4823098 257.6  4823098 257.6
-Vcells 6055721  46.3   18742341 143.0 61159414 466.7
+Ncells 3159520 168.8    5709258 305.0  5709258 305.0
+Vcells 5960022  45.5   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -712,8 +754,8 @@ Vcells 6055721  46.3   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3187800 170.3    4823098 257.6  4823098 257.6
-Vcells 6065803  46.3   18742341 143.0 61159414 466.7
+Ncells 3159510 168.8    5709258 305.0  5709258 305.0
+Vcells 5970099  45.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -725,53 +767,59 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.091656| 0.0948420| 0.0971813| 0.0972585| 0.0977010| 0.114296|
-|2  |colOrderStats(X, rows, cols) | 0.096959| 0.1004175| 0.1032447| 0.1030175| 0.1035155| 0.136041|
-|3  |colOrderStats(X[rows, cols]) | 0.110548| 0.1147200| 0.1176613| 0.1175990| 0.1181050| 0.178576|
+|   |expr                         |      min|        lq|      mean|    median|       uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colOrderStats_X_S            | 0.077925| 0.0785155| 0.0787999| 0.0787215| 0.078998| 0.082369|
+|2  |colOrderStats(X, rows, cols) | 0.082524| 0.0831375| 0.0836289| 0.0833135| 0.083621| 0.098135|
+|3  |colOrderStats(X[rows, cols]) | 0.094363| 0.0947905| 0.0957399| 0.0949730| 0.095258| 0.152458|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colOrderStats(X, rows, cols) | 1.057858| 1.058787| 1.062392| 1.059213| 1.059513| 1.190252|
-|3  |colOrderStats(X[rows, cols]) | 1.206119| 1.209591| 1.210740| 1.209138| 1.208841| 1.562399|
+|2  |colOrderStats(X, rows, cols) | 1.059018| 1.058867| 1.061282| 1.058332| 1.058520| 1.191407|
+|3  |colOrderStats(X[rows, cols]) | 1.210946| 1.207284| 1.214975| 1.206443| 1.205828| 1.850915|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                         |      min|        lq|      mean|   median|        uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.094223| 0.0979145| 0.1022150| 0.098659| 0.1018525| 0.144317|
-|2  |rowOrderStats(X, cols, rows) | 0.099465| 0.1025970| 0.1078506| 0.103393| 0.1066655| 0.176399|
-|3  |rowOrderStats(X[cols, rows]) | 0.104521| 0.1078990| 0.1149344| 0.109548| 0.1155625| 0.162952|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowOrderStats_X_S            | 0.078604| 0.0792060| 0.0794728| 0.0793895| 0.0795815| 0.084939|
+|2  |rowOrderStats(X, cols, rows) | 0.082436| 0.0829105| 0.0834196| 0.0832010| 0.0834545| 0.091404|
+|3  |rowOrderStats(X[cols, rows]) | 0.086782| 0.0872640| 0.0881903| 0.0875140| 0.0877785| 0.126035|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats(X, cols, rows) | 1.055634| 1.047822| 1.055135| 1.047983| 1.047255| 1.222302|
-|3  |rowOrderStats(X[cols, rows]) | 1.109294| 1.101972| 1.124437| 1.110370| 1.134606| 1.129126|
+|2  |rowOrderStats(X, cols, rows) | 1.048751| 1.046770| 1.049662| 1.048010| 1.048667| 1.076113|
+|3  |rowOrderStats(X[cols, rows]) | 1.104040| 1.101735| 1.109690| 1.102337| 1.103001| 1.483830|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on double+100x100 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,double,100x100,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,double,100x100,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+100x100 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |    min|      lq|      mean|  median|       uq|     max|
-|:--|:-----------------|------:|-------:|---------:|-------:|--------:|-------:|
-|1  |colOrderStats_X_S | 91.656| 94.8420|  97.18134| 97.2585|  97.7010| 114.296|
-|2  |rowOrderStats_X_S | 94.223| 97.9145| 102.21503| 98.6590| 101.8525| 144.317|
+|   |expr              |    min|      lq|     mean|  median|      uq|    max|
+|:--|:-----------------|------:|-------:|--------:|-------:|-------:|------:|
+|1  |colOrderStats_X_S | 77.925| 78.5155| 78.79991| 78.7215| 78.9980| 82.369|
+|2  |rowOrderStats_X_S | 78.604| 79.2060| 79.47285| 79.3895| 79.5815| 84.939|
 
 
-|   |expr              |      min|       lq|     mean| median|       uq|     max|
-|:--|:-----------------|--------:|--------:|--------:|------:|--------:|-------:|
-|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.0000| 1.000000| 1.00000|
-|2  |rowOrderStats_X_S | 1.028007| 1.032396| 1.051797| 1.0144| 1.042492| 1.26266|
+|   |expr              |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-----------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |rowOrderStats_X_S | 1.008714| 1.008794| 1.00854| 1.008486| 1.007386| 1.031201|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,double,100x100,benchmark.png)
 
@@ -785,8 +833,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188017 170.3    4823098 257.6  4823098 257.6
-Vcells 6057234  46.3   18742341 143.0 61159414 466.7
+Ncells 3159729 168.8    5709258 305.0  5709258 305.0
+Vcells 5961532  45.5   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -797,8 +845,8 @@ Vcells 6057234  46.3   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188010 170.3    4823098 257.6  4823098 257.6
-Vcells 6067316  46.3   18742341 143.0 61159414 466.7
+Ncells 3159719 168.8    5709258 305.0  5709258 305.0
+Vcells 5971609  45.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -810,53 +858,59 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|        lq|      mean|   median|       uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|--------:|--------:|--------:|
-|1  |colOrderStats_X_S            | 0.101212| 0.1023030| 0.1038127| 0.102857| 0.105429| 0.114598|
-|2  |colOrderStats(X, rows, cols) | 0.107479| 0.1083625| 0.1104128| 0.108981| 0.109561| 0.166487|
-|3  |colOrderStats(X[rows, cols]) | 0.120878| 0.1217930| 0.1237655| 0.122402| 0.123630| 0.139860|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colOrderStats_X_S            | 0.072105| 0.0727140| 0.0733995| 0.0729070| 0.0732475| 0.089554|
+|2  |colOrderStats(X, rows, cols) | 0.077293| 0.0777605| 0.0786936| 0.0779940| 0.0782940| 0.138389|
+|3  |colOrderStats(X[rows, cols]) | 0.088435| 0.0889675| 0.0895629| 0.0891695| 0.0894280| 0.103972|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colOrderStats(X, rows, cols) | 1.061919| 1.059231| 1.063577| 1.059539| 1.039192| 1.452792|
-|3  |colOrderStats(X[rows, cols]) | 1.194305| 1.190513| 1.192200| 1.190021| 1.172637| 1.220440|
+|2  |colOrderStats(X, rows, cols) | 1.071951| 1.069402| 1.072127| 1.069774| 1.068896| 1.545313|
+|3  |colOrderStats(X[rows, cols]) | 1.226475| 1.223526| 1.220212| 1.223058| 1.220902| 1.160998|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                         |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.103465| 0.1045695| 0.1067949| 0.1052685| 0.1075580| 0.146706|
-|2  |rowOrderStats(X, cols, rows) | 0.108019| 0.1092070| 0.1105006| 0.1098445| 0.1114845| 0.122174|
-|3  |rowOrderStats(X[cols, rows]) | 0.114877| 0.1159190| 0.1180828| 0.1165165| 0.1176060| 0.139712|
+|1  |rowOrderStats_X_S            | 0.074353| 0.0748150| 0.0756492| 0.0751230| 0.0754320| 0.114917|
+|2  |rowOrderStats(X, cols, rows) | 0.078350| 0.0789755| 0.0794441| 0.0792230| 0.0795345| 0.088957|
+|3  |rowOrderStats(X[cols, rows]) | 0.083684| 0.0844845| 0.0851351| 0.0848625| 0.0852920| 0.092688|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats(X, cols, rows) | 1.044015| 1.044348| 1.034699| 1.043470| 1.036506| 0.8327812|
-|3  |rowOrderStats(X[cols, rows]) | 1.110298| 1.108535| 1.105696| 1.106851| 1.093419| 0.9523264|
+|2  |rowOrderStats(X, cols, rows) | 1.053757| 1.055611| 1.050165| 1.054577| 1.054387| 0.7740978|
+|3  |rowOrderStats(X[cols, rows]) | 1.125496| 1.129245| 1.125394| 1.129647| 1.130714| 0.8065647|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on double+1000x10 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,double,1000x10,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,double,1000x10,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1000x10 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |     min|       lq|     mean|   median|      uq|     max|
-|:--|:-----------------|-------:|--------:|--------:|--------:|-------:|-------:|
-|1  |colOrderStats_X_S | 101.212| 102.3030| 103.8127| 102.8570| 105.429| 114.598|
-|2  |rowOrderStats_X_S | 103.465| 104.5695| 106.7949| 105.2685| 107.558| 146.706|
+|   |expr              |    min|     lq|     mean| median|      uq|     max|
+|:--|:-----------------|------:|------:|--------:|------:|-------:|-------:|
+|1  |colOrderStats_X_S | 72.105| 72.714| 73.39946| 72.907| 73.2475|  89.554|
+|2  |rowOrderStats_X_S | 74.353| 74.815| 75.64915| 75.123| 75.4320| 114.917|
 
 
-|   |expr              |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colOrderStats_X_S | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats_X_S | 1.02226| 1.022155| 1.028727| 1.023445| 1.020194| 1.280179|
+|   |expr              |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-----------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |rowOrderStats_X_S | 1.031177| 1.028894| 1.03065| 1.030395| 1.029824| 1.283215|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,double,1000x10,benchmark.png)
 
@@ -870,8 +924,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188223 170.3    4823098 257.6  4823098 257.6
-Vcells 6057371  46.3   18742341 143.0 61159414 466.7
+Ncells 3159935 168.8    5709258 305.0  5709258 305.0
+Vcells 5961669  45.5   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -882,8 +936,8 @@ Vcells 6057371  46.3   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188216 170.3    4823098 257.6  4823098 257.6
-Vcells 6067453  46.3   18742341 143.0 61159414 466.7
+Ncells 3159925 168.8    5709258 305.0  5709258 305.0
+Vcells 5971746  45.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -895,53 +949,59 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.077997| 0.0802950| 0.0829033| 0.0819575| 0.0837835| 0.117310|
-|2  |colOrderStats(X, rows, cols) | 0.083887| 0.0871065| 0.0893677| 0.0881545| 0.0908520| 0.111286|
-|3  |colOrderStats(X[rows, cols]) | 0.089497| 0.0921665| 0.0942758| 0.0930690| 0.0955115| 0.112783|
+|   |expr                         |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colOrderStats_X_S            | 0.066852| 0.067833| 0.0685552| 0.0683925| 0.0691210| 0.073122|
+|2  |colOrderStats(X, rows, cols) | 0.072981| 0.074263| 0.0750012| 0.0747020| 0.0751530| 0.100147|
+|3  |colOrderStats(X[rows, cols]) | 0.077055| 0.077892| 0.0785175| 0.0782685| 0.0788555| 0.084143|
 
 
-|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |colOrderStats(X, rows, cols) | 1.075516| 1.084831| 1.077975| 1.075612| 1.084366| 0.9486489|
-|3  |colOrderStats(X[rows, cols]) | 1.147442| 1.147849| 1.137178| 1.135576| 1.139980| 0.9614099|
+|   |expr                         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |colOrderStats(X, rows, cols) | 1.091680| 1.094792| 1.094025| 1.092254| 1.087267| 1.369588|
+|3  |colOrderStats(X[rows, cols]) | 1.152621| 1.148291| 1.145317| 1.144402| 1.140833| 1.150721|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                         |      min|        lq|      mean|    median|       uq|     max|
-|:--|:----------------------------|--------:|---------:|---------:|---------:|--------:|-------:|
-|1  |rowOrderStats_X_S            | 0.084154| 0.0854270| 0.0869535| 0.0864070| 0.087227| 0.12013|
-|2  |rowOrderStats(X, cols, rows) | 0.091206| 0.0926560| 0.0936184| 0.0931115| 0.093583| 0.10688|
-|3  |rowOrderStats(X[cols, rows]) | 0.095375| 0.0963435| 0.0975709| 0.0970820| 0.097501| 0.11662|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowOrderStats_X_S            | 0.067635| 0.0685505| 0.0697352| 0.0692105| 0.0698205| 0.109806|
+|2  |rowOrderStats(X, cols, rows) | 0.072822| 0.0740610| 0.0746043| 0.0746665| 0.0749840| 0.077564|
+|3  |rowOrderStats(X[cols, rows]) | 0.075961| 0.0768790| 0.0780130| 0.0774315| 0.0779910| 0.104113|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats(X, cols, rows) | 1.083799| 1.084622| 1.076648| 1.077592| 1.072867| 0.8897028|
-|3  |rowOrderStats(X[cols, rows]) | 1.133339| 1.127787| 1.122104| 1.123543| 1.117785| 0.9707817|
+|2  |rowOrderStats(X, cols, rows) | 1.076691| 1.080386| 1.069824| 1.078832| 1.073954| 0.7063731|
+|3  |rowOrderStats(X[cols, rows]) | 1.123102| 1.121494| 1.118705| 1.118783| 1.117021| 0.9481540|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on double+10x1000 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,double,10x1000,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,double,10x1000,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+10x1000 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |    min|     lq|     mean|  median|      uq|    max|
-|:--|:-----------------|------:|------:|--------:|-------:|-------:|------:|
-|1  |colOrderStats_X_S | 77.997| 80.295| 82.90328| 81.9575| 83.7835| 117.31|
-|2  |rowOrderStats_X_S | 84.154| 85.427| 86.95352| 86.4070| 87.2270| 120.13|
+|   |expr              |    min|      lq|     mean|  median|      uq|     max|
+|:--|:-----------------|------:|-------:|--------:|-------:|-------:|-------:|
+|1  |colOrderStats_X_S | 66.852| 67.8330| 68.55525| 68.3925| 69.1210|  73.122|
+|2  |rowOrderStats_X_S | 67.635| 68.5505| 69.73516| 69.2105| 69.8205| 109.806|
 
 
-|   |expr              |      min|       lq|     mean|  median|     uq|      max|
-|:--|:-----------------|--------:|--------:|--------:|-------:|------:|--------:|
-|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.00000| 1.0000| 1.000000|
-|2  |rowOrderStats_X_S | 1.078939| 1.063914| 1.048855| 1.05429| 1.0411| 1.024039|
+|   |expr              |      min|       lq|     mean|  median|      uq|      max|
+|:--|:-----------------|--------:|--------:|--------:|-------:|-------:|--------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.00000| 1.00000| 1.000000|
+|2  |rowOrderStats_X_S | 1.011712| 1.010577| 1.017211| 1.01196| 1.01012| 1.501682|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,double,10x1000,benchmark.png)
 
@@ -955,8 +1015,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188422 170.3    4823098 257.6  4823098 257.6
-Vcells 6102942  46.6   18742341 143.0 61159414 466.7
+Ncells 3160134 168.8    5709258 305.0  5709258 305.0
+Vcells 6007240  45.9   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -967,8 +1027,8 @@ Vcells 6102942  46.6   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188415 170.3    4823098 257.6  4823098 257.6
-Vcells 6203024  47.4   18742341 143.0 61159414 466.7
+Ncells 3160124 168.8    5709258 305.0  5709258 305.0
+Vcells 6107317  46.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -980,53 +1040,59 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|       lq|      mean|   median|        uq|      max|
-|:--|:----------------------------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.933922| 0.961594| 0.9697017| 0.964558| 0.9745155| 1.013605|
-|2  |colOrderStats(X, rows, cols) | 0.986694| 1.013216| 1.0220802| 1.015276| 1.0276975| 1.163115|
-|3  |colOrderStats(X[rows, cols]) | 1.068690| 1.144326| 1.1666404| 1.149347| 1.1583135| 2.248520|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colOrderStats_X_S            | 0.770434| 0.7737435| 0.7862686| 0.7747015| 0.7772540| 1.049748|
+|2  |colOrderStats(X, rows, cols) | 0.813697| 0.8165185| 0.8245568| 0.8181240| 0.8207455| 1.011181|
+|3  |colOrderStats(X[rows, cols]) | 0.920819| 0.9243660| 0.9314293| 0.9267720| 0.9303025| 1.184210|
 
 
-|   |expr                         |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colOrderStats(X, rows, cols) | 1.056506| 1.053683| 1.054015| 1.052582| 1.054573| 1.147503|
-|3  |colOrderStats(X[rows, cols]) | 1.144303| 1.190030| 1.203092| 1.191580| 1.188605| 2.218339|
+|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |colOrderStats(X, rows, cols) | 1.056154| 1.055283| 1.048696| 1.056051| 1.055955| 0.9632607|
+|3  |colOrderStats(X[rows, cols]) | 1.195195| 1.194667| 1.184620| 1.196296| 1.196909| 1.1280898|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                         |      min|       lq|      mean|   median|        uq|      max|
-|:--|:----------------------------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |rowOrderStats_X_S            | 0.941419| 0.968243| 0.9772143| 0.970873| 0.9849065| 1.034330|
-|2  |rowOrderStats(X, cols, rows) | 1.000300| 1.031914| 1.0356759| 1.034757| 1.0425515| 1.094088|
-|3  |rowOrderStats(X[cols, rows]) | 1.025258| 1.055850| 1.0621331| 1.059279| 1.0667230| 1.181101|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowOrderStats_X_S            | 0.778297| 0.7809520| 0.7886945| 0.7828105| 0.7874945| 0.930093|
+|2  |rowOrderStats(X, cols, rows) | 0.830279| 0.8324975| 0.8447693| 0.8343380| 0.8397160| 1.433900|
+|3  |rowOrderStats(X[cols, rows]) | 0.848244| 0.8535030| 0.8672251| 0.8564900| 0.8610175| 1.026660|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats(X, cols, rows) | 1.062545| 1.065759| 1.059825| 1.065801| 1.058528| 1.057775|
-|3  |rowOrderStats(X[cols, rows]) | 1.089056| 1.090480| 1.086899| 1.091058| 1.083070| 1.141900|
+|2  |rowOrderStats(X, cols, rows) | 1.066789| 1.066003| 1.071098| 1.065824| 1.066313| 1.541674|
+|3  |rowOrderStats(X[cols, rows]) | 1.089872| 1.092901| 1.099570| 1.094122| 1.093363| 1.103825|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on double+100x1000 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,double,100x1000,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,double,100x1000,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+100x1000 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |     min|      lq|     mean|  median|       uq|      max|
-|:--|:-----------------|-------:|-------:|--------:|-------:|--------:|--------:|
-|1  |colOrderStats_X_S | 933.922| 961.594| 969.7017| 964.558| 974.5155| 1013.605|
-|2  |rowOrderStats_X_S | 941.419| 968.243| 977.2143| 970.873| 984.9065| 1034.330|
+|   |expr              |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S | 770.434| 773.7435| 786.2686| 774.7015| 777.2540| 1049.748|
+|2  |rowOrderStats_X_S | 778.297| 780.9520| 788.6945| 782.8105| 787.4945|  930.093|
 
 
-|   |expr              |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats_X_S | 1.008027| 1.006915| 1.007747| 1.006547| 1.010663| 1.020447|
+|   |expr              |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowOrderStats_X_S | 1.010206| 1.009316| 1.003085| 1.010467| 1.013175| 0.8860155|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,double,100x1000,benchmark.png)
 
@@ -1040,8 +1106,8 @@ _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1
 > X_S <- X[rows, cols]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188634 170.3    4823098 257.6  4823098 257.6
-Vcells 6103085  46.6   18742341 143.0 61159414 466.7
+Ncells 3160350 168.8    5709258 305.0  5709258 305.0
+Vcells 6007387  45.9   22267496 169.9 56666022 432.4
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats_X_S = colOrderStats(X_S, which = which, na.rm = FALSE), 
@@ -1052,8 +1118,8 @@ Vcells 6103085  46.6   18742341 143.0 61159414 466.7
 > X_S <- t(X_S)
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3188627 170.3    4823098 257.6  4823098 257.6
-Vcells 6203167  47.4   18742341 143.0 61159414 466.7
+Ncells 3160340 168.8    5709258 305.0  5709258 305.0
+Vcells 6107464  46.6   22267496 169.9 56666022 432.4
 > rowStats <- microbenchmark(rowOrderStats_X_S = rowOrderStats(X_S, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X, cols, rows)` = rowOrderStats(X, rows = cols, cols = rows, which = which, na.rm = FALSE), 
 +     `rowOrderStats(X[cols, rows])` = rowOrderStats(X[cols, rows], which = which, na.rm = FALSE), 
@@ -1065,53 +1131,59 @@ _Table: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and 
 
 
 
-|   |expr                         |      min|       lq|      mean|    median|        uq|      max|
-|:--|:----------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colOrderStats_X_S            | 0.858156| 0.885657| 0.9051171| 0.8991475| 0.9140685| 1.305978|
-|2  |colOrderStats(X, rows, cols) | 0.909937| 0.935122| 0.9471918| 0.9381565| 0.9580215| 1.018627|
-|3  |colOrderStats(X[rows, cols]) | 0.922084| 0.971954| 0.9878842| 0.9820620| 1.0016875| 1.080420|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colOrderStats_X_S            | 0.758792| 0.7602540| 0.7652907| 0.7610550| 0.7629300| 0.877707|
+|2  |colOrderStats(X, rows, cols) | 0.799374| 0.8007675| 0.8056904| 0.8018910| 0.8032150| 0.921177|
+|3  |colOrderStats(X[rows, cols]) | 0.828195| 0.8329110| 0.8397628| 0.8339365| 0.8365295| 1.022333|
 
 
-|   |expr                         |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |colOrderStats(X, rows, cols) | 1.060340| 1.055851| 1.046485| 1.043384| 1.048085| 0.7799726|
-|3  |colOrderStats(X[rows, cols]) | 1.074495| 1.097438| 1.091444| 1.092215| 1.095856| 0.8272881|
+|   |expr                         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |colOrderStats(X, rows, cols) | 1.053482| 1.053289| 1.052790| 1.053657| 1.052803| 1.049527|
+|3  |colOrderStats(X[rows, cols]) | 1.091465| 1.095569| 1.097312| 1.095764| 1.096469| 1.164777|
+
 _Table: Benchmarking of rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                         |      min|       lq|      mean|    median|       uq|      max|
-|:--|:----------------------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |rowOrderStats_X_S            | 0.863174| 0.911373| 0.9156129| 0.9129625| 0.916752| 0.956174|
-|2  |rowOrderStats(X, cols, rows) | 0.919449| 0.967299| 0.9719380| 0.9689490| 0.980113| 1.026218|
-|3  |rowOrderStats(X[cols, rows]) | 0.951827| 1.004380| 1.0141589| 1.0087380| 1.022663| 1.124685|
+|   |expr                         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowOrderStats_X_S            | 0.781644| 0.7833675| 0.7925041| 0.7850245| 0.7877940| 0.915818|
+|2  |rowOrderStats(X, cols, rows) | 0.826801| 0.8288840| 0.8411113| 0.8307185| 0.8351465| 1.166112|
+|3  |rowOrderStats(X[cols, rows]) | 0.859268| 0.8636510| 0.8827061| 0.8655500| 0.8711405| 1.611106|
 
 
 |   |expr                         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowOrderStats_X_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowOrderStats(X, cols, rows) | 1.065195| 1.061365| 1.061516| 1.061324| 1.069115| 1.073254|
-|3  |rowOrderStats(X[cols, rows]) | 1.102706| 1.102051| 1.107628| 1.104906| 1.115528| 1.176235|
+|2  |rowOrderStats(X, cols, rows) | 1.057772| 1.058104| 1.061334| 1.058207| 1.060108| 1.273301|
+|3  |rowOrderStats(X[cols, rows]) | 1.099309| 1.102485| 1.113819| 1.102577| 1.105797| 1.759199|
+
 _Figure: Benchmarking of colOrderStats_X_S(), colOrderStats(X, rows, cols)() and colOrderStats(X[rows, cols])() on double+1000x100 data  as well as rowOrderStats_X_S(), rowOrderStats(X, cols, rows)() and rowOrderStats(X[cols, rows])() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
+
 ![](figures/colOrderStats_X_S,double,1000x100,benchmark.png)
+
 ![](figures/rowOrderStats_X_S,double,1000x100,benchmark.png)
 _Table: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1000x100 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr              |     min|      lq|     mean|   median|       uq|      max|
-|:--|:-----------------|-------:|-------:|--------:|--------:|--------:|--------:|
-|1  |colOrderStats_X_S | 858.156| 885.657| 905.1171| 899.1475| 914.0685| 1305.978|
-|2  |rowOrderStats_X_S | 863.174| 911.373| 915.6129| 912.9625| 916.7520|  956.174|
+|   |expr              |     min|       lq|     mean|   median|      uq|     max|
+|:--|:-----------------|-------:|--------:|--------:|--------:|-------:|-------:|
+|1  |colOrderStats_X_S | 758.792| 760.2540| 765.2907| 761.0550| 762.930| 877.707|
+|2  |rowOrderStats_X_S | 781.644| 783.3675| 792.5041| 785.0245| 787.794| 915.818|
 
 
-|   |expr              |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowOrderStats_X_S | 1.005847| 1.029036| 1.011596| 1.015365| 1.002936| 0.7321517|
+|   |expr              |      min|       lq|    mean|   median|      uq|      max|
+|:--|:-----------------|--------:|--------:|-------:|--------:|-------:|--------:|
+|1  |colOrderStats_X_S | 1.000000| 1.000000| 1.00000| 1.000000| 1.00000| 1.000000|
+|2  |rowOrderStats_X_S | 1.030116| 1.030402| 1.03556| 1.031495| 1.03259| 1.043421|
+
 _Figure: Benchmarking of colOrderStats_X_S() and rowOrderStats_X_S() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
+
 
 ![](figures/colOrderStats_X_S_vs_rowOrderStats_X_S,double,1000x100,benchmark.png)
 
@@ -1139,42 +1211,42 @@ locale:
 [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] grid      stats     graphics  grDevices utils     datasets  methods  
-[8] base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
- [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
- [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
-[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
-[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
+[1] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[4] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[7] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
  [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
- [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
- [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
-[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
-[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
-[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
-[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
-[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
-[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
-[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
-[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
-[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
-[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
-[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
-[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
-[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
-[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
-[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
-[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
-[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
-[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
-[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
-[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
+ [4] network_1.15         assertthat_0.2.1     highr_0.8           
+ [7] stats4_3.6.1         blob_1.2.0           robustbase_0.93-5   
+[10] pillar_1.4.2         RSQLite_2.1.2        backports_1.1.4     
+[13] lattice_0.20-38      glue_1.3.1           digest_0.6.20       
+[16] colorspace_1.4-1     sandwich_2.5-1       Matrix_1.2-17       
+[19] XML_3.98-1.20        lpSolve_5.6.13.3     pkgconfig_2.0.2     
+[22] genefilter_1.66.0    purrr_0.3.2          ergm_3.10.4         
+[25] xtable_1.8-4         mvtnorm_1.0-11       scales_1.0.0        
+[28] tibble_2.1.3         annotate_1.62.0      IRanges_2.18.2      
+[31] TH.data_1.0-10       withr_2.1.2          BiocGenerics_0.30.0 
+[34] lazyeval_0.2.2       mime_0.7             survival_2.44-1.1   
+[37] magrittr_1.5         crayon_1.3.4         statnet.common_4.3.0
+[40] memoise_1.1.0        laeken_0.5.0         R.cache_0.13.0      
+[43] MASS_7.3-51.4        R.rsp_0.43.1         tools_3.6.1         
+[46] multcomp_1.4-10      S4Vectors_0.22.1     trust_0.1-7         
+[49] munsell_0.5.0        AnnotationDbi_1.46.1 compiler_3.6.1      
+[52] rlang_0.4.0          grid_3.6.1           RCurl_1.95-4.12     
+[55] cwhmisc_6.6          rappdirs_0.3.1       labeling_0.3        
+[58] bitops_1.0-6         base64enc_0.1-3      boot_1.3-23         
+[61] gtable_0.3.0         codetools_0.2-16     DBI_1.0.0           
+[64] markdown_1.1         R6_2.4.0             zoo_1.8-6           
+[67] dplyr_0.8.3          bit_1.1-14           zeallot_0.1.0       
+[70] parallel_3.6.1       Rcpp_1.0.2           vctrs_0.2.0         
+[73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
+[76] coda_0.19-3         
 ```
-Total processing time was 25.74 secs.
+Total processing time was 24.72 secs.
 
 
 ### Reproducibility
@@ -1183,15 +1255,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('colRowOrderStats_subset')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 15:10:12 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 20:46:42 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

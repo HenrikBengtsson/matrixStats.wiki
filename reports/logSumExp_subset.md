@@ -53,8 +53,8 @@ This report benchmark the performance of logSumExp() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3072714 164.2    5723390 305.7  5723390 305.7
-Vcells 6499121  49.6   21916825 167.3 48893834 373.1
+Ncells 3235393 172.8    5709258 305.0  5709258 305.0
+Vcells 7700159  58.8   24515964 187.1 57084605 435.6
 > stats <- microbenchmark(logSumExp_x_S = logSumExp(x_S), `logSumExp(x, idxs)` = logSumExp(x, idxs = idxs), 
 +     `logSumExp(x[idxs])` = logSumExp(x[idxs]), unit = "ms")
 ```
@@ -63,20 +63,22 @@ _Table: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[id
 
 
 
-|   |expr               |      min|        lq|      mean|    median|        uq|      max|
-|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |logSumExp_x_S      | 0.009690| 0.0097715| 0.0098270| 0.0098035| 0.0098450| 0.010803|
-|2  |logSumExp(x, idxs) | 0.011106| 0.0111630| 0.0112624| 0.0112010| 0.0112545| 0.013831|
-|3  |logSumExp(x[idxs]) | 0.011315| 0.0114995| 0.0126372| 0.0116040| 0.0118170| 0.106471|
+|   |expr               |      min|        lq|      mean|   median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |logSumExp_x_S      | 0.009721| 0.0097745| 0.0098346| 0.009805| 0.0098435| 0.010916|
+|2  |logSumExp(x, idxs) | 0.011089| 0.0111535| 0.0112625| 0.011206| 0.0112705| 0.013398|
+|3  |logSumExp(x[idxs]) | 0.011264| 0.0114130| 0.0117122| 0.011497| 0.0116260| 0.030902|
 
 
 |   |expr               |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |logSumExp_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |logSumExp(x, idxs) | 1.146130| 1.142404| 1.146060| 1.142551| 1.143169| 1.280293|
-|3  |logSumExp(x[idxs]) | 1.167699| 1.176841| 1.285962| 1.183659| 1.200305| 9.855688|
+|2  |logSumExp(x, idxs) | 1.140726| 1.141081| 1.145191| 1.142886| 1.144969| 1.227373|
+|3  |logSumExp(x[idxs]) | 1.158729| 1.167630| 1.190924| 1.172565| 1.181084| 2.830890|
+
 _Figure: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[idxs])() on n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/logSumExp_x_S,n = 1000,benchmark.png)
+
+![](figures/logSumExp_x_S,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -86,8 +88,8 @@ _Figure: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[i
 > x_S <- x[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3069098 164.0    5723390 305.7  5723390 305.7
-Vcells 6164465  47.1   21916825 167.3 48893834 373.1
+Ncells 3231078 172.6    5709258 305.0  5709258 305.0
+Vcells 7362957  56.2   24515964 187.1 57084605 435.6
 > stats <- microbenchmark(logSumExp_x_S = logSumExp(x_S), `logSumExp(x, idxs)` = logSumExp(x, idxs = idxs), 
 +     `logSumExp(x[idxs])` = logSumExp(x[idxs]), unit = "ms")
 ```
@@ -96,20 +98,22 @@ _Table: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[id
 
 
 
-|   |expr               |      min|       lq|      mean|    median|        uq|      max|
-|:--|:------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |logSumExp_x_S      | 0.090661| 0.091253| 0.0914505| 0.0913460| 0.0914705| 0.095640|
-|3  |logSumExp(x[idxs]) | 0.104380| 0.105105| 0.1059066| 0.1054205| 0.1057670| 0.140104|
-|2  |logSumExp(x, idxs) | 0.109428| 0.109620| 0.1099671| 0.1097570| 0.1100910| 0.118293|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |logSumExp_x_S      | 0.090920| 0.0915330| 0.0957147| 0.0961145| 0.0973700| 0.137761|
+|3  |logSumExp(x[idxs]) | 0.104686| 0.1057815| 0.1111546| 0.1101890| 0.1124380| 0.204400|
+|2  |logSumExp(x, idxs) | 0.109608| 0.1103155| 0.1150915| 0.1157390| 0.1178045| 0.130953|
 
 
-|   |expr               |      min|       lq|     mean|   median|       uq|      max|
-|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |logSumExp_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |logSumExp(x[idxs]) | 1.151322| 1.151798| 1.158076| 1.154079| 1.156296| 1.464910|
-|2  |logSumExp(x, idxs) | 1.207002| 1.201276| 1.202477| 1.201552| 1.203568| 1.236857|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |logSumExp_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |logSumExp(x[idxs]) | 1.151408| 1.155665| 1.161312| 1.146435| 1.154750| 1.4837291|
+|2  |logSumExp(x, idxs) | 1.205543| 1.205199| 1.202444| 1.204178| 1.209864| 0.9505811|
+
 _Figure: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[idxs])() on n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/logSumExp_x_S,n = 10000,benchmark.png)
+
+![](figures/logSumExp_x_S,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -119,8 +123,8 @@ _Figure: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[i
 > x_S <- x[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3069170 164.0    5723390 305.7  5723390 305.7
-Vcells 6259525  47.8   21916825 167.3 48893834 373.1
+Ncells 3231150 172.6    5709258 305.0  5709258 305.0
+Vcells 7458017  57.0   24515964 187.1 57084605 435.6
 > stats <- microbenchmark(logSumExp_x_S = logSumExp(x_S), `logSumExp(x, idxs)` = logSumExp(x, idxs = idxs), 
 +     `logSumExp(x[idxs])` = logSumExp(x[idxs]), unit = "ms")
 ```
@@ -129,20 +133,22 @@ _Table: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[id
 
 
 
-|   |expr               |      min|       lq|     mean|   median|       uq|      max|
-|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |logSumExp_x_S      | 0.904454| 1.020252| 1.108898| 1.125174| 1.181969| 1.635498|
-|3  |logSumExp(x[idxs]) | 1.179943| 1.248523| 1.473250| 1.449119| 1.633279| 2.089095|
-|2  |logSumExp(x, idxs) | 1.413118| 1.625333| 1.970909| 1.832358| 2.064481| 4.970493|
+|   |expr               |      min|       lq|      mean|    median|       uq|      max|
+|:--|:------------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |logSumExp_x_S      | 0.906506| 0.982352| 0.9884256| 0.9853045| 1.011005| 1.054412|
+|3  |logSumExp(x[idxs]) | 1.089883| 1.188050| 1.2548275| 1.2257790| 1.323451| 1.376242|
+|2  |logSumExp(x, idxs) | 1.418100| 1.512825| 1.5407543| 1.5400650| 1.581674| 1.641496|
 
 
 |   |expr               |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |logSumExp_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |logSumExp(x[idxs]) | 1.304591| 1.223740| 1.328572| 1.287906| 1.381828| 1.277345|
-|2  |logSumExp(x, idxs) | 1.562399| 1.593071| 1.777359| 1.628510| 1.746644| 3.039131|
+|3  |logSumExp(x[idxs]) | 1.202290| 1.209393| 1.269521| 1.244061| 1.309046| 1.305222|
+|2  |logSumExp(x, idxs) | 1.564358| 1.540004| 1.558796| 1.563035| 1.564458| 1.556788|
+
 _Figure: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[idxs])() on n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/logSumExp_x_S,n = 100000,benchmark.png)
+
+![](figures/logSumExp_x_S,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -151,9 +157,9 @@ _Figure: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[i
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3069242  164    5723390 305.7  5723390 305.7
-Vcells 7204573   55   21916825 167.3 48893834 373.1
+          used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 3231222 172.6    5709258 305.0  5709258 305.0
+Vcells 8403066  64.2   24515964 187.1 57084605 435.6
 > stats <- microbenchmark(logSumExp_x_S = logSumExp(x_S), `logSumExp(x, idxs)` = logSumExp(x, idxs = idxs), 
 +     `logSumExp(x[idxs])` = logSumExp(x[idxs]), unit = "ms")
 ```
@@ -164,18 +170,20 @@ _Table: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[id
 
 |   |expr               |       min|       lq|     mean|   median|       uq|      max|
 |:--|:------------------|---------:|--------:|--------:|--------:|--------:|--------:|
-|1  |logSumExp_x_S      |  9.089645| 11.43184| 12.34850| 11.98587| 13.05075| 19.29254|
-|3  |logSumExp(x[idxs]) | 17.266711| 19.46925| 21.33249| 20.46676| 23.09692| 28.19480|
-|2  |logSumExp(x, idxs) | 33.331331| 36.43171| 42.72255| 38.84895| 40.94871| 79.47736|
+|1  |logSumExp_x_S      |  9.071947| 11.02365| 11.74693| 11.83383| 12.54254| 15.17648|
+|3  |logSumExp(x[idxs]) | 15.574445| 19.81830| 21.16121| 20.43505| 22.24304| 32.64676|
+|2  |logSumExp(x, idxs) | 32.296997| 34.96063| 37.18128| 36.57977| 38.56565| 62.20720|
 
 
 |   |expr               |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |logSumExp_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |logSumExp(x[idxs]) | 1.899602| 1.703072| 1.727537| 1.707575| 1.769777| 1.461436|
-|2  |logSumExp(x, idxs) | 3.666956| 3.186862| 3.459738| 3.241229| 3.137653| 4.119591|
+|3  |logSumExp(x[idxs]) | 1.716770| 1.797799| 1.801425| 1.726832| 1.773408| 2.151142|
+|2  |logSumExp(x, idxs) | 3.560095| 3.171421| 3.165191| 3.091118| 3.074789| 4.098923|
+
 _Figure: Benchmarking of logSumExp_x_S(), logSumExp(x, idxs)() and logSumExp(x[idxs])() on n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/logSumExp_x_S,n = 1000000,benchmark.png)
+
+![](figures/logSumExp_x_S,n=1000000,benchmark.png)
 
 
 ## Appendix
@@ -234,7 +242,7 @@ loaded via a namespace (and not attached):
 [73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
 [76] coda_0.19-3         
 ```
-Total processing time was 11.84 secs.
+Total processing time was 11.29 secs.
 
 
 ### Reproducibility
@@ -243,15 +251,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('logSumExp_subset')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 18:39:06 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 20:58:28 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

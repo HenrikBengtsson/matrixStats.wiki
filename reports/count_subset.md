@@ -54,8 +54,8 @@ This report benchmark the performance of count() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067987 163.9    5723390 305.7  5723390 305.7
-Vcells 10932823  83.5   21211278 161.9 20942976 159.8
+Ncells  3230079 172.6    5709258 305.0  5709258 305.0
+Vcells 12131425  92.6   28649958 218.6 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -66,18 +66,20 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on in
 
 |   |expr           |      min|        lq|      mean|    median|        uq|      max|
 |:--|:--------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |count_x_S      | 0.001702| 0.0017650| 0.0018375| 0.0018165| 0.0018880| 0.002533|
-|2  |count(x, idxs) | 0.003320| 0.0034005| 0.0034838| 0.0034390| 0.0035105| 0.005157|
-|3  |count(x[idxs]) | 0.003290| 0.0034335| 0.0048663| 0.0035135| 0.0036050| 0.136621|
+|1  |count_x_S      | 0.001619| 0.0016630| 0.0017513| 0.0017065| 0.0018110| 0.002255|
+|2  |count(x, idxs) | 0.003229| 0.0033065| 0.0034167| 0.0033545| 0.0034935| 0.004806|
+|3  |count(x[idxs]) | 0.003190| 0.0033525| 0.0049716| 0.0034385| 0.0035520| 0.144710|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|       max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |count_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |count(x, idxs) | 1.950646| 1.926629| 1.896014| 1.893201| 1.859375|  2.035926|
-|3  |count(x[idxs]) | 1.933020| 1.945326| 2.648395| 1.934214| 1.909428| 53.936439|
+|2  |count(x, idxs) | 1.994441| 1.988274| 1.950957| 1.965719| 1.929045|  2.131264|
+|3  |count(x[idxs]) | 1.970352| 2.015935| 2.838766| 2.014943| 1.961347| 64.172949|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,integer,n = 1000,benchmark.png)
+
+![](figures/count_x_S,integer,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -87,8 +89,8 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on i
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066212 163.8    5723390 305.7  5723390 305.7
-Vcells 10603717  80.9   21211278 161.9 20942976 159.8
+Ncells  3228239 172.5    5709258 305.0  5709258 305.0
+Vcells 11802269  90.1   28649958 218.6 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -99,18 +101,20 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on in
 
 |   |expr           |      min|        lq|      mean|    median|        uq|      max|
 |:--|:--------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |count_x_S      | 0.001681| 0.0018650| 0.0021042| 0.0020100| 0.0021745| 0.006584|
-|3  |count(x[idxs]) | 0.013760| 0.0141020| 0.0148520| 0.0142245| 0.0143770| 0.063863|
-|2  |count(x, idxs) | 0.016904| 0.0171225| 0.0173824| 0.0172175| 0.0173070| 0.024927|
+|1  |count_x_S      | 0.001666| 0.0018615| 0.0020140| 0.0020160| 0.0021335| 0.003167|
+|3  |count(x[idxs]) | 0.013703| 0.0141310| 0.0149449| 0.0142755| 0.0144655| 0.060614|
+|2  |count(x, idxs) | 0.016783| 0.0170145| 0.0172585| 0.0171785| 0.0173070| 0.019913|
 
 
-|   |expr           |       min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------|---------:|--------:|--------:|--------:|--------:|--------:|
-|1  |count_x_S      |  1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |count(x[idxs]) |  8.185604| 7.561394| 7.058240| 7.076866| 6.611635| 9.699727|
-|2  |count(x, idxs) | 10.055919| 9.180965| 8.260758| 8.565920| 7.959071| 3.785996|
+|   |expr           |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |count_x_S      |  1.00000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|3  |count(x[idxs]) |  8.22509| 7.591190| 7.420595| 7.081101| 6.780173| 19.139249|
+|2  |count(x, idxs) | 10.07383| 9.140209| 8.569340| 8.521081| 8.112023|  6.287654|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,integer,n = 10000,benchmark.png)
+
+![](figures/count_x_S,integer,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -120,8 +124,8 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on i
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066284 163.8    5723390 305.7  5723390 305.7
-Vcells 10667277  81.4   21211278 161.9 20942976 159.8
+Ncells  3228311 172.5    5709258 305.0  5709258 305.0
+Vcells 11865829  90.6   28649958 218.6 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -130,20 +134,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on in
 
 
 
-|   |expr           |      min|        lq|      mean|   median|        uq|      max|
-|:--|:--------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |count_x_S      | 0.001662| 0.0019205| 0.0024428| 0.002155| 0.0024690| 0.024159|
-|3  |count(x[idxs]) | 0.149738| 0.1507705| 0.1730500| 0.151343| 0.2098220| 0.335327|
-|2  |count(x, idxs) | 0.193317| 0.1939305| 0.1969493| 0.194210| 0.1945155| 0.295309|
+|   |expr           |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |count_x_S      | 0.001643| 0.0019185| 0.0021756| 0.0020645| 0.0024935| 0.002985|
+|3  |count(x[idxs]) | 0.148818| 0.1503995| 0.1547928| 0.1530510| 0.1536240| 0.268071|
+|2  |count(x, idxs) | 0.190942| 0.1922220| 0.1966419| 0.1965080| 0.1970690| 0.235942|
 
 
 |   |expr           |       min|        lq|     mean|   median|       uq|      max|
 |:--|:--------------|---------:|---------:|--------:|--------:|--------:|--------:|
 |1  |count_x_S      |   1.00000|   1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|3  |count(x[idxs]) |  90.09507|  78.50586| 70.84084| 70.22877| 84.98258| 13.88000|
-|2  |count(x, idxs) | 116.31588| 100.97917| 80.62441| 90.12065| 78.78311| 12.22356|
+|3  |count(x[idxs]) |  90.57699|  78.39432| 71.14786| 74.13466| 61.60979| 89.80603|
+|2  |count(x, idxs) | 116.21546| 100.19390| 90.38305| 95.18431| 79.03309| 79.04255|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,integer,n = 100000,benchmark.png)
+
+![](figures/count_x_S,integer,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -153,8 +159,8 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on i
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066356 163.8    5723390 305.7  5723390 305.7
-Vcells 11297325  86.2   21211278 161.9 20942976 159.8
+Ncells  3228383 172.5    5709258 305.0  5709258 305.0
+Vcells 12495878  95.4   28649958 218.6 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -163,20 +169,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on in
 
 
 
-|   |expr           |      min|       lq|      mean|   median|       uq|      max|
-|:--|:--------------|--------:|--------:|---------:|--------:|--------:|--------:|
-|1  |count_x_S      | 0.001836| 0.002845| 0.0073999| 0.005086| 0.011018| 0.023997|
-|2  |count(x, idxs) | 2.250300| 2.599369| 2.7723742| 2.742291| 2.892328| 3.588060|
-|3  |count(x[idxs]) | 2.098061| 3.302624| 3.6585177| 3.488599| 3.722107| 9.881018|
+|   |expr           |      min|        lq|      mean|    median|        uq|       max|
+|:--|:--------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |count_x_S      | 0.001678| 0.0021955| 0.0073567| 0.0049855| 0.0125475|  0.044432|
+|2  |count(x, idxs) | 2.262734| 2.3477680| 2.5927281| 2.4185615| 2.7107550|  5.827718|
+|3  |count(x[idxs]) | 2.925195| 3.0648270| 3.5152259| 3.1479515| 3.5457175| 14.266352|
 
 
-|   |expr           |      min|        lq|     mean|   median|       uq|      max|
-|:--|:--------------|--------:|---------:|--------:|--------:|--------:|--------:|
-|1  |count_x_S      |    1.000|    1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
-|2  |count(x, idxs) | 1225.654|  913.6624| 374.6517| 539.1841| 262.5093| 149.5212|
-|3  |count(x[idxs]) | 1142.735| 1160.8520| 494.4030| 685.9219| 337.8206| 411.7606|
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |count_x_S      |    1.000|    1.000|   1.0000|   1.0000|   1.0000|   1.0000|
+|2  |count(x, idxs) | 1348.471| 1069.355| 352.4299| 485.1191| 216.0395| 131.1604|
+|3  |count(x[idxs]) | 1743.263| 1395.959| 477.8252| 631.4214| 282.5836| 321.0828|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,integer,n = 1000000,benchmark.png)
+
+![](figures/count_x_S,integer,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
@@ -185,9 +193,9 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on i
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066428 163.8    5723390 305.7  5723390 305.7
-Vcells 17597373 134.3   25533533 194.9 21099864 161.0
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3228455 172.5    5709258  305  5709258 305.0
+Vcells 18795926 143.5   34459949  263 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -196,20 +204,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on in
 
 
 
-|   |expr           |        min|          lq|        mean|     median|          uq|        max|
-|:--|:--------------|----------:|-----------:|-----------:|----------:|-----------:|----------:|
-|1  |count_x_S      |   0.003962|   0.0086445|   0.0211602|   0.012262|   0.0405965|   0.060644|
-|3  |count(x[idxs]) | 116.481977| 135.8598590| 148.4885159| 143.254291| 148.9098355| 418.727115|
-|2  |count(x, idxs) | 138.460779| 156.1018640| 162.1724887| 160.331589| 167.9627720| 191.937370|
+|   |expr           |        min|         lq|        mean|      median|         uq|        max|
+|:--|:--------------|----------:|----------:|-----------:|-----------:|----------:|----------:|
+|1  |count_x_S      |   0.003185|   0.006837|   0.0213222|   0.0111545|   0.036879|   0.067999|
+|3  |count(x[idxs]) | 119.062488| 132.784881| 139.6765763| 135.0524170| 141.274531| 392.878951|
+|2  |count(x, idxs) | 118.899762| 150.948282| 151.9656970| 152.2712185| 154.161277| 159.782806|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |count_x_S      |     1.00|     1.00|    1.000|     1.00|    1.000|    1.000|
-|3  |count(x[idxs]) | 29399.79| 15716.34| 7017.336| 11682.78| 3668.046| 6904.675|
-|2  |count(x, idxs) | 34947.19| 18057.94| 7664.019| 13075.48| 4137.371| 3164.985|
+|3  |count(x[idxs]) | 37382.26| 19421.51| 6550.752| 12107.44| 3830.758| 5777.717|
+|2  |count(x, idxs) | 37331.17| 22078.15| 7127.105| 13651.10| 4180.191| 2349.782|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on integer+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,integer,n = 10000000,benchmark.png)
+
+![](figures/count_x_S,integer,n=10000000,benchmark.png)
 
 
 
@@ -251,9 +261,9 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on i
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066503 163.8    5723390 305.7  5723390 305.7
-Vcells 16154571 123.3   36944286 281.9 35098655 267.8
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3228533 172.5    5709258  305  5709258 305.0
+Vcells 17353131 132.4   34459949  263 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -262,20 +272,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on do
 
 
 
-|   |expr           |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |count_x_S      | 0.001663| 0.0018050| 0.0019253| 0.0018775| 0.0020070| 0.003049|
-|2  |count(x, idxs) | 0.003348| 0.0034300| 0.0038117| 0.0035090| 0.0036455| 0.025382|
-|3  |count(x[idxs]) | 0.003432| 0.0037435| 0.0048323| 0.0039420| 0.0044325| 0.049874|
+|   |expr           |      min|        lq|      mean|   median|        uq|      max|
+|:--|:--------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |count_x_S      | 0.001658| 0.0017330| 0.0018447| 0.001779| 0.0019170| 0.002773|
+|2  |count(x, idxs) | 0.003308| 0.0033625| 0.0035267| 0.003414| 0.0035550| 0.006260|
+|3  |count(x[idxs]) | 0.003438| 0.0036185| 0.0042375| 0.003720| 0.0038325| 0.048690|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|       max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |count_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |count(x, idxs) | 2.013229| 1.900277| 1.979806| 1.868975| 1.816393|  8.324697|
-|3  |count(x[idxs]) | 2.063740| 2.073961| 2.509936| 2.099601| 2.208520| 16.357494|
+|2  |count(x, idxs) | 1.995175| 1.940277| 1.911854| 1.919056| 1.854460|  2.257483|
+|3  |count(x[idxs]) | 2.073583| 2.087998| 2.297137| 2.091062| 1.999218| 17.558601|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,double,n = 1000,benchmark.png)
+
+![](figures/count_x_S,double,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -284,9 +296,9 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on d
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066572 163.8    5723390 305.7  5723390 305.7
-Vcells 16164064 123.4   36944286 281.9 35098655 267.8
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3228599 172.5    5709258  305  5709258 305.0
+Vcells 17362618 132.5   34459949  263 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -295,20 +307,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on do
 
 
 
-|   |expr           |      min|        lq|      mean|    median|       uq|      max|
-|:--|:--------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |count_x_S      | 0.001693| 0.0018785| 0.0020923| 0.0020350| 0.002333| 0.003352|
-|3  |count(x[idxs]) | 0.015933| 0.0165500| 0.0174034| 0.0167800| 0.017037| 0.073064|
-|2  |count(x, idxs) | 0.017791| 0.0180400| 0.0181972| 0.0181305| 0.018262| 0.020996|
+|   |expr           |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |count_x_S      | 0.001675| 0.0019025| 0.0020680| 0.0020680| 0.0022010| 0.003167|
+|3  |count(x[idxs]) | 0.016112| 0.0167550| 0.0178118| 0.0170035| 0.0173945| 0.072023|
+|2  |count(x, idxs) | 0.017637| 0.0178775| 0.0180867| 0.0180085| 0.0181525| 0.022179|
 
 
 |   |expr           |       min|       lq|     mean|   median|       uq|       max|
 |:--|:--------------|---------:|--------:|--------:|--------:|--------:|---------:|
 |1  |count_x_S      |  1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|3  |count(x[idxs]) |  9.411105| 8.810221| 8.317827| 8.245700| 7.302615| 21.797136|
-|2  |count(x, idxs) | 10.508565| 9.603407| 8.697204| 8.909337| 7.827690|  6.263723|
+|3  |count(x[idxs]) |  9.619105| 8.806833| 8.613154| 8.222195| 7.902999| 22.741711|
+|2  |count(x, idxs) | 10.529552| 9.396846| 8.746090| 8.708172| 8.247388|  7.003158|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,double,n = 10000,benchmark.png)
+
+![](figures/count_x_S,double,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -317,9 +331,9 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on d
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066644 163.8    5723390 305.7  5723390 305.7
-Vcells 16258942 124.1   36944286 281.9 35098655 267.8
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3228671 172.5    5709258  305  5709258 305.0
+Vcells 17457495 133.2   34459949  263 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -328,20 +342,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on do
 
 
 
-|   |expr           |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |count_x_S      | 0.001726| 0.0022415| 0.0039113| 0.0025035| 0.0032665| 0.050456|
-|2  |count(x, idxs) | 0.223632| 0.2461140| 0.2846535| 0.2600645| 0.2758040| 0.709215|
-|3  |count(x[idxs]) | 0.183270| 0.2050590| 0.3501789| 0.3708450| 0.3935245| 1.185786|
+|   |expr           |      min|        lq|      mean|   median|        uq|      max|
+|:--|:--------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |count_x_S      | 0.001662| 0.0019560| 0.0022419| 0.002221| 0.0025330| 0.002890|
+|3  |count(x[idxs]) | 0.187506| 0.1892825| 0.2515486| 0.196456| 0.3197070| 0.392828|
+|2  |count(x, idxs) | 0.217537| 0.2179915| 0.2202523| 0.218266| 0.2186345| 0.267948|
 
 
-|   |expr           |      min|        lq|     mean|   median|       uq|      max|
-|:--|:--------------|--------:|---------:|--------:|--------:|--------:|--------:|
-|1  |count_x_S      |   1.0000|   1.00000|  1.00000|   1.0000|   1.0000|  1.00000|
-|2  |count(x, idxs) | 129.5666| 109.79880| 72.77739| 103.8804|  84.4341| 14.05611|
-|3  |count(x[idxs]) | 106.1819|  91.48294| 89.53029| 148.1306| 120.4728| 23.50139|
+|   |expr           |      min|        lq|      mean|   median|        uq|       max|
+|:--|:--------------|--------:|---------:|---------:|--------:|---------:|---------:|
+|1  |count_x_S      |   1.0000|   1.00000|   1.00000|  1.00000|   1.00000|   1.00000|
+|3  |count(x[idxs]) | 112.8195|  96.77019| 112.20481| 88.45385| 126.21674| 135.92664|
+|2  |count(x, idxs) | 130.8887| 111.44760|  98.24492| 98.27375|  86.31445|  92.71557|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,double,n = 100000,benchmark.png)
+
+![](figures/count_x_S,double,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -350,9 +366,9 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on d
 > idxs <- sample.int(length(x), size = length(x) * 0.7)
 > x_S <- x[idxs]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066716 163.8    5723390 305.7  5723390 305.7
-Vcells 17204382 131.3   36944286 281.9 35098655 267.8
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3228743 172.5    5709258  305  5709258 305.0
+Vcells 18402936 140.5   34459949  263 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -361,20 +377,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on do
 
 
 
-|   |expr           |      min|       lq|      mean|   median|         uq|      max|
-|:--|:--------------|--------:|--------:|---------:|--------:|----------:|--------:|
-|1  |count_x_S      | 0.003326| 0.004394| 0.0121827| 0.007485|  0.0197815|  0.03666|
-|2  |count(x, idxs) | 6.729973| 8.429968| 9.1808170| 9.069335|  9.4726730| 13.40988|
-|3  |count(x[idxs]) | 5.540458| 8.701936| 9.2749109| 9.511911| 10.1558605| 16.03100|
+|   |expr           |      min|        lq|      mean|    median|         uq|       max|
+|:--|:--------------|--------:|---------:|---------:|---------:|----------:|---------:|
+|1  |count_x_S      | 0.003542| 0.0043465|  0.013231|  0.008344|  0.0220045|  0.035122|
+|2  |count(x, idxs) | 7.223669| 9.0095400| 10.220966|  9.615808|  9.9312620| 23.321479|
+|3  |count(x[idxs]) | 5.099413| 9.4980355| 10.540235| 10.415299| 10.7106510| 23.115483|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |count_x_S      |    1.000|    1.000|   1.0000|    1.000|   1.0000|   1.0000|
-|2  |count(x, idxs) | 2023.443| 1918.518| 753.5958| 1211.668| 478.8653| 365.7906|
-|3  |count(x[idxs]) | 1665.802| 1980.413| 761.3194| 1270.796| 513.4019| 437.2887|
+|2  |count(x, idxs) | 2039.432| 2072.826| 772.5020| 1152.422| 451.3287| 664.0134|
+|3  |count(x[idxs]) | 1439.699| 2185.215| 796.6324| 1248.238| 486.7482| 658.1483|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,double,n = 1000000,benchmark.png)
+
+![](figures/count_x_S,double,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
@@ -384,8 +402,8 @@ _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on d
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066788 163.8    5723390 305.7  5723390 305.7
-Vcells 26654430 203.4   44413143 338.9 36806888 280.9
+Ncells  3228812 172.5    5709258 305.0  5709258 305.0
+Vcells 27852979 212.6   41431938 316.2 56666022 432.4
 > stats <- microbenchmark(count_x_S = count(x_S, value), `count(x, idxs)` = count(x, idxs = idxs, value), 
 +     `count(x[idxs])` = count(x[idxs], value), unit = "ms")
 ```
@@ -394,20 +412,22 @@ _Table: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on do
 
 
 
-|   |expr           |        min|         lq|        mean|     median|         uq|        max|
-|:--|:--------------|----------:|----------:|-----------:|----------:|----------:|----------:|
-|1  |count_x_S      |   0.004049|   0.009304|   0.0207693|   0.014402|   0.036373|   0.054872|
-|2  |count(x, idxs) | 154.772474| 170.279658| 175.3593737| 174.644880| 179.227843| 210.433202|
-|3  |count(x[idxs]) | 134.045909| 169.012101| 182.6417269| 175.408797| 184.961576| 423.407552|
+|   |expr           |        min|          lq|        mean|     median|         uq|        max|
+|:--|:--------------|----------:|-----------:|-----------:|----------:|----------:|----------:|
+|1  |count_x_S      |   0.004525|   0.0070435|   0.0224937|   0.011471|   0.041713|   0.053685|
+|3  |count(x[idxs]) | 147.007862| 164.1726900| 177.7612231| 169.873675| 178.636941| 456.497123|
+|2  |count(x, idxs) | 149.775005| 167.5224960| 174.0146670| 170.718605| 179.378404| 201.964168|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |count_x_S      |     1.00|     1.00|    1.000|     1.00|    1.000|    1.000|
-|2  |count(x, idxs) | 38224.86| 18301.77| 8443.217| 12126.43| 4927.497| 3834.983|
-|3  |count(x[idxs]) | 33105.93| 18165.53| 8793.849| 12179.47| 5085.134| 7716.277|
+|3  |count(x[idxs]) | 32487.93| 23308.40| 7902.726| 14808.97| 4282.524| 8503.253|
+|2  |count(x, idxs) | 33099.45| 23783.98| 7736.165| 14882.63| 4300.300| 3762.022|
+
 _Figure: Benchmarking of count_x_S(), count(x, idxs)() and count(x[idxs])() on double+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count_x_S,double,n = 10000000,benchmark.png)
+
+![](figures/count_x_S,double,n=10000000,benchmark.png)
 
 
 
@@ -467,7 +487,7 @@ loaded via a namespace (and not attached):
 [73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
 [76] coda_0.19-3         
 ```
-Total processing time was 1.37 mins.
+Total processing time was 1.34 mins.
 
 
 ### Reproducibility
@@ -476,15 +496,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('count_subset')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 18:38:16 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 20:57:36 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

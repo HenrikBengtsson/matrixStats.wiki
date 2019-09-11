@@ -62,20 +62,22 @@ _Table: Benchmarking of madDiff(), mad() and diff() on integer+n = 1000 data. Th
 
 
 
-|   |expr    |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------|--------:|---------:|---------:|---------:|--------:|--------:|
-|3  |diff    | 0.012193| 0.0152480| 0.0168138| 0.0171250| 0.017882| 0.027650|
-|1  |madDiff | 0.065026| 0.0692905| 0.0718787| 0.0713420| 0.073284| 0.106231|
-|2  |mad     | 0.082057| 0.0853560| 0.0893078| 0.0876925| 0.089379| 0.213805|
+|   |expr    |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
+|3  |diff    | 0.013223| 0.0155665| 0.0172980| 0.0175410| 0.0183605| 0.036315|
+|1  |madDiff | 0.064234| 0.0699125| 0.0724065| 0.0723895| 0.0744940| 0.094211|
+|2  |mad     | 0.082923| 0.0861560| 0.0895827| 0.0884875| 0.0894400| 0.243823|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |madDiff | 5.333060| 4.544235| 4.274988| 4.165956| 4.098199| 3.841989|
-|2  |mad     | 6.729845| 5.597849| 5.311589| 5.120730| 4.998266| 7.732550|
+|   |expr    |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|-------:|--------:|--------:|--------:|
+|3  |diff    | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|1  |madDiff | 4.857748| 4.491215| 4.18584| 4.126874| 4.057297| 2.594272|
+|2  |mad     | 6.271119| 5.534706| 5.17880| 5.044610| 4.871327| 6.714113|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,integer,n = 1000,benchmark.png)
+
+![](figures/madDiff,integer,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -89,20 +91,22 @@ _Table: Benchmarking of madDiff(), mad() and diff() on integer+n = 10000 data. T
 
 
 
-|   |expr    |      min|       lq|      mean|    median|        uq|      max|
-|:--|:-------|--------:|--------:|---------:|---------:|---------:|--------:|
-|3  |diff    | 0.098356| 0.102936| 0.1460463| 0.1800750| 0.1839840| 0.190133|
-|1  |madDiff | 0.301292| 0.307513| 0.3608089| 0.3936400| 0.3976550| 0.441167|
-|2  |mad     | 0.411624| 0.422377| 0.4757577| 0.5151545| 0.5214925| 0.538123|
+|   |expr    |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------|--------:|---------:|---------:|---------:|--------:|--------:|
+|3  |diff    | 0.094262| 0.1025480| 0.1055194| 0.1045160| 0.106442| 0.158033|
+|1  |madDiff | 0.302049| 0.3080060| 0.3127393| 0.3107785| 0.314547| 0.352371|
+|2  |mad     | 0.413185| 0.4217135| 0.4304797| 0.4260205| 0.431823| 0.534026|
 
 
-|   |expr    |      min|       lq|    mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|-------:|--------:|--------:|--------:|
-|3  |diff    | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|1  |madDiff | 3.063280| 2.987419| 2.47051| 2.185978| 2.161356| 2.320307|
-|2  |mad     | 4.185042| 4.103297| 3.25758| 2.860778| 2.834445| 2.830245|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |madDiff | 3.204356| 3.003530| 2.963807| 2.973502| 2.955102| 2.229731|
+|2  |mad     | 4.383368| 4.112352| 4.079624| 4.076127| 4.056885| 3.379206|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,integer,n = 10000,benchmark.png)
+
+![](figures/madDiff,integer,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -116,20 +120,22 @@ _Table: Benchmarking of madDiff(), mad() and diff() on integer+n = 100000 data. 
 
 
 
-|   |expr    |      min|        lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|---------:|--------:|--------:|--------:|--------:|
-|3  |diff    | 0.896664| 0.9228715| 1.323724| 1.003198| 1.693593| 7.944154|
-|1  |madDiff | 2.414488| 2.4373260| 2.750618| 2.488999| 3.071207| 4.583557|
-|2  |mad     | 3.350354| 3.4278595| 3.880058| 3.511974| 4.328714| 8.293122|
+|   |expr    |      min|        lq|     mean|    median|       uq|        max|
+|:--|:-------|--------:|---------:|--------:|---------:|--------:|----------:|
+|3  |diff    | 0.909217| 0.9403125| 3.663575| 0.9966065| 1.475936| 245.250667|
+|1  |madDiff | 2.428881| 2.5457240| 2.876464| 2.5967320| 3.291117|   9.349433|
+|2  |mad     | 3.364384| 3.5004400| 3.890345| 3.6280150| 3.969575|  14.719828|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
-|3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |madDiff | 2.692746| 2.641024| 2.077939| 2.481064| 1.813426| 0.5769723|
-|2  |mad     | 3.736465| 3.714341| 2.931169| 3.500779| 2.555935| 1.0439276|
+|   |expr    |      min|       lq|      mean|   median|       uq|       max|
+|:--|:-------|--------:|--------:|---------:|--------:|--------:|---------:|
+|3  |diff    | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |madDiff | 2.671399| 2.707317| 0.7851522| 2.605574| 2.229852| 0.0381219|
+|2  |mad     | 3.700309| 3.722635| 1.0618985| 3.640369| 2.689532| 0.0600195|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,integer,n = 100000,benchmark.png)
+
+![](figures/madDiff,integer,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -145,18 +151,20 @@ _Table: Benchmarking of madDiff(), mad() and diff() on integer+n = 1000000 data.
 
 |   |expr    |       min|        lq|     mean|   median|       uq|       max|
 |:--|:-------|---------:|---------:|--------:|--------:|--------:|---------:|
-|3  |diff    |  9.396195|  9.613181| 11.96834| 10.01277| 13.91488|  19.68450|
-|1  |madDiff | 28.906647| 29.299259| 37.27655| 32.99029| 34.48768| 264.79210|
-|2  |mad     | 34.189496| 34.668092| 38.29006| 37.44261| 39.70979|  56.21726|
+|3  |diff    |  9.392514|  9.910151| 12.87988| 10.90928| 16.40246|  24.23485|
+|1  |madDiff | 28.923195| 29.745172| 33.53503| 30.83414| 37.18410|  53.47256|
+|2  |mad     | 34.370533| 35.100619| 44.81935| 42.43200| 43.50615| 290.14681|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
 |3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|1  |madDiff | 3.076420| 3.047821| 3.114596| 3.294821| 2.478474| 13.451808|
-|2  |mad     | 3.638653| 3.606308| 3.199279| 3.739486| 2.853763|  2.855915|
+|1  |madDiff | 3.079388| 3.001485| 2.603675| 2.826413| 2.266983|  2.206432|
+|2  |mad     | 3.659354| 3.541885| 3.479796| 3.889531| 2.652416| 11.972294|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,integer,n = 1000000,benchmark.png)
+
+![](figures/madDiff,integer,n=1000000,benchmark.png)
 
 
 
@@ -206,18 +214,20 @@ _Table: Benchmarking of madDiff(), mad() and diff() on double+n = 1000 data. The
 
 |   |expr    |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|3  |diff    | 0.010708| 0.0123645| 0.0145864| 0.0132815| 0.0143580| 0.074240|
-|1  |madDiff | 0.082697| 0.0854645| 0.0951743| 0.0875180| 0.0905970| 0.220166|
-|2  |mad     | 0.090891| 0.0929090| 0.0985707| 0.0945545| 0.0971455| 0.236993|
+|3  |diff    | 0.011542| 0.0126775| 0.0135488| 0.0134575| 0.0140570| 0.026035|
+|1  |madDiff | 0.084308| 0.0853555| 0.0871661| 0.0866470| 0.0880385| 0.106187|
+|2  |mad     | 0.091454| 0.0931040| 0.0955540| 0.0938460| 0.0950685| 0.211817|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
 |3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |madDiff | 7.722917| 6.912087| 6.524869| 6.589467| 6.309862| 2.965598|
-|2  |mad     | 8.488140| 7.514174| 6.757718| 7.119264| 6.765949| 3.192255|
+|1  |madDiff | 7.304453| 6.732834| 6.433509| 6.438566| 6.262965| 4.078625|
+|2  |mad     | 7.923583| 7.344035| 7.052603| 6.973509| 6.763072| 8.135856|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,double,n = 1000,benchmark.png)
+
+![](figures/madDiff,double,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -231,20 +241,22 @@ _Table: Benchmarking of madDiff(), mad() and diff() on double+n = 10000 data. Th
 
 
 
-|   |expr    |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------|--------:|---------:|---------:|---------:|---------:|--------:|
-|3  |diff    | 0.052536| 0.0652310| 0.0860996| 0.0679755| 0.0750020| 0.182282|
-|2  |mad     | 0.447594| 0.4618520| 0.4949863| 0.4674805| 0.5668385| 0.588777|
-|1  |madDiff | 0.494977| 0.5169155| 0.5623811| 0.5272445| 0.6414265| 0.769611|
+|   |expr    |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------|--------:|---------:|---------:|---------:|--------:|--------:|
+|3  |diff    | 0.054165| 0.0665120| 0.0836105| 0.0679370| 0.071182| 0.182388|
+|2  |mad     | 0.454486| 0.4621760| 0.4938613| 0.4683055| 0.489220| 0.634110|
+|1  |madDiff | 0.509943| 0.5244515| 0.5622894| 0.5309720| 0.555209| 0.696625|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
 |3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |mad     | 8.519758| 7.080253| 5.748995| 6.877191| 7.557645| 3.230034|
-|1  |madDiff | 9.421673| 7.924384| 6.531749| 7.756390| 8.552125| 4.222090|
+|2  |mad     | 8.390769| 6.948761| 5.906690| 6.893232| 6.872805| 3.476709|
+|1  |madDiff | 9.414622| 7.885066| 6.725106| 7.815653| 7.799851| 3.819467|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,double,n = 10000,benchmark.png)
+
+![](figures/madDiff,double,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -258,20 +270,22 @@ _Table: Benchmarking of madDiff(), mad() and diff() on double+n = 100000 data. T
 
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|3  |diff    | 0.505627| 0.533644| 0.742267| 0.558861| 0.638249| 4.279420|
-|1  |madDiff | 3.443361| 3.556866| 3.967550| 3.617477| 3.837589| 9.570467|
-|2  |mad     | 4.317588| 4.482162| 4.786898| 4.574561| 4.732578| 8.558113|
+|   |expr    |      min|       lq|      mean|   median|        uq|       max|
+|:--|:-------|--------:|--------:|---------:|--------:|---------:|---------:|
+|3  |diff    | 0.499849| 0.530051| 0.8593856| 0.556828| 0.5969075|  6.907790|
+|1  |madDiff | 3.395983| 3.496602| 3.6983341| 3.573189| 3.6917735|  9.207087|
+|2  |mad     | 4.347775| 4.518637| 4.8528171| 4.596398| 4.8296455| 10.655482|
 
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
 |3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |madDiff | 6.810081| 6.665241| 5.345179| 6.472946| 6.012684| 2.236394|
-|2  |mad     | 8.539077| 8.399161| 6.449024| 8.185508| 7.414941| 1.999830|
+|1  |madDiff | 6.794018| 6.596726| 4.303463| 6.417043| 6.184833| 1.332856|
+|2  |mad     | 8.698177| 8.524911| 5.646845| 8.254610| 8.091112| 1.542531|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,double,n = 100000,benchmark.png)
+
+![](figures/madDiff,double,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -285,20 +299,22 @@ _Table: Benchmarking of madDiff(), mad() and diff() on double+n = 1000000 data. 
 
 
 
-|   |expr    |       min|        lq|     mean|   median|       uq|      max|
-|:--|:-------|---------:|---------:|--------:|--------:|--------:|--------:|
-|3  |diff    |  6.336522|  7.838485| 13.38734| 10.60911| 13.39454| 233.2055|
-|2  |mad     | 35.982190| 39.164488| 48.93062| 43.38080| 47.90980| 285.3635|
-|1  |madDiff | 37.257813| 41.749043| 50.28736| 44.15250| 49.63296| 274.0649|
+|   |expr    |       min|        lq|     mean|    median|       uq|       max|
+|:--|:-------|---------:|---------:|--------:|---------:|--------:|---------:|
+|3  |diff    |  5.976937|  6.835599| 12.88865|  9.304882| 12.65240| 253.96754|
+|2  |mad     | 36.488619| 37.669303| 47.69525| 40.762867| 47.01094| 299.75383|
+|1  |madDiff | 36.473325| 39.167698| 44.67975| 45.859020| 48.35748|  61.25575|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |mad     | 5.678539| 4.996436| 3.654993| 4.089015| 3.576815| 1.223657|
-|1  |madDiff | 5.879852| 5.326162| 3.756337| 4.161754| 3.705461| 1.175208|
+|   |expr    |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
+|3  |diff    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |mad     | 6.104903| 5.510753| 3.700562| 4.380804| 3.715573| 1.1802840|
+|1  |madDiff | 6.102344| 5.729958| 3.466596| 4.928490| 3.821999| 0.2411952|
+
 _Figure: Benchmarking of madDiff(), mad() and diff() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/madDiff,double,n = 1000000,benchmark.png)
+
+![](figures/madDiff,double,n=1000000,benchmark.png)
 
 
 
@@ -358,7 +374,7 @@ loaded via a namespace (and not attached):
 [73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
 [76] coda_0.19-3         
 ```
-Total processing time was 29.48 secs.
+Total processing time was 29.77 secs.
 
 
 ### Reproducibility
@@ -367,15 +383,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('madDiff')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2019-09-10 18:44:49 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 21:03:58 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

@@ -54,9 +54,9 @@ This report benchmark the performance of count() against alternative methods.
 ```r
 > x <- data[["n = 1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3069088  164    5723390 305.7  5723390 305.7
-Vcells 32230924  246   53375771 407.3 48893834 373.1
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3231175 172.6    5709258 305.0  5709258 305.0
+Vcells 33430019 255.1   59837990 456.6 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -64,18 +64,20 @@ _Table: Benchmarking of count() and sum(x == value)() on integer+n = 1000 data. 
 
 
 
-|   |expr            |      min|       lq|      mean|   median|        uq|      max|
-|:--|:---------------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |count           | 0.001606| 0.001708| 0.0022548| 0.001890| 0.0019735| 0.038240|
-|2  |sum(x == value) | 0.002491| 0.002692| 0.0028760| 0.002759| 0.0028320| 0.013788|
+|   |expr            |      min|       lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |count           | 0.001668| 0.001766| 0.0020640| 0.0018505| 0.0019250| 0.021897|
+|2  |sum(x == value) | 0.002571| 0.002667| 0.0028124| 0.0027235| 0.0027855| 0.011185|
 
 
 |   |expr            |      min|       lq|     mean|   median|       uq|       max|
 |:--|:---------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |count           | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |sum(x == value) | 1.551058| 1.576112| 1.275546| 1.459788| 1.435014| 0.3605649|
+|2  |sum(x == value) | 1.541367| 1.510193| 1.362586| 1.471764| 1.447013| 0.5108006|
+
 _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,integer,n = 1000,benchmark.png)
+
+![](figures/count,integer,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -83,8 +85,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 1000 data.
 > x <- data[["n = 10000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066916 163.8    5723390 305.7  5723390 305.7
-Vcells 10596203  80.9   34160494 260.7 48893834 373.1
+Ncells  3228942 172.5    5709258 305.0  5709258 305.0
+Vcells 11794763  90.0   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -94,16 +96,18 @@ _Table: Benchmarking of count() and sum(x == value)() on integer+n = 10000 data.
 
 |   |expr            |      min|       lq|      mean|    median|        uq|      max|
 |:--|:---------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |count           | 0.001651| 0.001857| 0.0025596| 0.0021715| 0.0024130| 0.035757|
-|2  |sum(x == value) | 0.022237| 0.022466| 0.0229259| 0.0225430| 0.0226805| 0.031618|
+|1  |count           | 0.001685| 0.001856| 0.0022827| 0.0020615| 0.0023060| 0.020644|
+|2  |sum(x == value) | 0.022238| 0.022466| 0.0229967| 0.0225655| 0.0227155| 0.031721|
 
 
-|   |expr            |      min|       lq|     mean|  median|       uq|       max|
-|:--|:---------------|--------:|--------:|--------:|-------:|--------:|---------:|
-|1  |count           |  1.00000|  1.00000| 1.000000|  1.0000| 1.000000| 1.0000000|
-|2  |sum(x == value) | 13.46881| 12.09801| 8.956654| 10.3813| 9.399295| 0.8842464|
+|   |expr            |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |count           |  1.00000|  1.00000|  1.00000|  1.00000| 1.000000| 1.000000|
+|2  |sum(x == value) | 13.19763| 12.10453| 10.07446| 10.94616| 9.850607| 1.536572|
+
 _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,integer,n = 10000,benchmark.png)
+
+![](figures/count,integer,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -111,8 +115,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 10000 data
 > x <- data[["n = 100000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3066979 163.8    5723390 305.7  5723390 305.7
-Vcells 10596245  80.9   34160494 260.7 48893834 373.1
+Ncells  3229005 172.5    5709258 305.0  5709258 305.0
+Vcells 11794805  90.0   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -120,18 +124,20 @@ _Table: Benchmarking of count() and sum(x == value)() on integer+n = 100000 data
 
 
 
-|   |expr            |      min|      lq|      mean|    median|        uq|      max|
-|:--|:---------------|--------:|-------:|---------:|---------:|---------:|--------:|
-|1  |count           | 0.001691| 0.00198| 0.0055489| 0.0027505| 0.0036635| 0.038289|
-|2  |sum(x == value) | 0.216032| 0.22197| 0.2532884| 0.2352070| 0.2740940| 0.413904|
+|   |expr            |      min|        lq|      mean|   median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |count           | 0.001679| 0.0019050| 0.0026980| 0.002224| 0.0028375| 0.029385|
+|2  |sum(x == value) | 0.206338| 0.2172605| 0.2189826| 0.218022| 0.2197080| 0.244302|
 
 
-|   |expr            |     min|       lq|     mean|   median|       uq|   max|
-|:--|:---------------|-------:|--------:|--------:|--------:|--------:|-----:|
-|1  |count           |   1.000|   1.0000|  1.00000|  1.00000|  1.00000|  1.00|
-|2  |sum(x == value) | 127.754| 112.1061| 45.64677| 85.51427| 74.81752| 10.81|
+|   |expr            |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |count           |   1.0000|   1.0000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |sum(x == value) | 122.8934| 114.0475| 81.16329| 98.03147| 77.43013| 8.313834|
+
 _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,integer,n = 100000,benchmark.png)
+
+![](figures/count,integer,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -139,8 +145,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 100000 dat
 > x <- data[["n = 1000000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067042 163.8    5723390 305.7  5723390 305.7
-Vcells 10596799  80.9   34160494 260.7 48893834 373.1
+Ncells  3229068 172.5    5709258 305.0  5709258 305.0
+Vcells 11795360  90.0   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -148,18 +154,20 @@ _Table: Benchmarking of count() and sum(x == value)() on integer+n = 1000000 dat
 
 
 
-|   |expr            |      min|        lq|      mean|    median|       uq|      max|
-|:--|:---------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |count           | 0.001648| 0.0019475| 0.0068443| 0.0025465| 0.009427| 0.027846|
-|2  |sum(x == value) | 2.066543| 2.1813310| 2.8623184| 3.1498185| 3.201983| 9.208405|
+|   |expr            |      min|       lq|      mean|    median|       uq|      max|
+|:--|:---------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |count           | 0.001668| 0.002062| 0.0092437| 0.0088085| 0.016791|  0.03742|
+|2  |sum(x == value) | 2.738796| 3.213318| 3.4531879| 3.2412525| 3.285109| 15.69834|
 
 
-|   |expr            |     min|       lq|     mean|   median|       uq|      max|
-|:--|:---------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |count           |    1.00|    1.000|   1.0000|    1.000|   1.0000|   1.0000|
-|2  |sum(x == value) | 1253.97| 1120.067| 418.2071| 1236.921| 339.6609| 330.6904|
+|   |expr            |      min|      lq|     mean|   median|      uq|      max|
+|:--|:---------------|--------:|-------:|--------:|--------:|-------:|--------:|
+|1  |count           |    1.000|    1.00|   1.0000|   1.0000|   1.000|   1.0000|
+|2  |sum(x == value) | 1641.964| 1558.35| 373.5716| 367.9687| 195.647| 419.5172|
+
 _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,integer,n = 1000000,benchmark.png)
+
+![](figures/count,integer,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
@@ -167,8 +175,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 1000000 da
 > x <- data[["n = 10000000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067105 163.9    5723390 305.7  5723390 305.7
-Vcells 10596841  80.9   34160494 260.7 48893834 373.1
+Ncells  3229131 172.5    5709258 305.0  5709258 305.0
+Vcells 11795402  90.0   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -176,18 +184,20 @@ _Table: Benchmarking of count() and sum(x == value)() on integer+n = 10000000 da
 
 
 
-|   |expr            |       min|        lq|       mean|    median|         uq|       max|
-|:--|:---------------|---------:|---------:|----------:|---------:|----------:|---------:|
-|1  |count           |  0.001734|  0.002152|  0.0141206|  0.003517|  0.0262205|  0.037875|
-|2  |sum(x == value) | 21.498101| 26.822887| 30.4420664| 32.057569| 32.9805035| 41.728533|
+|   |expr            |       min|        lq|       mean|     median|         uq|       max|
+|:--|:---------------|---------:|---------:|----------:|----------:|----------:|---------:|
+|1  |count           |  0.001711|  0.002137|  0.0126709|  0.0034835|  0.0227455|  0.052068|
+|2  |sum(x == value) | 31.990870| 32.284979| 36.0097863| 32.8202760| 34.2459520| 55.251011|
 
 
-|   |expr            |      min|       lq|    mean|   median|       uq|      max|
-|:--|:---------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |count           |     1.00|     1.00|    1.00|    1.000|    1.000|    1.000|
-|2  |sum(x == value) | 12397.98| 12464.17| 2155.87| 9115.032| 1257.814| 1101.743|
+|   |expr            |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |count           |     1.00|     1.00|    1.000|    1.000|    1.000|    1.000|
+|2  |sum(x == value) | 18697.18| 15107.62| 2841.939| 9421.638| 1505.614| 1061.132|
+
 _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,integer,n = 10000000,benchmark.png)
+
+![](figures/count,integer,n=10000000,benchmark.png)
 
 
 
@@ -228,8 +238,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on integer+n = 10000000 d
 > x <- data[["n = 1000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067168 163.9    5723390 305.7  5723390 305.7
-Vcells 16152708 123.3   34160494 260.7 48893834 373.1
+Ncells  3229194 172.5    5709258 305.0  5709258 305.0
+Vcells 17351273 132.4   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -237,18 +247,20 @@ _Table: Benchmarking of count() and sum(x == value)() on double+n = 1000 data. T
 
 
 
-|   |expr            |      min|       lq|      mean|    median|       uq|      max|
-|:--|:---------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |count           | 0.001630| 0.001768| 0.0021440| 0.0018415| 0.001936| 0.028838|
-|2  |sum(x == value) | 0.002074| 0.002163| 0.0023324| 0.0022305| 0.002286| 0.010831|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |count           | 0.001683| 0.0017205| 0.0023145| 0.0018620| 0.0020020| 0.043659|
+|2  |sum(x == value) | 0.002109| 0.0022205| 0.0024306| 0.0022905| 0.0023675| 0.015180|
 
 
 |   |expr            |      min|       lq|     mean|   median|       uq|       max|
 |:--|:---------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |count           | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |sum(x == value) | 1.272393| 1.223416| 1.087857| 1.211241| 1.180785| 0.3755808|
+|2  |sum(x == value) | 1.253119| 1.290613| 1.050184| 1.230129| 1.182567| 0.3476946|
+
 _Figure: Benchmarking of count() and sum(x == value)() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,double,n = 1000,benchmark.png)
+
+![](figures/count,double,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -256,8 +268,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on double+n = 1000 data. 
 > x <- data[["n = 10000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067231 163.9    5723390 305.7  5723390 305.7
-Vcells 16152750 123.3   34160494 260.7 48893834 373.1
+Ncells  3229257 172.5    5709258 305.0  5709258 305.0
+Vcells 17351314 132.4   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -265,18 +277,20 @@ _Table: Benchmarking of count() and sum(x == value)() on double+n = 10000 data. 
 
 
 
-|   |expr            |      min|        lq|      mean|   median|        uq|      max|
-|:--|:---------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |count           | 0.002051| 0.0025075| 0.0043420| 0.003072| 0.0036980| 0.083510|
-|2  |sum(x == value) | 0.020608| 0.0214090| 0.0250525| 0.021874| 0.0251195| 0.115787|
+|   |expr            |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |count           | 0.001677| 0.0019015| 0.0025086| 0.0021490| 0.0023955| 0.038174|
+|2  |sum(x == value) | 0.017422| 0.0176605| 0.0182435| 0.0177825| 0.0179710| 0.028087|
 
 
-|   |expr            |      min|       lq|     mean|   median|       uq|      max|
-|:--|:---------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |count           |  1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |sum(x == value) | 10.04778| 8.537986| 5.769853| 7.120443| 6.792726| 1.386505|
+|   |expr            |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |count           |  1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |sum(x == value) | 10.38879| 9.287668| 7.272254| 8.274779| 7.501983| 0.7357626|
+
 _Figure: Benchmarking of count() and sum(x == value)() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,double,n = 10000,benchmark.png)
+
+![](figures/count,double,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -284,8 +298,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on double+n = 10000 data.
 > x <- data[["n = 100000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067294 163.9    5723390 305.7  5723390 305.7
-Vcells 16153074 123.3   34160494 260.7 48893834 373.1
+Ncells  3229320 172.5    5709258 305.0  5709258 305.0
+Vcells 17351639 132.4   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -295,16 +309,18 @@ _Table: Benchmarking of count() and sum(x == value)() on double+n = 100000 data.
 
 |   |expr            |      min|        lq|      mean|    median|        uq|      max|
 |:--|:---------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |count           | 0.001668| 0.0019405| 0.0027654| 0.0024245| 0.0029080| 0.027365|
-|2  |sum(x == value) | 0.166958| 0.1685805| 0.2014918| 0.1712450| 0.2666985| 0.290801|
+|1  |count           | 0.001681| 0.0018845| 0.0026881| 0.0022020| 0.0028000| 0.028854|
+|2  |sum(x == value) | 0.167430| 0.1688190| 0.1710085| 0.1694525| 0.1707535| 0.205628|
 
 
-|   |expr            |      min|       lq|     mean|   median|     uq|      max|
-|:--|:---------------|--------:|--------:|--------:|--------:|------:|--------:|
-|1  |count           |   1.0000|  1.00000|  1.00000|  1.00000|  1.000|  1.00000|
-|2  |sum(x == value) | 100.0947| 86.87477| 72.86223| 70.63106| 91.712| 10.62675|
+|   |expr            |      min|       lq|    mean|   median|       uq|      max|
+|:--|:---------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |count           |  1.00000|  1.00000|  1.0000|  1.00000|  1.00000| 1.000000|
+|2  |sum(x == value) | 99.60143| 89.58291| 63.6164| 76.95391| 60.98339| 7.126499|
+
 _Figure: Benchmarking of count() and sum(x == value)() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,double,n = 100000,benchmark.png)
+
+![](figures/count,double,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -312,8 +328,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on double+n = 100000 data
 > x <- data[["n = 1000000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067357 163.9    5723390 305.7  5723390 305.7
-Vcells 16153446 123.3   34160494 260.7 48893834 373.1
+Ncells  3229383 172.5    5709258 305.0  5709258 305.0
+Vcells 17352014 132.4   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -321,18 +337,20 @@ _Table: Benchmarking of count() and sum(x == value)() on double+n = 1000000 data
 
 
 
-|   |expr            |      min|        lq|      mean|   median|       uq|      max|
-|:--|:---------------|--------:|---------:|---------:|--------:|--------:|--------:|
-|1  |count           | 0.001670| 0.0019185| 0.0067724| 0.002494| 0.011863| 0.024028|
-|2  |sum(x == value) | 1.735492| 2.7002485| 2.7906536| 2.706069| 2.714231| 9.079358|
+|   |expr            |      min|        lq|      mean|   median|       uq|       max|
+|:--|:---------------|--------:|---------:|---------:|--------:|--------:|---------:|
+|1  |count           | 0.001665| 0.0020285| 0.0078366| 0.007264| 0.012295|  0.025685|
+|2  |sum(x == value) | 1.730855| 2.7169495| 3.0016203| 2.744386| 2.806246| 14.117200|
 
 
-|   |expr            |      min|       lq|     mean|   median|      uq|      max|
-|:--|:---------------|--------:|--------:|--------:|--------:|-------:|--------:|
-|1  |count           |    1.000|    1.000|   1.0000|    1.000|   1.000|   1.0000|
-|2  |sum(x == value) | 1039.217| 1407.479| 412.0646| 1085.032| 228.798| 377.8657|
+|   |expr            |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |count           |    1.000|    1.000|   1.0000|   1.0000|   1.0000|   1.0000|
+|2  |sum(x == value) | 1039.553| 1339.388| 383.0278| 377.8064| 228.2429| 549.6282|
+
 _Figure: Benchmarking of count() and sum(x == value)() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,double,n = 1000000,benchmark.png)
+
+![](figures/count,double,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
@@ -340,8 +358,8 @@ _Figure: Benchmarking of count() and sum(x == value)() on double+n = 1000000 dat
 > x <- data[["n = 10000000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3067420 163.9    5723390 305.7  5723390 305.7
-Vcells 16153488 123.3   34160494 260.7 48893834 373.1
+Ncells  3229446 172.5    5709258 305.0  5709258 305.0
+Vcells 17352056 132.4   38296314 292.2 57084605 435.6
 > stats <- microbenchmark(count = count(x, value), `sum(x == value)` = sum(x == value), unit = "ms")
 ```
 
@@ -349,18 +367,20 @@ _Table: Benchmarking of count() and sum(x == value)() on double+n = 10000000 dat
 
 
 
-|   |expr            |       min|        lq|       mean|     median|        uq|       max|
-|:--|:---------------|---------:|---------:|----------:|----------:|---------:|---------:|
-|1  |count           |  0.001667|  0.002101|  0.0119535|  0.0030975|  0.023156|  0.028088|
-|2  |sum(x == value) | 27.089152| 27.152965| 29.8863742| 27.2332205| 34.460695| 41.548283|
+|   |expr            |      min|         lq|       mean|     median|         uq|       max|
+|:--|:---------------|--------:|----------:|----------:|----------:|----------:|---------:|
+|1  |count           |  0.00170|  0.0021225|  0.0117215|  0.0030785|  0.0215545|  0.036833|
+|2  |sum(x == value) | 27.04751| 27.3330855| 30.7959116| 27.8625050| 28.7366065| 44.825225|
 
 
-|   |expr            |      min|       lq|     mean| median|       uq|      max|
-|:--|:---------------|--------:|--------:|--------:|------:|--------:|--------:|
-|1  |count           |     1.00|     1.00|    1.000|      1|    1.000|    1.000|
-|2  |sum(x == value) | 16250.24| 12923.83| 2500.215|   8792| 1488.197| 1479.218|
+|   |expr            |     min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |count           |     1.0|     1.00|    1.000|    1.000|    1.000|    1.000|
+|2  |sum(x == value) | 15910.3| 12877.78| 2627.301| 9050.676| 1333.207| 1216.985|
+
 _Figure: Benchmarking of count() and sum(x == value)() on double+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/count,double,n = 10000000,benchmark.png)
+
+![](figures/count,double,n=10000000,benchmark.png)
 
 
 
@@ -420,7 +440,7 @@ loaded via a namespace (and not attached):
 [73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
 [76] coda_0.19-3         
 ```
-Total processing time was 17.99 secs.
+Total processing time was 19.52 secs.
 
 
 ### Reproducibility
@@ -429,15 +449,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('count')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2019-09-10 18:38:35 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 20:57:56 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

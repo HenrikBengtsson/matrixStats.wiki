@@ -79,57 +79,63 @@ _Table: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+pro
 
 |   |expr                  |      min|        lq|      mean|    median|        uq|      max|
 |:--|:---------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colProds w/ direct    | 0.011580| 0.0123890| 0.0129830| 0.0127700| 0.0133310| 0.026124|
-|2  |colProds w/ expSumLog | 0.017994| 0.0191000| 0.0200286| 0.0199255| 0.0205345| 0.033816|
-|3  |apply+prod            | 0.026367| 0.0274665| 0.0282898| 0.0280730| 0.0285525| 0.041478|
-|4  |apply+product         | 0.035423| 0.0364395| 0.0383012| 0.0369070| 0.0374720| 0.146698|
+|1  |colProds w/ direct    | 0.008800| 0.0094145| 0.0099799| 0.0098050| 0.0102595| 0.021529|
+|2  |colProds w/ expSumLog | 0.014226| 0.0148440| 0.0154650| 0.0155405| 0.0158780| 0.019312|
+|3  |apply+prod            | 0.020025| 0.0210960| 0.0215453| 0.0214540| 0.0218900| 0.028227|
+|4  |apply+product         | 0.027252| 0.0277515| 0.0293899| 0.0280850| 0.0284865| 0.123770|
 
 
-|   |expr                  |      min|       lq|     mean|   median|       uq|      max|
-|:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colProds w/ expSumLog | 1.553886| 1.541690| 1.542677| 1.560337| 1.540357| 1.294442|
-|3  |apply+prod            | 2.276943| 2.217007| 2.178987| 2.198355| 2.141812| 1.587735|
-|4  |apply+product         | 3.058981| 2.941279| 2.950099| 2.890133| 2.810892| 5.615449|
+|   |expr                  |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |colProds w/ expSumLog | 1.616591| 1.576717| 1.549612| 1.584957| 1.547639| 0.8970226|
+|3  |apply+prod            | 2.275568| 2.240799| 2.158871| 2.188067| 2.133632| 1.3111152|
+|4  |apply+product         | 3.096818| 2.947740| 2.944905| 2.864355| 2.776597| 5.7489897|
+
 _Table: Benchmarking of rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on 10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                  |      min|        lq|      mean|    median|        uq|      max|
 |:--|:---------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowProds w/ direct    | 0.011341| 0.0120015| 0.0128090| 0.0126380| 0.0131600| 0.027273|
-|2  |rowProds w/ expSumLog | 0.017949| 0.0189985| 0.0202432| 0.0196790| 0.0202780| 0.045778|
-|3  |apply+prod            | 0.024980| 0.0266040| 0.0283616| 0.0270825| 0.0280355| 0.115458|
-|4  |apply+product         | 0.033081| 0.0348485| 0.0358798| 0.0354975| 0.0363525| 0.049513|
+|1  |rowProds w/ direct    | 0.008971| 0.0094915| 0.0101705| 0.0100415| 0.0104500| 0.020142|
+|2  |rowProds w/ expSumLog | 0.014368| 0.0149075| 0.0159106| 0.0156585| 0.0162505| 0.041111|
+|3  |apply+prod            | 0.019603| 0.0206265| 0.0223654| 0.0212315| 0.0216405| 0.103849|
+|4  |apply+product         | 0.026428| 0.0273865| 0.0279480| 0.0276900| 0.0281740| 0.037545|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|      max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowProds w/ expSumLog | 1.582665| 1.583011| 1.580386| 1.557129| 1.540882| 1.678510|
-|3  |apply+prod            | 2.202628| 2.216723| 2.214189| 2.142942| 2.130357| 4.233418|
-|4  |apply+product         | 2.916939| 2.903679| 2.801136| 2.808791| 2.762348| 1.815459|
+|2  |rowProds w/ expSumLog | 1.601605| 1.570616| 1.564385| 1.559379| 1.555072| 2.041059|
+|3  |apply+prod            | 2.185152| 2.173155| 2.199039| 2.114375| 2.070861| 5.155843|
+|4  |apply+product         | 2.945937| 2.885371| 2.747940| 2.757556| 2.696077| 1.864016|
+
 _Figure: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+prod() and apply+product() on 10x10 data  as well as rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
-![](figures/colProds w/ direct,10x10,benchmark.png)
-![](figures/rowProds w/ direct,10x10,benchmark.png)
+
+![](figures/colProds-w-direct,10x10,benchmark.png)
+
+![](figures/rowProds-w-direct,10x10,benchmark.png)
 _Table: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 10x10 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr               |    min|      lq|     mean| median|     uq|    max|
-|:--|:------------------|------:|-------:|--------:|------:|------:|------:|
-|2  |rowProds w/ direct | 11.341| 12.0015| 12.80903| 12.638| 13.160| 27.273|
-|1  |colProds w/ direct | 11.580| 12.3890| 12.98302| 12.770| 13.331| 26.124|
+|   |expr               |   min|     lq|     mean|  median|      uq|    max|
+|:--|:------------------|-----:|------:|--------:|-------:|-------:|------:|
+|1  |colProds w/ direct | 8.800| 9.4145|  9.97990|  9.8050| 10.2595| 21.529|
+|2  |rowProds w/ direct | 8.971| 9.4915| 10.17054| 10.0415| 10.4500| 20.142|
 
 
-|   |expr               |      min|       lq|     mean|   median|       uq|       max|
-|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |rowProds w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colProds w/ direct | 1.021074| 1.032288| 1.013583| 1.010445| 1.012994| 0.9578704|
+|   |expr               |      min|       lq|     mean|  median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|-------:|--------:|---------:|
+|1  |colProds w/ direct | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.0000000|
+|2  |rowProds w/ direct | 1.019432| 1.008179| 1.019102| 1.02412| 1.018568| 0.9355753|
+
 _Figure: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
-![](figures/colProds w/ direct_vs_rowProds w/ direct,10x10,benchmark.png)
+
+![](figures/colProds-w-direct_vs_rowProds-w-direct,10x10,benchmark.png)
 
 ### 100x100 matrix
 
@@ -151,59 +157,65 @@ _Table: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+pro
 
 
 
-|   |expr                  |      min|        lq|      mean|    median|       uq|      max|
-|:--|:---------------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |colProds w/ direct    | 0.144457| 0.1517085| 0.1561607| 0.1542685| 0.158864| 0.208104|
-|3  |apply+prod            | 0.237178| 0.2434030| 0.2543854| 0.2467595| 0.250258| 0.774029|
-|2  |colProds w/ expSumLog | 0.447135| 0.4643810| 0.4772094| 0.4778550| 0.485078| 0.525856|
-|4  |apply+product         | 0.547862| 0.5763525| 0.5835711| 0.5827490| 0.590990| 0.621619|
+|   |expr                  |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colProds w/ direct    | 0.114208| 0.1154645| 0.1184836| 0.1166710| 0.1191515| 0.168758|
+|3  |apply+prod            | 0.185868| 0.1880695| 0.1918381| 0.1896675| 0.1931980| 0.212631|
+|2  |colProds w/ expSumLog | 0.362362| 0.3652075| 0.3701785| 0.3678675| 0.3719820| 0.397963|
+|4  |apply+product         | 0.444140| 0.4475500| 0.4544683| 0.4501985| 0.4545590| 0.594481|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|      max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |apply+prod            | 1.641859| 1.604412| 1.628998| 1.599546| 1.575297| 3.719434|
-|2  |colProds w/ expSumLog | 3.095281| 3.061008| 3.055888| 3.097554| 3.053417| 2.526890|
-|4  |apply+product         | 3.792561| 3.799078| 3.736992| 3.777498| 3.720100| 2.987059|
+|3  |apply+prod            | 1.627452| 1.628808| 1.619111| 1.625661| 1.621448| 1.259976|
+|2  |colProds w/ expSumLog | 3.172825| 3.162942| 3.124301| 3.153033| 3.121925| 2.358188|
+|4  |apply+product         | 3.888869| 3.876083| 3.835705| 3.858701| 3.814967| 3.522683|
+
 _Table: Benchmarking of rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on 100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                  |      min|        lq|      mean|    median|        uq|      max|
 |:--|:---------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowProds w/ direct    | 0.148423| 0.1551140| 0.1575459| 0.1560250| 0.1591120| 0.207531|
-|3  |apply+prod            | 0.184647| 0.1914855| 0.1961683| 0.1949540| 0.2005480| 0.229503|
-|2  |rowProds w/ expSumLog | 0.467267| 0.4835790| 0.4883996| 0.4861520| 0.4919035| 0.599971|
-|4  |apply+product         | 0.506804| 0.5257405| 0.5312498| 0.5307215| 0.5358670| 0.648763|
+|1  |rowProds w/ direct    | 0.115724| 0.1179720| 0.1204872| 0.1190215| 0.1209745| 0.167360|
+|3  |apply+prod            | 0.144730| 0.1471305| 0.1543799| 0.1487155| 0.1518415| 0.540496|
+|2  |rowProds w/ expSumLog | 0.366354| 0.3695335| 0.3764591| 0.3714560| 0.3754380| 0.508744|
+|4  |apply+product         | 0.402775| 0.4066835| 0.4141205| 0.4104350| 0.4154095| 0.519079|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|      max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |apply+prod            | 1.244059| 1.234482| 1.245150| 1.249505| 1.260420| 1.105873|
-|2  |rowProds w/ expSumLog | 3.148211| 3.117572| 3.100046| 3.115860| 3.091555| 2.890995|
-|4  |apply+product         | 3.414592| 3.389381| 3.372031| 3.401516| 3.367860| 3.126102|
+|3  |apply+prod            | 1.250648| 1.247165| 1.281297| 1.249484| 1.255153| 3.229541|
+|2  |rowProds w/ expSumLog | 3.165757| 3.132383| 3.124474| 3.120915| 3.103447| 3.039818|
+|4  |apply+product         | 3.480479| 3.447288| 3.437050| 3.448411| 3.433860| 3.101571|
+
 _Figure: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+prod() and apply+product() on 100x100 data  as well as rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
-![](figures/colProds w/ direct,100x100,benchmark.png)
-![](figures/rowProds w/ direct,100x100,benchmark.png)
+
+![](figures/colProds-w-direct,100x100,benchmark.png)
+
+![](figures/rowProds-w-direct,100x100,benchmark.png)
 _Table: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 100x100 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr               |     min|       lq|     mean|   median|      uq|     max|
-|:--|:------------------|-------:|--------:|--------:|--------:|-------:|-------:|
-|1  |colProds w/ direct | 144.457| 151.7085| 156.1607| 154.2685| 158.864| 208.104|
-|2  |rowProds w/ direct | 148.423| 155.1140| 157.5459| 156.0250| 159.112| 207.531|
+|   |expr               |     min|       lq|     mean|   median|       uq|     max|
+|:--|:------------------|-------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colProds w/ direct | 114.208| 115.4645| 118.4836| 116.6710| 119.1515| 168.758|
+|2  |rowProds w/ direct | 115.724| 117.9720| 120.4872| 119.0215| 120.9745| 167.360|
 
 
-|   |expr               |      min|       lq|     mean|   median|       uq|       max|
-|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colProds w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowProds w/ direct | 1.027454| 1.022448| 1.008871| 1.011386| 1.001561| 0.9972466|
+|   |expr               |      min|       lq|    mean|   median|     uq|       max|
+|:--|:------------------|--------:|--------:|-------:|--------:|------:|---------:|
+|1  |colProds w/ direct | 1.000000| 1.000000| 1.00000| 1.000000| 1.0000| 1.0000000|
+|2  |rowProds w/ direct | 1.013274| 1.021717| 1.01691| 1.020146| 1.0153| 0.9917159|
+
 _Figure: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
-![](figures/colProds w/ direct_vs_rowProds w/ direct,100x100,benchmark.png)
+
+![](figures/colProds-w-direct_vs_rowProds-w-direct,100x100,benchmark.png)
 
 ### 1000x10 matrix
 
@@ -227,57 +239,63 @@ _Table: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+pro
 
 |   |expr                  |      min|        lq|      mean|    median|        uq|      max|
 |:--|:---------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colProds w/ direct    | 0.071227| 0.0758050| 0.0781151| 0.0778195| 0.0802080| 0.087604|
-|3  |apply+prod            | 0.152899| 0.1561275| 0.1617193| 0.1596530| 0.1636710| 0.221858|
-|2  |colProds w/ expSumLog | 0.335082| 0.3467560| 0.3548080| 0.3492510| 0.3608060| 0.437048|
-|4  |apply+product         | 0.416043| 0.4282750| 0.4344690| 0.4304135| 0.4415745| 0.473978|
+|1  |colProds w/ direct    | 0.056584| 0.0594655| 0.0608798| 0.0605925| 0.0617985| 0.076076|
+|3  |apply+prod            | 0.118388| 0.1214215| 0.1260853| 0.1234645| 0.1250075| 0.223058|
+|2  |colProds w/ expSumLog | 0.264604| 0.2671600| 0.2710972| 0.2685945| 0.2701615| 0.351917|
+|4  |apply+product         | 0.328278| 0.3319470| 0.3385626| 0.3333385| 0.3350340| 0.719578|
 
 
-|   |expr                  |      min|       lq|    mean|   median|       uq|      max|
-|:--|:---------------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |colProds w/ direct    | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|3  |apply+prod            | 2.146644| 2.059594| 2.07027| 2.051581| 2.040582| 2.532510|
-|2  |colProds w/ expSumLog | 4.704424| 4.574316| 4.54212| 4.487963| 4.498379| 4.988905|
-|4  |apply+product         | 5.841086| 5.649693| 5.56191| 5.530921| 5.505367| 5.410461|
+|   |expr                  |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |apply+prod            | 2.092252| 2.041881| 2.071054| 2.037620| 2.022824| 2.932042|
+|2  |colProds w/ expSumLog | 4.676304| 4.492689| 4.452994| 4.432801| 4.371651| 4.625861|
+|4  |apply+product         | 5.801605| 5.582178| 5.561168| 5.501316| 5.421394| 9.458673|
+
 _Table: Benchmarking of rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on 1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                  |      min|        lq|      mean|    median|        uq|      max|
 |:--|:---------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowProds w/ direct    | 0.072361| 0.0752125| 0.0777777| 0.0773245| 0.0792525| 0.091042|
-|3  |apply+prod            | 0.097746| 0.1004010| 0.1039457| 0.1033385| 0.1059100| 0.125514|
-|2  |rowProds w/ expSumLog | 0.337296| 0.3401770| 0.3481055| 0.3441930| 0.3545125| 0.377152|
-|4  |apply+product         | 0.353202| 0.3639075| 0.3731708| 0.3676055| 0.3782410| 0.511843|
+|1  |rowProds w/ direct    | 0.058456| 0.0606645| 0.0625605| 0.0625085| 0.0636825| 0.072641|
+|3  |apply+prod            | 0.076469| 0.0810880| 0.0838753| 0.0829305| 0.0848060| 0.106722|
+|2  |rowProds w/ expSumLog | 0.267670| 0.2705885| 0.2730204| 0.2723735| 0.2736355| 0.292592|
+|4  |apply+product         | 0.287905| 0.2904395| 0.2956810| 0.2922185| 0.2960595| 0.390372|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|      max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |apply+prod            | 1.350810| 1.334898| 1.336445| 1.336426| 1.336362| 1.378638|
-|2  |rowProds w/ expSumLog | 4.661295| 4.522879| 4.475645| 4.451280| 4.473203| 4.142615|
-|4  |apply+product         | 4.881110| 4.838391| 4.797913| 4.754062| 4.772607| 5.622054|
+|3  |apply+prod            | 1.308146| 1.336663| 1.340706| 1.326708| 1.331700| 1.469170|
+|2  |rowProds w/ expSumLog | 4.579000| 4.460409| 4.364101| 4.357383| 4.296871| 4.027918|
+|4  |apply+product         | 4.925157| 4.787635| 4.726320| 4.674860| 4.648993| 5.373990|
+
 _Figure: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+prod() and apply+product() on 1000x10 data  as well as rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
-![](figures/colProds w/ direct,1000x10,benchmark.png)
-![](figures/rowProds w/ direct,1000x10,benchmark.png)
+
+![](figures/colProds-w-direct,1000x10,benchmark.png)
+
+![](figures/rowProds-w-direct,1000x10,benchmark.png)
 _Table: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 1000x10 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr               |    min|      lq|     mean|  median|      uq|    max|
 |:--|:------------------|------:|-------:|--------:|-------:|-------:|------:|
-|2  |rowProds w/ direct | 72.361| 75.2125| 77.77773| 77.3245| 79.2525| 91.042|
-|1  |colProds w/ direct | 71.227| 75.8050| 78.11506| 77.8195| 80.2080| 87.604|
+|1  |colProds w/ direct | 56.584| 59.4655| 60.87977| 60.5925| 61.7985| 76.076|
+|2  |rowProds w/ direct | 58.456| 60.6645| 62.56052| 62.5085| 63.6825| 72.641|
 
 
-|   |expr               |       min|       lq|     mean|   median|       uq|       max|
-|:--|:------------------|---------:|--------:|--------:|--------:|--------:|---------:|
-|2  |rowProds w/ direct | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colProds w/ direct | 0.9843286| 1.007878| 1.004337| 1.006402| 1.012056| 0.9622372|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colProds w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowProds w/ direct | 1.033084| 1.020163| 1.027608| 1.031621| 1.030486| 0.9548478|
+
 _Figure: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
-![](figures/colProds w/ direct_vs_rowProds w/ direct,1000x10,benchmark.png)
+
+![](figures/colProds-w-direct_vs_rowProds-w-direct,1000x10,benchmark.png)
 
 ### 10x1000 matrix
 
@@ -299,59 +317,65 @@ _Table: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+pro
 
 
 
-|   |expr                  |      min|       lq|     mean|    median|       uq|      max|
-|:--|:---------------------|--------:|--------:|--------:|---------:|--------:|--------:|
-|1  |colProds w/ direct    | 0.793746| 0.846609| 0.864520| 0.8618525| 0.883462| 1.089579|
-|3  |apply+prod            | 0.985625| 1.032306| 1.123774| 1.0498770| 1.071220| 6.994573|
-|2  |colProds w/ expSumLog | 1.521531| 1.601827| 1.693098| 1.6331930| 1.667916| 7.532610|
-|4  |apply+product         | 1.765920| 1.861376| 2.008674| 1.8939210| 1.923426| 7.893731|
-
-
-|   |expr                  |      min|       lq|     mean|   median|       uq|      max|
-|:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |apply+prod            | 1.241739| 1.219342| 1.299882| 1.218163| 1.212525| 6.419519|
-|2  |colProds w/ expSumLog | 1.916899| 1.892051| 1.958425| 1.894980| 1.887932| 6.913322|
-|4  |apply+product         | 2.224792| 2.198626| 2.323456| 2.197500| 2.177146| 7.244753|
-_Table: Benchmarking of rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
-
-
-
-|   |expr                  |      min|       lq|     mean|   median|        uq|      max|
-|:--|:---------------------|--------:|--------:|--------:|--------:|---------:|--------:|
-|1  |rowProds w/ direct    | 0.823357| 0.861854| 1.007845| 0.887466| 0.9049255| 6.755950|
-|3  |apply+prod            | 0.979123| 1.022115| 1.046247| 1.044337| 1.0629590| 1.216595|
-|2  |rowProds w/ expSumLog | 1.569049| 1.633989| 1.669869| 1.660291| 1.6837045| 2.757016|
-|4  |apply+product         | 1.772447| 1.852231| 2.020288| 1.896884| 1.9324130| 7.904463|
+|   |expr                  |      min|       lq|      mean|    median|        uq|      max|
+|:--|:---------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colProds w/ direct    | 0.644066| 0.684814| 0.7599742| 0.6989315| 0.7216265| 5.798954|
+|3  |apply+prod            | 0.812111| 0.834671| 0.8740589| 0.8537895| 0.8796950| 1.472521|
+|2  |colProds w/ expSumLog | 1.226847| 1.278935| 1.3722292| 1.3015150| 1.3495120| 6.507626|
+|4  |apply+product         | 1.464395| 1.505959| 1.5636033| 1.5311550| 1.5869835| 2.282037|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|       max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |apply+prod            | 1.189184| 1.185949| 1.038102| 1.176763| 1.174637| 0.1800776|
-|2  |rowProds w/ expSumLog | 1.905673| 1.895900| 1.656871| 1.870822| 1.860600| 0.4080871|
-|4  |apply+product         | 2.152708| 2.149124| 2.004562| 2.137416| 2.135439| 1.1700002|
+|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |apply+prod            | 1.260913| 1.218829| 1.150116| 1.221564| 1.219045| 0.2539287|
+|2  |colProds w/ expSumLog | 1.904847| 1.867565| 1.805626| 1.862150| 1.870098| 1.1222069|
+|4  |apply+product         | 2.273672| 2.199078| 2.057443| 2.190708| 2.199176| 0.3935256|
+
+_Table: Benchmarking of rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
+
+
+
+|   |expr                  |      min|       lq|      mean|   median|        uq|      max|
+|:--|:---------------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|1  |rowProds w/ direct    | 0.665562| 0.702727| 0.7232769| 0.715927| 0.7426305| 0.802537|
+|3  |apply+prod            | 0.798166| 0.830586| 0.8740196| 0.858047| 0.8960415| 1.202002|
+|2  |rowProds w/ expSumLog | 1.248327| 1.308507| 1.4198041| 1.349049| 1.3859660| 6.681312|
+|4  |apply+product         | 1.466300| 1.523035| 1.6262461| 1.564934| 1.6061500| 6.903179|
+
+
+|   |expr                  |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |apply+prod            | 1.199236| 1.181947| 1.208416| 1.198512| 1.206578| 1.497753|
+|2  |rowProds w/ expSumLog | 1.875598| 1.862042| 1.963016| 1.884339| 1.866293| 8.325239|
+|4  |apply+product         | 2.203101| 2.167321| 2.248442| 2.185886| 2.162785| 8.601696|
+
 _Figure: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+prod() and apply+product() on 10x1000 data  as well as rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
-![](figures/colProds w/ direct,10x1000,benchmark.png)
-![](figures/rowProds w/ direct,10x1000,benchmark.png)
+
+![](figures/colProds-w-direct,10x1000,benchmark.png)
+
+![](figures/rowProds-w-direct,10x1000,benchmark.png)
 _Table: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 10x1000 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr               |     min|      lq|     mean|   median|       uq|      max|
 |:--|:------------------|-------:|-------:|--------:|--------:|--------:|--------:|
-|1  |colProds w/ direct | 793.746| 846.609|  864.520| 861.8525| 883.4620| 1089.579|
-|2  |rowProds w/ direct | 823.357| 861.854| 1007.845| 887.4660| 904.9255| 6755.950|
+|1  |colProds w/ direct | 644.066| 684.814| 759.9742| 698.9315| 721.6265| 5798.954|
+|2  |rowProds w/ direct | 665.562| 702.727| 723.2769| 715.9270| 742.6305|  802.537|
 
 
-|   |expr               |      min|       lq|     mean|   median|       uq|      max|
-|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colProds w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowProds w/ direct | 1.037305| 1.018007| 1.165786| 1.029719| 1.024295| 6.200514|
+|   |expr               |      min|       lq|      mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|---------:|--------:|--------:|---------:|
+|1  |colProds w/ direct | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowProds w/ direct | 1.033376| 1.026158| 0.9517124| 1.024316| 1.029106| 0.1383934|
+
 _Figure: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
-![](figures/colProds w/ direct_vs_rowProds w/ direct,10x1000,benchmark.png)
+
+![](figures/colProds-w-direct_vs_rowProds-w-direct,10x1000,benchmark.png)
 
 ### 100x1000 matrix
 
@@ -375,57 +399,63 @@ _Table: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+pro
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|       max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colProds w/ direct    | 1.382421| 1.445062| 1.503662| 1.481961| 1.507575|  2.410023|
-|3  |apply+prod            | 2.179705| 2.237043| 2.874432| 2.290452| 2.325414| 17.434783|
-|2  |colProds w/ expSumLog | 4.506021| 4.587329| 5.013091| 4.695589| 4.743687| 19.345692|
-|4  |apply+product         | 5.385012| 5.509932| 5.637535| 5.582332| 5.660633|  8.651782|
+|1  |colProds w/ direct    | 1.109562| 1.120069| 1.179608| 1.139917| 1.175838|  1.720146|
+|3  |apply+prod            | 1.734878| 1.757721| 2.148371| 1.782883| 1.842180| 17.418038|
+|2  |colProds w/ expSumLog | 3.583810| 3.615213| 4.044786| 3.647726| 3.716857| 19.286408|
+|4  |apply+product         | 4.305582| 4.347441| 4.700679| 4.420883| 4.504060| 21.477891|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|      max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |apply+prod            | 1.576730| 1.548060| 1.911621| 1.545555| 1.542487| 7.234281|
-|2  |colProds w/ expSumLog | 3.259514| 3.174485| 3.333921| 3.168497| 3.146568| 8.027181|
-|4  |apply+product         | 3.895349| 3.812937| 3.749203| 3.766855| 3.754794| 3.589917|
+|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|3  |apply+prod            | 1.563570| 1.569297| 1.821258| 1.564046| 1.566695| 10.12591|
+|2  |colProds w/ expSumLog | 3.229932| 3.227670| 3.428923| 3.199993| 3.161028| 11.21208|
+|4  |apply+product         | 3.880434| 3.881404| 3.984949| 3.878250| 3.830510| 12.48609|
+
 _Table: Benchmarking of rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|       max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowProds w/ direct    | 1.441119| 1.500498| 1.974362| 1.516586| 1.554762| 17.107592|
-|3  |apply+prod            | 1.643519| 1.714677| 1.761180| 1.743112| 1.784027|  2.017509|
-|2  |rowProds w/ expSumLog | 4.532434| 4.678865| 4.885496| 4.713509| 4.815735| 19.200093|
-|4  |apply+product         | 4.778292| 4.944946| 5.326163| 4.987954| 5.108877| 19.998070|
+|1  |rowProds w/ direct    | 1.150689| 1.169666| 1.258584| 1.179300| 1.222171|  1.889199|
+|3  |apply+prod            | 1.319024| 1.338129| 1.866213| 1.355963| 1.388661| 17.378289|
+|2  |rowProds w/ expSumLog | 3.640529| 3.670341| 3.997877| 3.680613| 3.730546| 20.434404|
+|4  |apply+product         | 3.881884| 3.928486| 4.268454| 3.944160| 4.031906| 20.527597|
 
 
-|   |expr                  |      min|       lq|      mean|   median|       uq|       max|
-|:--|:---------------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |rowProds w/ direct    | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|3  |apply+prod            | 1.140446| 1.142739| 0.8920248| 1.149366| 1.147460| 0.1179306|
-|2  |rowProds w/ expSumLog | 3.145080| 3.118208| 2.4744685| 3.107973| 3.097410| 1.1223142|
-|4  |apply+product         | 3.315682| 3.295536| 2.6976633| 3.288936| 3.285954| 1.1689588|
+|   |expr                  |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|3  |apply+prod            | 1.146291| 1.144027| 1.482788| 1.149803| 1.136224|  9.19876|
+|2  |rowProds w/ expSumLog | 3.163782| 3.137939| 3.176489| 3.121015| 3.052392| 10.81644|
+|4  |apply+product         | 3.373530| 3.358639| 3.391473| 3.344492| 3.298970| 10.86577|
+
 _Figure: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+prod() and apply+product() on 100x1000 data  as well as rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
-![](figures/colProds w/ direct,100x1000,benchmark.png)
-![](figures/rowProds w/ direct,100x1000,benchmark.png)
+
+![](figures/colProds-w-direct,100x1000,benchmark.png)
+
+![](figures/rowProds-w-direct,100x1000,benchmark.png)
 _Table: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 100x1000 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr               |      min|       lq|     mean|   median|       uq|       max|
-|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colProds w/ direct | 1.382421| 1.445062| 1.503662| 1.481961| 1.507575|  2.410023|
-|2  |rowProds w/ direct | 1.441119| 1.500498| 1.974362| 1.516586| 1.554762| 17.107592|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colProds w/ direct | 1.109562| 1.120069| 1.179608| 1.139917| 1.175838| 1.720146|
+|2  |rowProds w/ direct | 1.150689| 1.169666| 1.258584| 1.179300| 1.222171| 1.889199|
 
 
-|   |expr               |     min|       lq|     mean|   median|     uq|      max|
-|:--|:------------------|-------:|--------:|--------:|--------:|------:|--------:|
-|1  |colProds w/ direct | 1.00000| 1.000000| 1.000000| 1.000000| 1.0000| 1.000000|
-|2  |rowProds w/ direct | 1.04246| 1.038362| 1.313035| 1.023364| 1.0313| 7.098518|
+|   |expr               |      min|      lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colProds w/ direct | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowProds w/ direct | 1.037066| 1.04428| 1.066951| 1.034549| 1.039405| 1.098278|
+
 _Figure: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
-![](figures/colProds w/ direct_vs_rowProds w/ direct,100x1000,benchmark.png)
+
+![](figures/colProds-w-direct_vs_rowProds-w-direct,100x1000,benchmark.png)
 
 ### 1000x100 matrix
 
@@ -447,59 +477,65 @@ _Table: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+pro
 
 
 
-|   |expr                  |      min|        lq|      mean|    median|        uq|       max|
-|:--|:---------------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colProds w/ direct    | 0.443366| 0.4607050| 0.5434018| 0.4721725| 0.4802065|  7.581787|
-|3  |apply+prod            | 0.777977| 0.8077215| 1.0274542| 0.8278900| 0.8390170|  7.702359|
-|2  |colProds w/ expSumLog | 2.903982| 3.0380775| 3.0819089| 3.0966760| 3.1192765|  3.478762|
-|4  |apply+product         | 3.247608| 3.4021055| 3.5802682| 3.4483070| 3.4834035| 10.475362|
+|   |expr                  |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colProds w/ direct    | 0.363557| 0.3716730| 0.3887810| 0.3839445| 0.3921995| 0.477998|
+|3  |apply+prod            | 0.640136| 0.6542385| 0.9097683| 0.6858240| 0.7200375| 7.951854|
+|2  |colProds w/ expSumLog | 2.418585| 2.4573250| 2.5319060| 2.4730465| 2.4955020| 3.160826|
+|4  |apply+product         | 2.732607| 2.7511875| 2.9202926| 2.7832505| 2.8313660| 9.714860|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|       max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |apply+prod            | 1.754706| 1.753229| 1.890782| 1.753363| 1.747200| 1.0159028|
-|2  |colProds w/ expSumLog | 6.549853| 6.594410| 5.671510| 6.558357| 6.495698| 0.4588314|
-|4  |apply+product         | 7.324892| 7.384564| 6.588620| 7.303066| 7.253970| 1.3816482|
+|1  |colProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|3  |apply+prod            | 1.760758| 1.760253| 2.340053| 1.786258| 1.835896| 16.635747|
+|2  |colProds w/ expSumLog | 6.652561| 6.611524| 6.512422| 6.441156| 6.362838|  6.612634|
+|4  |apply+product         | 7.516310| 7.402172| 7.511408| 7.249096| 7.219198| 20.324060|
+
 _Table: Benchmarking of rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on 1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                  |      min|        lq|      mean|    median|       uq|       max|
-|:--|:---------------------|--------:|---------:|---------:|---------:|--------:|---------:|
-|1  |rowProds w/ direct    | 0.718788| 0.7506545| 0.9107702| 0.7654630| 0.780381|  8.024124|
-|3  |apply+prod            | 0.808927| 0.8447730| 1.0374082| 0.8598105| 0.876453| 11.534645|
-|2  |rowProds w/ expSumLog | 3.272519| 3.3899500| 3.4358792| 3.4575070| 3.472935|  3.617563|
-|4  |apply+product         | 3.324643| 3.4441795| 3.6384971| 3.5031020| 3.529917| 10.749708|
+|   |expr                  |      min|       lq|      mean|   median|        uq|       max|
+|:--|:---------------------|--------:|--------:|---------:|--------:|---------:|---------:|
+|1  |rowProds w/ direct    | 0.594052| 0.602855| 0.7037156| 0.609530| 0.6415405|  7.690274|
+|3  |apply+prod            | 0.666871| 0.684659| 0.7341861| 0.715175| 0.7453200|  1.080402|
+|2  |rowProds w/ expSumLog | 2.701753| 2.731766| 2.9677295| 2.741329| 2.7817565| 10.744616|
+|4  |apply+product         | 2.767487| 2.815783| 3.0263775| 2.830687| 2.8881060| 15.105563|
 
 
 |   |expr                  |      min|       lq|     mean|   median|       uq|       max|
 |:--|:---------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |rowProds w/ direct    | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |apply+prod            | 1.125404| 1.125382| 1.139045| 1.123255| 1.123109| 1.4374959|
-|2  |rowProds w/ expSumLog | 4.552829| 4.515992| 3.772498| 4.516883| 4.450306| 0.4508359|
-|4  |apply+product         | 4.625346| 4.588235| 3.994967| 4.576448| 4.523325| 1.3396737|
+|3  |apply+prod            | 1.122580| 1.135694| 1.043300| 1.173322| 1.161766| 0.1404894|
+|2  |rowProds w/ expSumLog | 4.548008| 4.531382| 4.217229| 4.497448| 4.336057| 1.3971695|
+|4  |apply+product         | 4.658661| 4.670746| 4.300569| 4.644050| 4.501830| 1.9642425|
+
 _Figure: Benchmarking of colProds w/ direct(), colProds w/ expSumLog(), apply+prod() and apply+product() on 1000x100 data  as well as rowProds w/ direct(), rowProds w/ expSumLog(), apply+prod() and apply+product() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
-![](figures/colProds w/ direct,1000x100,benchmark.png)
-![](figures/rowProds w/ direct,1000x100,benchmark.png)
+
+![](figures/colProds-w-direct,1000x100,benchmark.png)
+
+![](figures/rowProds-w-direct,1000x100,benchmark.png)
 _Table: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 1000x100 data (original and transposed).  The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr               |     min|       lq|     mean|   median|       uq|      max|
-|:--|:------------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colProds w/ direct | 443.366| 460.7050| 543.4018| 472.1725| 480.2065| 7581.787|
-|2  |rowProds w/ direct | 718.788| 750.6545| 910.7703| 765.4630| 780.3810| 8024.124|
+|   |expr               |     min|      lq|     mean|   median|       uq|      max|
+|:--|:------------------|-------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colProds w/ direct | 363.557| 371.673| 388.7810| 383.9445| 392.1995|  477.998|
+|2  |rowProds w/ direct | 594.052| 602.855| 703.7156| 609.5300| 641.5405| 7690.274|
 
 
-|   |expr               |      min|      lq|     mean|   median|       uq|      max|
-|:--|:------------------|--------:|-------:|--------:|--------:|--------:|--------:|
-|1  |colProds w/ direct | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowProds w/ direct | 1.621207| 1.62936| 1.676053| 1.621151| 1.625095| 1.058342|
+|   |expr               |   min|       lq|     mean|   median|      uq|      max|
+|:--|:------------------|-----:|--------:|--------:|--------:|-------:|--------:|
+|1  |colProds w/ direct | 1.000| 1.000000| 1.000000| 1.000000| 1.00000|  1.00000|
+|2  |rowProds w/ direct | 1.634| 1.622004| 1.810057| 1.587547| 1.63575| 16.08851|
+
 _Figure: Benchmarking of colProds w/ direct() and rowProds w/ direct() on 1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
-![](figures/colProds w/ direct_vs_rowProds w/ direct,1000x100,benchmark.png)
+
+![](figures/colProds-w-direct_vs_rowProds-w-direct,1000x100,benchmark.png)
 
 
 
@@ -524,42 +560,42 @@ locale:
 [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] grid      stats     graphics  grDevices utils     datasets  methods  
-[8] base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
- [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
- [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
-[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
-[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
+[1] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[4] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[7] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
  [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
- [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
- [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
-[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
-[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
-[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
-[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
-[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
-[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
-[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
-[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
-[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
-[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
-[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
-[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
-[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
-[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
-[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
-[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
-[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
-[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
-[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
-[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
+ [4] network_1.15         assertthat_0.2.1     highr_0.8           
+ [7] stats4_3.6.1         blob_1.2.0           robustbase_0.93-5   
+[10] pillar_1.4.2         RSQLite_2.1.2        backports_1.1.4     
+[13] lattice_0.20-38      glue_1.3.1           digest_0.6.20       
+[16] colorspace_1.4-1     sandwich_2.5-1       Matrix_1.2-17       
+[19] XML_3.98-1.20        lpSolve_5.6.13.3     pkgconfig_2.0.2     
+[22] genefilter_1.66.0    purrr_0.3.2          ergm_3.10.4         
+[25] xtable_1.8-4         mvtnorm_1.0-11       scales_1.0.0        
+[28] tibble_2.1.3         annotate_1.62.0      IRanges_2.18.2      
+[31] TH.data_1.0-10       withr_2.1.2          BiocGenerics_0.30.0 
+[34] lazyeval_0.2.2       mime_0.7             survival_2.44-1.1   
+[37] magrittr_1.5         crayon_1.3.4         statnet.common_4.3.0
+[40] memoise_1.1.0        laeken_0.5.0         R.cache_0.13.0      
+[43] MASS_7.3-51.4        R.rsp_0.43.1         tools_3.6.1         
+[46] multcomp_1.4-10      S4Vectors_0.22.1     trust_0.1-7         
+[49] munsell_0.5.0        AnnotationDbi_1.46.1 compiler_3.6.1      
+[52] rlang_0.4.0          grid_3.6.1           RCurl_1.95-4.12     
+[55] cwhmisc_6.6          rappdirs_0.3.1       labeling_0.3        
+[58] bitops_1.0-6         base64enc_0.1-3      boot_1.3-23         
+[61] gtable_0.3.0         codetools_0.2-16     DBI_1.0.0           
+[64] markdown_1.1         R6_2.4.0             zoo_1.8-6           
+[67] dplyr_0.8.3          bit_1.1-14           zeallot_0.1.0       
+[70] parallel_3.6.1       Rcpp_1.0.2           vctrs_0.2.0         
+[73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
+[76] coda_0.19-3         
 ```
-Total processing time was 19.45 secs.
+Total processing time was 17.46 secs.
 
 
 ### Reproducibility
@@ -568,15 +604,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('colProds')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2019-09-10 15:13:15 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 20:49:13 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

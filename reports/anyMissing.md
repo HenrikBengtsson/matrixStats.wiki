@@ -64,8 +64,8 @@ as below
 > x <- data[["n = 1000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3082053 164.6    4823098 257.6  4823098 257.6
-Vcells 32229572 245.9   56662472 432.4 61159414 466.7
+Ncells  3053217 163.1    5709258 305.0  5709258 305.0
+Vcells 32116601 245.1   54055058 412.5 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -75,27 +75,29 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 100
 
 |   |expr       |      min|       lq|      mean|    median|        uq|      max|
 |:--|:----------|--------:|--------:|---------:|---------:|---------:|--------:|
-|2  |anyNA      | 0.000358| 0.000368| 0.0005454| 0.0003820| 0.0003960| 0.016073|
-|1  |anyMissing | 0.000929| 0.000948| 0.0011480| 0.0009685| 0.0009910| 0.016372|
-|3  |any_is.na  | 0.002288| 0.002384| 0.0026537| 0.0024530| 0.0025755| 0.018729|
+|2  |anyNA      | 0.000359| 0.000365| 0.0004554| 0.0003780| 0.0003855| 0.008082|
+|1  |anyMissing | 0.000934| 0.000949| 0.0010638| 0.0009780| 0.0010110| 0.007846|
+|3  |any_is.na  | 0.002283| 0.002359| 0.0025444| 0.0024015| 0.0024980| 0.011989|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |anyMissing | 2.594972| 2.576087| 2.104976| 2.535340| 2.502525| 1.018603|
-|3  |any_is.na  | 6.391062| 6.478261| 4.865887| 6.421466| 6.503788| 1.165246|
+|   |expr       |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |anyMissing | 2.601671| 2.600000| 2.336181| 2.587302| 2.622568| 0.9707993|
+|3  |any_is.na  | 6.359331| 6.463014| 5.587509| 6.353175| 6.479896| 1.4834199|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,integer,n = 1000,benchmark.png)
+
+![](figures/anyMissing,integer,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
 ```r
 > x <- data[["n = 10000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078797 164.5    4823098 257.6  4823098 257.6
-Vcells 10591927  80.9   45329978 345.9 61159414 466.7
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050100 162.9    5709258  305  5709258 305.0
+Vcells 10479057  80.0   43244047  330 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -103,29 +105,31 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 100
 
 
 
-|   |expr       |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------|--------:|---------:|---------:|---------:|--------:|--------:|
-|2  |anyNA      | 0.002737| 0.0027785| 0.0041184| 0.0028895| 0.005787| 0.007334|
-|1  |anyMissing | 0.005693| 0.0058500| 0.0082524| 0.0064450| 0.010785| 0.016041|
-|3  |any_is.na  | 0.017230| 0.0178360| 0.0229517| 0.0216965| 0.027504| 0.040959|
+|   |expr       |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |anyNA      | 0.002735| 0.0027680| 0.0028186| 0.0027845| 0.0028250| 0.004756|
+|1  |anyMissing | 0.005714| 0.0057795| 0.0059961| 0.0058725| 0.0059715| 0.015570|
+|3  |any_is.na  | 0.017282| 0.0176325| 0.0183324| 0.0177625| 0.0179375| 0.039756|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|     max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|-------:|
-|2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|1  |anyMissing | 2.080015| 2.105453| 2.003790| 2.230490| 1.863660| 2.18721|
-|3  |any_is.na  | 6.295214| 6.419291| 5.572933| 7.508738| 4.752722| 5.58481|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |anyMissing | 2.089214| 2.087970| 2.127348| 2.108996| 2.113805| 3.273760|
+|3  |any_is.na  | 6.318830| 6.370123| 6.504126| 6.379063| 6.349558| 8.359125|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,integer,n = 10000,benchmark.png)
+
+![](figures/anyMissing,integer,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
 ```r
 > x <- data[["n = 100000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078869 164.5    4823098 257.6  4823098 257.6
-Vcells 10592487  80.9   36263983 276.7 61159414 466.7
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050172 162.9    5709258  305  5709258 305.0
+Vcells 10479617  80.0   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -133,29 +137,31 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 100
 
 
 
-|   |expr       |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |anyNA      | 0.026290| 0.0263745| 0.0265329| 0.0264230| 0.0266160| 0.028429|
-|1  |anyMissing | 0.052336| 0.0524830| 0.0530582| 0.0526645| 0.0528595| 0.076891|
-|3  |any_is.na  | 0.165145| 0.2681215| 0.2513768| 0.2695730| 0.2722390| 0.287597|
+|   |expr       |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |anyNA      | 0.026117| 0.0261990| 0.0263233| 0.026240| 0.0263320| 0.028237|
+|1  |anyMissing | 0.052362| 0.0524585| 0.0534622| 0.052539| 0.0527015| 0.088928|
+|3  |any_is.na  | 0.165082| 0.1665155| 0.2059161| 0.167865| 0.2737035| 0.319562|
 
 
-|   |expr       |      min|        lq|     mean|    median|        uq|       max|
-|:--|:----------|--------:|---------:|--------:|---------:|---------:|---------:|
-|2  |anyNA      | 1.000000|  1.000000| 1.000000|  1.000000|  1.000000|  1.000000|
-|1  |anyMissing | 1.990719|  1.989915| 1.999716|  1.993131|  1.986005|  2.704668|
-|3  |any_is.na  | 6.281666| 10.165937| 9.474160| 10.202210| 10.228397| 10.116325|
+|   |expr       |      min|       lq|     mean|   median|        uq|       max|
+|:--|:----------|--------:|--------:|--------:|--------:|---------:|---------:|
+|2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|  1.000000|
+|1  |anyMissing | 2.004901| 2.002309| 2.030979| 2.002248|  2.001424|  3.149343|
+|3  |any_is.na  | 6.320864| 6.355796| 7.822567| 6.397294| 10.394330| 11.317137|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,integer,n = 100000,benchmark.png)
+
+![](figures/anyMissing,integer,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
 ```r
 > x <- data[["n = 1000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3078941 164.5    4823098 257.6  4823098 257.6
-Vcells 10592535  80.9   36263983 276.7 61159414 466.7
+           used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050244  163    5709258  305  5709258 305.0
+Vcells 10479666   80   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -163,29 +169,31 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 100
 
 
 
-|   |expr       |      min|       lq|      mean|   median|        uq|       max|
-|:--|:----------|--------:|--------:|---------:|--------:|---------:|---------:|
-|2  |anyNA      | 0.281888| 0.309991| 0.3468508| 0.340435| 0.3635535|  0.691076|
-|1  |anyMissing | 0.539198| 0.578351| 0.6240683| 0.608852| 0.6317430|  1.791902|
-|3  |any_is.na  | 1.688832| 2.882335| 3.0982122| 3.069254| 3.1787095| 14.420548|
+|   |expr       |      min|       lq|      mean|    median|        uq|       max|
+|:--|:----------|--------:|--------:|---------:|---------:|---------:|---------:|
+|2  |anyNA      | 0.259394| 0.271498| 0.3292668| 0.3153795| 0.3550220|  0.741998|
+|1  |anyMissing | 0.514958| 0.521802| 0.5666086| 0.5361985| 0.5619805|  0.933253|
+|3  |any_is.na  | 1.647475| 2.685594| 2.9601964| 2.7435330| 2.9737855| 12.192548|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|---------:|
 |2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|1  |anyMissing | 1.912809| 1.865703| 1.799242| 1.788453| 1.737689|  2.592916|
-|3  |any_is.na  | 5.991145| 9.298125| 8.932407| 9.015683| 8.743443| 20.866805|
+|1  |anyMissing | 1.985235| 1.921937| 1.720819| 1.700169| 1.582946|  1.257757|
+|3  |any_is.na  | 6.351246| 9.891763| 8.990265| 8.699148| 8.376342| 16.432050|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,integer,n = 1000000,benchmark.png)
+
+![](figures/anyMissing,integer,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
 ```r
 > x <- data[["n = 10000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079013 164.5    4823098 257.6  4823098 257.6
-Vcells 10592583  80.9   36263983 276.7 61159414 466.7
+           used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050316  163    5709258  305  5709258 305.0
+Vcells 10479714   80   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -193,20 +201,22 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 100
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|        max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|----------:|
-|2  |anyNA      |  3.179357|  3.248429|  3.493032|  3.320328|  3.504975|   6.619939|
-|1  |anyMissing |  5.258174|  5.488607|  5.818723|  5.567710|  5.732840|  11.317659|
-|3  |any_is.na  | 26.702672| 27.970236| 33.803584| 28.670959| 31.164956| 285.633208|
+|   |expr       |       min|        lq|      mean|    median|        uq|       max|
+|:--|:----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |anyNA      |  3.192648|  3.210021|  3.290707|  3.221774|  3.278016|  3.804310|
+|1  |anyMissing |  5.256905|  5.275116|  5.377196|  5.310230|  5.413356|  6.648744|
+|3  |any_is.na  | 26.604766| 27.029503| 29.775117| 27.262952| 30.022492| 40.988404|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|---------:|
 |2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|1  |anyMissing | 1.653848| 1.689619| 1.665809| 1.676855| 1.635629|  1.709632|
-|3  |any_is.na  | 8.398765| 8.610387| 9.677434| 8.634978| 8.891634| 43.147408|
+|1  |anyMissing | 1.646566| 1.643328| 1.634055| 1.648231| 1.651412|  1.747687|
+|3  |any_is.na  | 8.333135| 8.420352| 9.048243| 8.462092| 9.158739| 10.774202|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,integer,n = 10000000,benchmark.png)
+
+![](figures/anyMissing,integer,n=10000000,benchmark.png)
 
 
 
@@ -246,9 +256,9 @@ _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on integer+n = 10
 ```r
 > x <- data[["n = 1000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079088 164.5    4823098 257.6  4823098 257.6
-Vcells 16148601 123.3   36263983 276.7 61159414 466.7
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050391 163.0    5709258  305  5709258 305.0
+Vcells 16035729 122.4   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -258,27 +268,29 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 1000
 
 |   |expr       |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|2  |anyNA      | 0.000502| 0.0005280| 0.0005856| 0.0005380| 0.0005500| 0.004709|
-|1  |anyMissing | 0.000925| 0.0009525| 0.0011223| 0.0009895| 0.0010355| 0.011554|
-|3  |any_is.na  | 0.002275| 0.0023775| 0.0025609| 0.0024270| 0.0025345| 0.012001|
+|2  |anyNA      | 0.000505| 0.0005205| 0.0006173| 0.0005375| 0.0005515| 0.008371|
+|1  |anyMissing | 0.000937| 0.0009790| 0.0011860| 0.0010030| 0.0010505| 0.016060|
+|3  |any_is.na  | 0.002244| 0.0023690| 0.0026005| 0.0024175| 0.0025095| 0.015431|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |anyMissing | 1.842629| 1.803977| 1.916608| 1.839219| 1.882727| 2.453600|
-|3  |any_is.na  | 4.531873| 4.502841| 4.373461| 4.511152| 4.608182| 2.548524|
+|1  |anyMissing | 1.855446| 1.880884| 1.921335| 1.866046| 1.904805| 1.918528|
+|3  |any_is.na  | 4.443564| 4.551393| 4.212717| 4.497674| 4.550317| 1.843388|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,double,n = 1000,benchmark.png)
+
+![](figures/anyMissing,double,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
 ```r
 > x <- data[["n = 10000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079157 164.5    4823098 257.6  4823098 257.6
-Vcells 16148644 123.3   36263983 276.7 61159414 466.7
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050460 163.0    5709258  305  5709258 305.0
+Vcells 16035771 122.4   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -286,29 +298,31 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 1000
 
 
 
-|   |expr       |      min|        lq|      mean|   median|        uq|      max|
-|:--|:----------|--------:|---------:|---------:|--------:|---------:|--------:|
-|2  |anyNA      | 0.004227| 0.0042690| 0.0043267| 0.004303| 0.0043475| 0.006030|
-|1  |anyMissing | 0.005709| 0.0057730| 0.0059919| 0.005867| 0.0059785| 0.016062|
-|3  |any_is.na  | 0.017209| 0.0174965| 0.0181988| 0.017751| 0.0179290| 0.046133|
+|   |expr       |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |anyNA      | 0.004266| 0.0042960| 0.0043472| 0.0043225| 0.0043570| 0.005866|
+|1  |anyMissing | 0.005720| 0.0058035| 0.0059647| 0.0058815| 0.0059995| 0.011991|
+|3  |any_is.na  | 0.017302| 0.0175330| 0.0179555| 0.0176775| 0.0178685| 0.030253|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |anyMissing | 1.350603| 1.352307| 1.384876| 1.363467| 1.375158| 2.663682|
-|3  |any_is.na  | 4.071209| 4.098501| 4.206193| 4.125261| 4.123979| 7.650580|
+|1  |anyMissing | 1.340834| 1.350908| 1.372075| 1.360671| 1.376980| 2.044153|
+|3  |any_is.na  | 4.055790| 4.081238| 4.130334| 4.089647| 4.101102| 5.157347|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,double,n = 10000,benchmark.png)
+
+![](figures/anyMissing,double,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
 ```r
 > x <- data[["n = 100000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079229 164.5    4823098 257.6  4823098 257.6
-Vcells 16148996 123.3   36263983 276.7 61159414 466.7
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050532 163.0    5709258  305  5709258 305.0
+Vcells 16036122 122.4   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -316,29 +330,31 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 1000
 
 
 
-|   |expr       |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------|--------:|---------:|---------:|---------:|--------:|--------:|
-|2  |anyNA      | 0.041861| 0.0421885| 0.0440038| 0.0443535| 0.045612| 0.047142|
-|1  |anyMissing | 0.052409| 0.0534655| 0.0567636| 0.0568715| 0.057054| 0.102384|
-|3  |any_is.na  | 0.165828| 0.1676045| 0.1758899| 0.1750845| 0.180052| 0.207184|
+|   |expr       |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |anyNA      | 0.041876| 0.0420325| 0.0422432| 0.0421405| 0.0422655| 0.044177|
+|1  |anyMissing | 0.052454| 0.0525240| 0.0531367| 0.0526505| 0.0529340| 0.077419|
+|3  |any_is.na  | 0.164455| 0.1668220| 0.2142914| 0.1705240| 0.2727585| 0.282729|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |anyMissing | 1.251977| 1.267300| 1.289969| 1.282233| 1.250855| 2.171821|
-|3  |any_is.na  | 3.961396| 3.972753| 3.997149| 3.947479| 3.947470| 4.394892|
+|1  |anyMissing | 1.252603| 1.249605| 1.257877| 1.249404| 1.252416| 1.752473|
+|3  |any_is.na  | 3.927190| 3.968881| 5.072808| 4.046558| 6.453455| 6.399914|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,double,n = 100000,benchmark.png)
+
+![](figures/anyMissing,double,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
 ```r
 > x <- data[["n = 1000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079301 164.5    4823098 257.6  4823098 257.6
-Vcells 16149402 123.3   36263983 276.7 61159414 466.7
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050604 163.0    5709258  305  5709258 305.0
+Vcells 16036530 122.4   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -346,29 +362,31 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 1000
 
 
 
-|   |expr       |      min|        lq|      mean|   median|        uq|      max|
-|:--|:----------|--------:|---------:|---------:|--------:|---------:|--------:|
-|2  |anyNA      | 0.494867| 0.5509925| 0.5867423| 0.577738| 0.6111315| 0.764168|
-|1  |anyMissing | 0.579075| 0.6198445| 0.6590298| 0.637370| 0.6705665| 1.258897|
-|3  |any_is.na  | 1.788563| 2.0291305| 2.8220803| 2.928129| 2.9991825| 9.925107|
+|   |expr       |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |anyNA      | 0.456717| 0.5120315| 0.5419385| 0.5531520| 0.5685105| 0.685328|
+|1  |anyMissing | 0.545810| 0.5804885| 0.6082866| 0.6047615| 0.6236790| 1.252541|
+|3  |any_is.na  | 1.709426| 2.7450395| 2.7931772| 2.8021115| 2.8304415| 9.515550|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|---------:|
 |2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|1  |anyMissing | 1.170163| 1.124960| 1.123201| 1.103216| 1.097254|  1.647409|
-|3  |any_is.na  | 3.614230| 3.682683| 4.809744| 5.068264| 4.907589| 12.988122|
+|1  |anyMissing | 1.195073| 1.133697| 1.122427| 1.093301| 1.097040|  1.827652|
+|3  |any_is.na  | 3.742856| 5.361075| 5.154048| 5.065717| 4.978697| 13.884665|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,double,n = 1000000,benchmark.png)
+
+![](figures/anyMissing,double,n=1000000,benchmark.png)
 
 ### n = 10000000 vector
 
 ```r
 > x <- data[["n = 10000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  3079373 164.5    4823098 257.6  4823098 257.6
-Vcells 16149450 123.3   36263983 276.7 61159414 466.7
+           used  (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  3050676 163.0    5709258  305  5709258 305.0
+Vcells 16036578 122.4   34595238  264 56666022 432.4
 > stats <- microbenchmark(anyMissing = anyMissing(x), anyNA = anyNA(x), any_is.na = any_is.na(x), unit = "ms")
 ```
 
@@ -376,20 +394,22 @@ _Table: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 1000
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|---------:|
-|2  |anyNA      |  5.573126|  5.903081|  6.120357|  6.010044|  6.256294|  8.283879|
-|1  |anyMissing |  6.022471|  6.338626|  6.493911|  6.429620|  6.558078|  7.722605|
-|3  |any_is.na  | 18.941248| 29.189263| 29.526777| 29.930746| 30.246029| 34.184244|
+|   |expr       |       min|        lq|      mean|    median|        uq|        max|
+|:--|:----------|---------:|---------:|---------:|---------:|---------:|----------:|
+|2  |anyNA      |  5.540831|  5.668875|  5.864548|  5.749500|  6.116903|   7.339590|
+|1  |anyMissing |  5.925187|  6.040297|  6.211277|  6.157669|  6.256903|   7.233605|
+|3  |any_is.na  | 27.431948| 28.496416| 33.181975| 28.905825| 35.312683| 250.630057|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |anyMissing | 1.080627| 1.073783| 1.061035| 1.069813| 1.048237| 0.932245|
-|3  |any_is.na  | 3.398676| 4.944750| 4.824356| 4.980121| 4.834496| 4.126599|
+|   |expr       |      min|       lq|     mean|   median|       uq|        max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|----------:|
+|2  |anyNA      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.0000000|
+|1  |anyMissing | 1.069368| 1.065520| 1.059123| 1.070992| 1.022887|  0.9855598|
+|3  |any_is.na  | 4.950873| 5.026821| 5.658062| 5.027537| 5.772968| 34.1476918|
+
 _Figure: Benchmarking of anyMissing(), anyNA() and any_is.na() on double+n = 10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/anyMissing,double,n = 10000000,benchmark.png)
+
+![](figures/anyMissing,double,n=10000000,benchmark.png)
 
 
 
@@ -414,42 +434,42 @@ locale:
 [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] grid      stats     graphics  grDevices utils     datasets  methods  
-[8] base     
+[1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] genefilter_1.66.0       laeken_0.5.0            ergm_3.10.4            
- [4] network_1.15            cwhmisc_6.6             lattice_0.20-38        
- [7] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
-[10] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
-[13] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
+[1] microbenchmark_1.4-6    matrixStats_0.55.0-9000 ggplot2_3.2.1          
+[4] knitr_1.24              R.devices_2.16.0        R.utils_2.9.0          
+[7] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
  [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
- [4] assertthat_0.2.1     highr_0.8            stats4_3.6.1        
- [7] blob_1.2.0           robustbase_0.93-5    pillar_1.4.2        
-[10] RSQLite_2.1.2        backports_1.1.4      glue_1.3.1          
-[13] digest_0.6.20        colorspace_1.4-1     sandwich_2.5-1      
-[16] Matrix_1.2-17        XML_3.98-1.20        lpSolve_5.6.13.3    
-[19] pkgconfig_2.0.2      purrr_0.3.2          xtable_1.8-4        
-[22] mvtnorm_1.0-11       scales_1.0.0         tibble_2.1.3        
-[25] annotate_1.62.0      IRanges_2.18.2       TH.data_1.0-10      
-[28] withr_2.1.2          BiocGenerics_0.30.0  lazyeval_0.2.2      
-[31] mime_0.7             survival_2.44-1.1    magrittr_1.5        
-[34] crayon_1.3.4         statnet.common_4.3.0 memoise_1.1.0       
-[37] R.cache_0.13.0       MASS_7.3-51.4        R.rsp_0.43.1        
-[40] tools_3.6.1          multcomp_1.4-10      S4Vectors_0.22.1    
-[43] trust_0.1-7          munsell_0.5.0        AnnotationDbi_1.46.1
-[46] compiler_3.6.1       rlang_0.4.0          RCurl_1.95-4.12     
-[49] rappdirs_0.3.1       labeling_0.3         bitops_1.0-6        
-[52] base64enc_0.1-3      boot_1.3-23          gtable_0.3.0        
-[55] codetools_0.2-16     DBI_1.0.0            markdown_1.1        
-[58] R6_2.4.0             zoo_1.8-6            dplyr_0.8.3         
-[61] bit_1.1-14           zeallot_0.1.0        parallel_3.6.1      
-[64] Rcpp_1.0.2           vctrs_0.2.0          DEoptimR_1.0-8      
-[67] tidyselect_0.2.5     xfun_0.9             coda_0.19-3         
+ [4] network_1.15         assertthat_0.2.1     highr_0.8           
+ [7] stats4_3.6.1         blob_1.2.0           robustbase_0.93-5   
+[10] pillar_1.4.2         RSQLite_2.1.2        backports_1.1.4     
+[13] lattice_0.20-38      glue_1.3.1           digest_0.6.20       
+[16] colorspace_1.4-1     sandwich_2.5-1       Matrix_1.2-17       
+[19] XML_3.98-1.20        lpSolve_5.6.13.3     pkgconfig_2.0.2     
+[22] genefilter_1.66.0    purrr_0.3.2          ergm_3.10.4         
+[25] xtable_1.8-4         mvtnorm_1.0-11       scales_1.0.0        
+[28] tibble_2.1.3         annotate_1.62.0      IRanges_2.18.2      
+[31] TH.data_1.0-10       withr_2.1.2          BiocGenerics_0.30.0 
+[34] lazyeval_0.2.2       mime_0.7             survival_2.44-1.1   
+[37] magrittr_1.5         crayon_1.3.4         statnet.common_4.3.0
+[40] memoise_1.1.0        laeken_0.5.0         R.cache_0.13.0      
+[43] MASS_7.3-51.4        R.rsp_0.43.1         tools_3.6.1         
+[46] multcomp_1.4-10      S4Vectors_0.22.1     trust_0.1-7         
+[49] munsell_0.5.0        AnnotationDbi_1.46.1 compiler_3.6.1      
+[52] rlang_0.4.0          grid_3.6.1           RCurl_1.95-4.12     
+[55] cwhmisc_6.6          rappdirs_0.3.1       labeling_0.3        
+[58] bitops_1.0-6         base64enc_0.1-3      boot_1.3-23         
+[61] gtable_0.3.0         codetools_0.2-16     DBI_1.0.0           
+[64] markdown_1.1         R6_2.4.0             zoo_1.8-6           
+[67] dplyr_0.8.3          bit_1.1-14           zeallot_0.1.0       
+[70] parallel_3.6.1       Rcpp_1.0.2           vctrs_0.2.0         
+[73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
+[76] coda_0.19-3         
 ```
-Total processing time was 18.59 secs.
+Total processing time was 17.93 secs.
 
 
 ### Reproducibility
@@ -458,15 +478,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('anyMissing')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2019-09-10 14:56:11 (-0700 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2019-09-10 20:33:53 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

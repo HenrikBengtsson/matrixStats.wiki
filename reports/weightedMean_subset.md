@@ -58,8 +58,8 @@ This report benchmark the performance of weightedMean() on subsetted computation
 > w_S <- w[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3092953 165.2    5723390 305.7  5723390 305.7
-Vcells 6759395  51.6   23565039 179.8 86252176 658.1
+Ncells 3254530 173.9    5709258 305.0  5709258 305.0
+Vcells 7938294  60.6   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -69,20 +69,22 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 
 
-|   |expr                           |      min|       lq|      mean|    median|        uq|      max|
-|:--|:------------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean_x_w_S             | 0.001544| 0.001611| 0.0017187| 0.0016610| 0.0016980| 0.004901|
-|2  |weightedMean(x, w, idxs)       | 0.002256| 0.002357| 0.0034854| 0.0023970| 0.0024590| 0.108271|
-|3  |weightedMean(x[idxs], w[idxs]) | 0.004597| 0.004843| 0.0051278| 0.0049715| 0.0051915| 0.011388|
+|   |expr                           |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |weightedMean_x_w_S             | 0.001531| 0.0015845| 0.0016795| 0.0016275| 0.0016715| 0.004561|
+|2  |weightedMean(x, w, idxs)       | 0.002270| 0.0023210| 0.0032812| 0.0023775| 0.0024460| 0.089417|
+|3  |weightedMean(x[idxs], w[idxs]) | 0.004627| 0.0048040| 0.0049241| 0.0048655| 0.0049630| 0.008610|
 
 
 |   |expr                           |      min|       lq|     mean|   median|       uq|       max|
 |:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |weightedMean(x, w, idxs)       | 1.461140| 1.463066| 2.027905| 1.443107| 1.448174| 22.091614|
-|3  |weightedMean(x[idxs], w[idxs]) | 2.977332| 3.006207| 2.983534| 2.993076| 3.057421|  2.323607|
+|2  |weightedMean(x, w, idxs)       | 1.482691| 1.464815| 1.953624| 1.460830| 1.463356| 19.604692|
+|3  |weightedMean(x[idxs], w[idxs]) | 3.022208| 3.031871| 2.931873| 2.989555| 2.969189|  1.887744|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,integer,n = 1000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,integer,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -95,8 +97,8 @@ _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and we
 > w_S <- w[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3089974 165.1    5723390 305.7  5723390 305.7
-Vcells 5644129  43.1   23565039 179.8 86252176 658.1
+Ncells 3250877 173.7    5709258 305.0  5709258 305.0
+Vcells 6820531  52.1   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -106,20 +108,22 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 
 
-|   |expr                           |      min|       lq|      mean|    median|       uq|      max|
-|:--|:------------------------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |weightedMean_x_w_S             | 0.008742| 0.009064| 0.0093582| 0.0092375| 0.009358| 0.015058|
-|2  |weightedMean(x, w, idxs)       | 0.017763| 0.018259| 0.0192162| 0.0184705| 0.018851| 0.034449|
-|3  |weightedMean(x[idxs], w[idxs]) | 0.035475| 0.036388| 0.0384732| 0.0371780| 0.037840| 0.100481|
+|   |expr                           |      min|        lq|      mean|   median|        uq|      max|
+|:--|:------------------------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |weightedMean_x_w_S             | 0.008241| 0.0084615| 0.0088564| 0.008524| 0.0086355| 0.036244|
+|2  |weightedMean(x, w, idxs)       | 0.016593| 0.0168810| 0.0173057| 0.017060| 0.0172010| 0.035846|
+|3  |weightedMean(x[idxs], w[idxs]) | 0.033846| 0.0345210| 0.0354220| 0.034843| 0.0353440| 0.047289|
 
 
-|   |expr                           |      min|       lq|     mean|   median|       uq|      max|
-|:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |weightedMean(x, w, idxs)       | 2.031915| 2.014453| 2.053406| 1.999513| 2.014426| 2.287754|
-|3  |weightedMean(x[idxs], w[idxs]) | 4.057996| 4.014563| 4.111176| 4.024682| 4.043599| 6.672931|
+|   |expr                           |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |weightedMean(x, w, idxs)       | 2.013469| 1.995036| 1.954019| 2.001408| 1.991894| 0.9890189|
+|3  |weightedMean(x[idxs], w[idxs]) | 4.107026| 4.079773| 3.999569| 4.087635| 4.092872| 1.3047401|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on integer+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,integer,n = 10000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,integer,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -132,8 +136,8 @@ _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and we
 > w_S <- w[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3090046 165.1    5723390 305.7  5723390 305.7
-Vcells 5860689  44.8   23565039 179.8 86252176 658.1
+Ncells 3250949 173.7    5709258 305.0  5709258 305.0
+Vcells 7037091  53.7   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -145,18 +149,20 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 |   |expr                           |      min|        lq|      mean|    median|        uq|      max|
 |:--|:------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean_x_w_S             | 0.073588| 0.0799295| 0.0889500| 0.0855295| 0.0918050| 0.185678|
-|2  |weightedMean(x, w, idxs)       | 0.251086| 0.2728110| 0.2967264| 0.2891770| 0.3096865| 0.448381|
-|3  |weightedMean(x[idxs], w[idxs]) | 0.399324| 0.6165090| 0.7441751| 0.7015010| 0.7776050| 2.759025|
+|1  |weightedMean_x_w_S             | 0.073563| 0.0756315| 0.0773616| 0.0776105| 0.0782045| 0.093444|
+|2  |weightedMean(x, w, idxs)       | 0.251108| 0.2545820| 0.2622681| 0.2653170| 0.2655925| 0.286673|
+|3  |weightedMean(x[idxs], w[idxs]) | 0.410592| 0.4208010| 0.4347360| 0.4344995| 0.4377520| 0.728485|
 
 
-|   |expr                           |      min|       lq|     mean|   median|       uq|       max|
-|:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |weightedMean(x, w, idxs)       | 3.412051| 3.413145| 3.335878| 3.381021| 3.373308|  2.414831|
-|3  |weightedMean(x[idxs], w[idxs]) | 5.426483| 7.713160| 8.366215| 8.201860| 8.470181| 14.859192|
+|   |expr                           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |weightedMean(x, w, idxs)       | 3.413509| 3.366084| 3.390159| 3.418571| 3.396128| 3.067859|
+|3  |weightedMean(x[idxs], w[idxs]) | 5.581502| 5.563833| 5.619533| 5.598463| 5.597530| 7.795953|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on integer+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,integer,n = 100000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,integer,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -169,8 +175,8 @@ _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and we
 > w_S <- w[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3090118 165.1    5723390 305.7  5723390 305.7
-Vcells 8020737  61.2   23565039 179.8 86252176 658.1
+Ncells 3251021 173.7    5709258 305.0  5709258 305.0
+Vcells 9197140  70.2   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -180,20 +186,22 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 
 
-|   |expr                           |       min|        lq|      mean|    median|        uq|        max|
-|:--|:------------------------------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |weightedMean_x_w_S             |  1.269742|  1.447947|  1.531609|  1.517219|  1.605768|   1.932037|
-|2  |weightedMean(x, w, idxs)       |  8.783912| 12.264512| 13.010055| 12.830810| 13.726835|  17.170263|
-|3  |weightedMean(x[idxs], w[idxs]) | 11.855555| 14.069556| 17.867764| 14.912413| 16.072793| 261.689948|
+|   |expr                           |      min|        lq|      mean|    median|        uq|       max|
+|:--|:------------------------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |weightedMean_x_w_S             | 1.043374|  1.214168|  1.295131|  1.264495|  1.360686|  1.683094|
+|2  |weightedMean(x, w, idxs)       | 8.374396|  9.454982|  9.922480|  9.753282| 10.199404| 13.196994|
+|3  |weightedMean(x[idxs], w[idxs]) | 9.828954| 14.754568| 15.383674| 15.084395| 15.431275| 26.039318|
 
 
-|   |expr                           |      min|       lq|      mean|   median|        uq|       max|
-|:--|:------------------------------|--------:|--------:|---------:|--------:|---------:|---------:|
-|1  |weightedMean_x_w_S             | 1.000000| 1.000000|  1.000000| 1.000000|  1.000000|   1.00000|
-|2  |weightedMean(x, w, idxs)       | 6.917872| 8.470277|  8.494372| 8.456795|  8.548458|   8.88713|
-|3  |weightedMean(x[idxs], w[idxs]) | 9.336979| 9.716900| 11.666010| 9.828781| 10.009415| 135.44769|
+|   |expr                           |      min|       lq|     mean|    median|       uq|       max|
+|:--|:------------------------------|--------:|--------:|--------:|---------:|--------:|---------:|
+|1  |weightedMean_x_w_S             | 1.000000|  1.00000|  1.00000|  1.000000|  1.00000|  1.000000|
+|2  |weightedMean(x, w, idxs)       | 8.026265|  7.78721|  7.66137|  7.713187|  7.49578|  7.840913|
+|3  |weightedMean(x[idxs], w[idxs]) | 9.420355| 12.15200| 11.87808| 11.929189| 11.34081| 15.471101|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on integer+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,integer,n = 1000000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,integer,n=1000000,benchmark.png)
 
 
 
@@ -240,8 +248,8 @@ _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and we
 > w_S <- w[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3090193 165.1    5723390 305.7  5723390 305.7
-Vcells 6179613  47.2   23565039 179.8 86252176 658.1
+Ncells 3251099 173.7    5709258 305.0  5709258 305.0
+Vcells 7356020  56.2   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -251,20 +259,22 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 
 
-|   |expr                           |      min|       lq|      mean|   median|        uq|      max|
-|:--|:------------------------------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |weightedMean_x_w_S             | 0.001565| 0.001627| 0.0017506| 0.001701| 0.0018140| 0.004219|
-|2  |weightedMean(x, w, idxs)       | 0.002273| 0.002337| 0.0026964| 0.002386| 0.0024365| 0.026493|
-|3  |weightedMean(x[idxs], w[idxs]) | 0.004566| 0.004811| 0.0051005| 0.004962| 0.0051395| 0.010339|
+|   |expr                           |     min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------------------|-------:|---------:|---------:|---------:|---------:|--------:|
+|1  |weightedMean_x_w_S             | 0.00153| 0.0016075| 0.0017469| 0.0016625| 0.0017975| 0.004865|
+|2  |weightedMean(x, w, idxs)       | 0.00224| 0.0022870| 0.0026696| 0.0023330| 0.0024010| 0.032507|
+|3  |weightedMean(x[idxs], w[idxs]) | 0.00457| 0.0049725| 0.0053566| 0.0051435| 0.0055415| 0.011743|
 
 
 |   |expr                           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |weightedMean(x, w, idxs)       | 1.452396| 1.436386| 1.540251| 1.402704| 1.343164| 6.279450|
-|3  |weightedMean(x[idxs], w[idxs]) | 2.917572| 2.956976| 2.913489| 2.917108| 2.833242| 2.450581|
+|2  |weightedMean(x, w, idxs)       | 1.464052| 1.422706| 1.528164| 1.403308| 1.335744| 6.681809|
+|3  |weightedMean(x[idxs], w[idxs]) | 2.986928| 3.093313| 3.066363| 3.093835| 3.082893| 2.413772|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on double+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,double,n = 1000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,double,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -277,8 +287,8 @@ _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and we
 > w_S <- w[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3090262 165.1    5723390 305.7  5723390 305.7
-Vcells 6204726  47.4   23565039 179.8 86252176 658.1
+Ncells 3251165 173.7    5709258 305.0  5709258 305.0
+Vcells 7381126  56.4   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -290,18 +300,20 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 |   |expr                           |      min|        lq|      mean|    median|        uq|      max|
 |:--|:------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean_x_w_S             | 0.008373| 0.0085745| 0.0090455| 0.0086575| 0.0088635| 0.013392|
-|2  |weightedMean(x, w, idxs)       | 0.017130| 0.0174465| 0.0178260| 0.0177370| 0.0178975| 0.032304|
-|3  |weightedMean(x[idxs], w[idxs]) | 0.034140| 0.0349150| 0.0364360| 0.0352795| 0.0366330| 0.077818|
+|1  |weightedMean_x_w_S             | 0.008132| 0.0084440| 0.0090100| 0.0086185| 0.0088180| 0.023303|
+|2  |weightedMean(x, w, idxs)       | 0.016094| 0.0166165| 0.0174300| 0.0169310| 0.0171770| 0.040581|
+|3  |weightedMean(x[idxs], w[idxs]) | 0.034302| 0.0361780| 0.0380877| 0.0370390| 0.0384335| 0.060759|
 
 
 |   |expr                           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |weightedMean(x, w, idxs)       | 2.045862| 2.034696| 1.970695| 2.048744| 2.019236| 2.412186|
-|3  |weightedMean(x[idxs], w[idxs]) | 4.077392| 4.071957| 4.028065| 4.075022| 4.133017| 5.810783|
+|2  |weightedMean(x, w, idxs)       | 1.979095| 1.967847| 1.934503| 1.964495| 1.947947| 1.741450|
+|3  |weightedMean(x[idxs], w[idxs]) | 4.218151| 4.284462| 4.227254| 4.297616| 4.358528| 2.607347|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on double+n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,double,n = 10000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,double,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -314,8 +326,8 @@ _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and we
 > w_S <- w[idxs]
 > gc()
           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3090334 165.1    5723390 305.7  5723390 305.7
-Vcells 6452274  49.3   23565039 179.8 86252176 658.1
+Ncells 3251237 173.7    5709258 305.0  5709258 305.0
+Vcells 7628674  58.3   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -327,18 +339,20 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 |   |expr                           |      min|        lq|      mean|    median|        uq|      max|
 |:--|:------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean_x_w_S             | 0.073635| 0.0751590| 0.0840772| 0.0782860| 0.0855095| 0.150712|
-|2  |weightedMean(x, w, idxs)       | 0.235950| 0.2369220| 0.2581190| 0.2430465| 0.2543160| 0.504960|
-|3  |weightedMean(x[idxs], w[idxs]) | 0.428096| 0.4338435| 0.5712534| 0.4538820| 0.7182645| 1.657978|
+|1  |weightedMean_x_w_S             | 0.073528| 0.0770400| 0.0802106| 0.0786250| 0.0803380| 0.102687|
+|2  |weightedMean(x, w, idxs)       | 0.234819| 0.2360200| 0.2477158| 0.2485910| 0.2556555| 0.272487|
+|3  |weightedMean(x[idxs], w[idxs]) | 0.428035| 0.4349115| 0.4582200| 0.4528735| 0.4658515| 0.843115|
 
 
-|   |expr                           |      min|       lq|     mean|   median|       uq|       max|
-|:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |weightedMean(x, w, idxs)       | 3.204319| 3.152277| 3.070023| 3.104597| 2.974126|  3.350496|
-|3  |weightedMean(x[idxs], w[idxs]) | 5.813757| 5.772343| 6.794390| 5.797742| 8.399821| 11.000969|
+|   |expr                           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |weightedMean_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |weightedMean(x, w, idxs)       | 3.193600| 3.063603| 3.088319| 3.161730| 3.182249| 2.653569|
+|3  |weightedMean(x[idxs], w[idxs]) | 5.821388| 5.645269| 5.712714| 5.759917| 5.798644| 8.210533|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on double+n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,double,n = 100000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,double,n=100000,benchmark.png)
 
 ### n = 1000000 vector
 
@@ -350,9 +364,9 @@ _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and we
 > w <- runif(length(x))
 > w_S <- w[idxs]
 > gc()
-          used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3090406 165.1    5723390 305.7  5723390 305.7
-Vcells 8927730  68.2   23565039 179.8 86252176 658.1
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  3251309 173.7    5709258 305.0  5709258 305.0
+Vcells 10104133  77.1   25448368 194.2 87357391 666.5
 > stats <- microbenchmark(weightedMean_x_w_S = weightedMean(x_S, w = w_S, na.rm = FALSE), `weightedMean(x, w, idxs)` = weightedMean(x, 
 +     w = w, idxs = idxs, na.rm = FALSE), `weightedMean(x[idxs], w[idxs])` = weightedMean(x[idxs], 
 +     w = w[idxs], na.rm = FALSE), unit = "ms")
@@ -364,18 +378,20 @@ _Table: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and wei
 
 |   |expr                           |       min|        lq|      mean|    median|        uq|       max|
 |:--|:------------------------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |weightedMean_x_w_S             |  1.377062|  1.628473|  1.728867|  1.703429|  1.819551|  2.187004|
-|2  |weightedMean(x, w, idxs)       | 11.881942| 15.174782| 15.743513| 15.648475| 16.174592| 22.958674|
-|3  |weightedMean(x[idxs], w[idxs]) | 15.341388| 17.814924| 19.095363| 18.338654| 19.141669| 28.878340|
+|1  |weightedMean_x_w_S             |  1.222968|  1.523889|  1.611831|  1.609341|  1.700403|  1.983512|
+|2  |weightedMean(x, w, idxs)       | 10.783339| 13.336184| 13.620122| 13.594388| 14.025677| 14.598417|
+|3  |weightedMean(x[idxs], w[idxs]) | 12.677596| 15.040961| 16.662921| 15.482764| 16.042821| 29.830299|
 
 
-|   |expr                           |       min|        lq|     mean|    median|        uq|      max|
-|:--|:------------------------------|---------:|---------:|--------:|---------:|---------:|--------:|
-|1  |weightedMean_x_w_S             |  1.000000|  1.000000|  1.00000|  1.000000|  1.000000|  1.00000|
-|2  |weightedMean(x, w, idxs)       |  8.628473|  9.318409|  9.10626|  9.186456|  8.889334| 10.49777|
-|3  |weightedMean(x[idxs], w[idxs]) | 11.140666| 10.939646| 11.04502| 10.765728| 10.519999| 13.20452|
+|   |expr                           |       min|       lq|      mean|   median|       uq|       max|
+|:--|:------------------------------|---------:|--------:|---------:|--------:|--------:|---------:|
+|1  |weightedMean_x_w_S             |  1.000000| 1.000000|  1.000000| 1.000000| 1.000000|  1.000000|
+|2  |weightedMean(x, w, idxs)       |  8.817352| 8.751414|  8.450094| 8.447177| 8.248443|  7.359883|
+|3  |weightedMean(x[idxs], w[idxs]) | 10.366253| 9.870116| 10.337884| 9.620561| 9.434717| 15.039132|
+
 _Figure: Benchmarking of weightedMean_x_w_S(), weightedMean(x, w, idxs)() and weightedMean(x[idxs], w[idxs])() on double+n = 1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMean_x_w_S,double,n = 1000000,benchmark.png)
+
+![](figures/weightedMean_x_w_S,double,n=1000000,benchmark.png)
 
 
 
@@ -435,7 +451,7 @@ loaded via a namespace (and not attached):
 [73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
 [76] coda_0.19-3         
 ```
-Total processing time was 15.53 secs.
+Total processing time was 14.03 secs.
 
 
 ### Reproducibility
@@ -444,15 +460,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('weightedMean_subset')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 18:55:11 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 21:14:28 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
