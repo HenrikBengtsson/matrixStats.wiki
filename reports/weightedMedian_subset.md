@@ -54,9 +54,9 @@ This report benchmark the performance of weightedMedian() on subsetted computati
 > w <- runif(length(x))
 > w_S <- x[idxs]
 > gc()
-          used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3094276 165.3    5723390 305.7  5723390 305.7
-Vcells 7317208  55.9   20159658 153.9 86252176 658.1
+          used (Mb) gc trigger  (Mb) max used (Mb)
+Ncells  841702 45.0    1638415  87.6  1236262 66.1
+Vcells 1513010 11.6   13679750 104.4 12575063 96.0
 > stats <- microbenchmark(weightedMedian_x_w_S = weightedMedian(x_S, w = w_S, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x, w, idxs)` = weightedMedian(x, w = w, idxs = idxs, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x[idxs], w[idxs])` = weightedMedian(x[idxs], w = w[idxs], ties = "mean", na.rm = FALSE), 
@@ -67,20 +67,21 @@ _Table: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and
 
 
 
-|   |expr                             |      min|        lq|      mean|   median|        uq|      max|
-|:--|:--------------------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |weightedMedian_x_w_S             | 0.011696| 0.0142510| 0.0182464| 0.015552| 0.0174200| 0.081042|
-|2  |weightedMedian(x, w, idxs)       | 0.023776| 0.0256780| 0.0305989| 0.026565| 0.0287535| 0.077857|
-|3  |weightedMedian(x[idxs], w[idxs]) | 0.026709| 0.0281215| 0.0360057| 0.029218| 0.0347490| 0.108156|
+|   |expr                             |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |weightedMedian_x_w_S             | 0.010695| 0.0131970| 0.0143608| 0.0141820| 0.0151275| 0.027499|
+|2  |weightedMedian(x, w, idxs)       | 0.022520| 0.0238835| 0.0254099| 0.0246195| 0.0257340| 0.081359|
+|3  |weightedMedian(x[idxs], w[idxs]) | 0.025358| 0.0264965| 0.0278317| 0.0274820| 0.0287610| 0.039644|
 
 
-|   |expr                             |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |weightedMedian(x, w, idxs)       | 2.032832| 1.801838| 1.676981| 1.708140| 1.650603| 0.9606994|
-|3  |weightedMedian(x[idxs], w[idxs]) | 2.283601| 1.973300| 1.973301| 1.878729| 1.994776| 1.3345673|
+|   |expr                             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |weightedMedian(x, w, idxs)       | 2.105657| 1.809767| 1.769390| 1.735968| 1.701140| 2.958617|
+|3  |weightedMedian(x[idxs], w[idxs]) | 2.371014| 2.007767| 1.938024| 1.937809| 1.901239| 1.441652|
+
 _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and weightedMedian(x[idxs], w[idxs])() on n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMedian_x_w_S,n = 1000,benchmark.png)
+![](figures/weightedMedian_x_w_S,n=1000,benchmark.png)
 
 ### n = 10000 vector
 
@@ -91,9 +92,9 @@ _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() an
 > w <- runif(length(x))
 > w_S <- x[idxs]
 > gc()
-          used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3091229 165.1    5723390 305.7  5723390 305.7
-Vcells 5204461  39.8   20159658 153.9 86252176 658.1
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1219776 65.2    2006098 107.2  2006098 107.2
+Vcells 1983724 15.2   10943800  83.5 12575063  96.0
 > stats <- microbenchmark(weightedMedian_x_w_S = weightedMedian(x_S, w = w_S, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x, w, idxs)` = weightedMedian(x, w = w, idxs = idxs, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x[idxs], w[idxs])` = weightedMedian(x[idxs], w = w[idxs], ties = "mean", na.rm = FALSE), 
@@ -106,18 +107,19 @@ _Table: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and
 
 |   |expr                             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:--------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMedian_x_w_S             | 0.225894| 0.2476170| 0.2610488| 0.2581460| 0.2671285| 0.405986|
-|2  |weightedMedian(x, w, idxs)       | 0.387190| 0.4334340| 0.4575141| 0.4450355| 0.4622370| 0.882634|
-|3  |weightedMedian(x[idxs], w[idxs]) | 0.406871| 0.4515765| 0.4790253| 0.4651970| 0.4834590| 0.907615|
+|1  |weightedMedian_x_w_S             | 0.221760| 0.2250735| 0.2261524| 0.2260520| 0.2272255| 0.234000|
+|2  |weightedMedian(x, w, idxs)       | 0.385340| 0.3881620| 0.3905750| 0.3897785| 0.3920525| 0.401584|
+|3  |weightedMedian(x[idxs], w[idxs]) | 0.403392| 0.4316625| 0.4359693| 0.4370110| 0.4403725| 0.477071|
 
 
 |   |expr                             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |weightedMedian(x, w, idxs)       | 1.714034| 1.750421| 1.752600| 1.723968| 1.730392| 2.174050|
-|3  |weightedMedian(x[idxs], w[idxs]) | 1.801159| 1.823689| 1.835003| 1.802069| 1.809837| 2.235582|
+|2  |weightedMedian(x, w, idxs)       | 1.737644| 1.724601| 1.727043| 1.724287| 1.725389| 1.716171|
+|3  |weightedMedian(x[idxs], w[idxs]) | 1.819048| 1.917874| 1.927768| 1.933232| 1.938042| 2.038765|
+
 _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and weightedMedian(x[idxs], w[idxs])() on n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMedian_x_w_S,n = 10000,benchmark.png)
+![](figures/weightedMedian_x_w_S,n=10000,benchmark.png)
 
 ### n = 100000 vector
 
@@ -128,9 +130,9 @@ _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() an
 > w <- runif(length(x))
 > w_S <- x[idxs]
 > gc()
-          used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 3091301 165.1    5723390 305.7  5723390 305.7
-Vcells 5452521  41.6   20159658 153.9 86252176 658.1
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1225879 65.5    2006098 107.2  2006098 107.2
+Vcells 2266835 17.3   10943800  83.5 12575063  96.0
 > stats <- microbenchmark(weightedMedian_x_w_S = weightedMedian(x_S, w = w_S, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x, w, idxs)` = weightedMedian(x, w = w, idxs = idxs, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x[idxs], w[idxs])` = weightedMedian(x[idxs], w = w[idxs], ties = "mean", na.rm = FALSE), 
@@ -143,18 +145,19 @@ _Table: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and
 
 |   |expr                             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |weightedMedian_x_w_S             | 2.839236| 3.008590| 3.148294| 3.078161| 3.226148| 3.999032|
-|2  |weightedMedian(x, w, idxs)       | 5.194197| 5.745598| 6.044306| 5.963620| 6.176428| 7.315261|
-|3  |weightedMedian(x[idxs], w[idxs]) | 5.486702| 6.138651| 6.391283| 6.343933| 6.535885| 7.717505|
+|1  |weightedMedian_x_w_S             | 2.650551| 2.665281| 2.689596| 2.673175| 2.684382| 3.444472|
+|2  |weightedMedian(x, w, idxs)       | 4.847613| 4.867563| 4.921610| 4.902294| 4.949890| 5.411294|
+|3  |weightedMedian(x[idxs], w[idxs]) | 4.966649| 5.041672| 5.219163| 5.198003| 5.289238| 7.898102|
 
 
-|   |expr                             |      min|       lq|     mean|   median|      uq|      max|
-|:--|:--------------------------------|--------:|--------:|--------:|--------:|-------:|--------:|
-|1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
-|2  |weightedMedian(x, w, idxs)       | 1.829435| 1.909731| 1.919867| 1.937397| 1.91449| 1.829258|
-|3  |weightedMedian(x[idxs], w[idxs]) | 1.932457| 2.040375| 2.030078| 2.060949| 2.02591| 1.929843|
+|   |expr                             |      min|       lq|    mean|   median|       uq|      max|
+|:--|:--------------------------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |weightedMedian(x, w, idxs)       | 1.828908| 1.826286| 1.82987| 1.833885| 1.843959| 1.571008|
+|3  |weightedMedian(x[idxs], w[idxs]) | 1.873818| 1.891611| 1.94050| 1.944505| 1.970375| 2.292979|
+
 _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and weightedMedian(x[idxs], w[idxs])() on n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
-![](figures/weightedMedian_x_w_S,n = 100000,benchmark.png)
+![](figures/weightedMedian_x_w_S,n=100000,benchmark.png)
 
 
 ## Appendix
@@ -186,34 +189,19 @@ other attached packages:
 [7] R.oo_1.22.0             R.methodsS3_1.7.1       history_0.0.0-9002     
 
 loaded via a namespace (and not attached):
- [1] Biobase_2.45.0       bit64_0.9-7          splines_3.6.1       
- [4] network_1.15         assertthat_0.2.1     highr_0.8           
- [7] stats4_3.6.1         blob_1.2.0           robustbase_0.93-5   
-[10] pillar_1.4.2         RSQLite_2.1.2        backports_1.1.4     
-[13] lattice_0.20-38      glue_1.3.1           digest_0.6.20       
-[16] colorspace_1.4-1     sandwich_2.5-1       Matrix_1.2-17       
-[19] XML_3.98-1.20        lpSolve_5.6.13.3     pkgconfig_2.0.2     
-[22] genefilter_1.66.0    purrr_0.3.2          ergm_3.10.4         
-[25] xtable_1.8-4         mvtnorm_1.0-11       scales_1.0.0        
-[28] tibble_2.1.3         annotate_1.62.0      IRanges_2.18.2      
-[31] TH.data_1.0-10       withr_2.1.2          BiocGenerics_0.30.0 
-[34] lazyeval_0.2.2       mime_0.7             survival_2.44-1.1   
-[37] magrittr_1.5         crayon_1.3.4         statnet.common_4.3.0
-[40] memoise_1.1.0        laeken_0.5.0         R.cache_0.13.0      
-[43] MASS_7.3-51.4        R.rsp_0.43.1         tools_3.6.1         
-[46] multcomp_1.4-10      S4Vectors_0.22.1     trust_0.1-7         
-[49] munsell_0.5.0        AnnotationDbi_1.46.1 compiler_3.6.1      
-[52] rlang_0.4.0          grid_3.6.1           RCurl_1.95-4.12     
-[55] cwhmisc_6.6          rappdirs_0.3.1       labeling_0.3        
-[58] bitops_1.0-6         base64enc_0.1-3      boot_1.3-23         
-[61] gtable_0.3.0         codetools_0.2-16     DBI_1.0.0           
-[64] markdown_1.1         R6_2.4.0             zoo_1.8-6           
-[67] dplyr_0.8.3          bit_1.1-14           zeallot_0.1.0       
-[70] parallel_3.6.1       Rcpp_1.0.2           vctrs_0.2.0         
-[73] DEoptimR_1.0-8       tidyselect_0.2.5     xfun_0.9            
-[76] coda_0.19-3         
+ [1] Rcpp_1.0.2        highr_0.8         pillar_1.4.2      compiler_3.6.1   
+ [5] base64enc_0.1-3   tools_3.6.1       digest_0.6.20     tibble_2.1.3     
+ [9] gtable_0.3.0      R.cache_0.13.0    lattice_0.20-38   pkgconfig_2.0.2  
+[13] rlang_0.4.0       Matrix_1.2-17     mvtnorm_1.0-11    xfun_0.9         
+[17] R.rsp_0.43.1      withr_2.1.2       dplyr_0.8.3       rappdirs_0.3.1   
+[21] grid_3.6.1        tidyselect_0.2.5  glue_1.3.1        R6_2.4.0         
+[25] survival_2.44-1.1 multcomp_1.4-10   TH.data_1.0-10    purrr_0.3.2      
+[29] magrittr_1.5      MASS_7.3-51.4     codetools_0.2-16  splines_3.6.1    
+[33] scales_1.0.0      assertthat_0.2.1  colorspace_1.4-1  labeling_0.3     
+[37] sandwich_2.5-1    lazyeval_0.2.2    munsell_0.5.0     crayon_1.3.4     
+[41] zoo_1.8-6        
 ```
-Total processing time was 4.9 secs.
+Total processing time was 10.81 secs.
 
 
 ### Reproducibility
@@ -222,15 +210,15 @@ To reproduce this report, do:
 html <- matrixStats:::benchmark('weightedMedian_subset')
 ```
 
-[RSP]: http://cran.r-project.org/package=R.rsp
-[matrixStats]: http://cran.r-project.org/package=matrixStats
+[RSP]: https://cran.r-project.org/package=R.rsp
+[matrixStats]: https://cran.r-project.org/package=matrixStats
 
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
+[StackOverflow:colMins?]: https://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
+[StackOverflow:colSds?]: https://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
+[StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 18:55:35 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 20:18:49 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
