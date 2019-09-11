@@ -77,6 +77,7 @@ _Table: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x
 |1  |anyMissing_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
 |2  |anyMissing(x, idxs) | 1.810539| 1.798407| 1.725213| 1.765373| 1.728465|  1.193966|
 |3  |anyMissing(x[idxs]) | 2.848181| 2.911765| 4.008411| 2.890746| 2.848831| 57.635237|
+
 _Figure: Benchmarking of anyMissing_x_S(), anyMissing(x, idxs)() and anyMissing(x[idxs])() on integer+n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/anyMissing_x_S,integer,n = 1000,benchmark.png)
 
