@@ -81,6 +81,7 @@ _Table: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and
 |3  |weightedMedian(x[idxs], w[idxs]) | 2.371014| 2.007767| 1.938024| 1.937809| 1.901239| 1.441652|
 
 _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and weightedMedian(x[idxs], w[idxs])() on n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+
 ![](figures/weightedMedian_x_w_S,n=1000,benchmark.png)
 
 ### n = 10000 vector
