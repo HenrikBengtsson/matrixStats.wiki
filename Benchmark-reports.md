@@ -81,7 +81,9 @@ To reproduce this page and all of its reports, do:
 path <- system.file("benchmarking", package = "matrixStats")
 R.rsp::rfile("index.md.rsp", path = path)
 ```
-_Note: Each of the above reports takes up to several minutes to complete._
+_Notes:_
+* Each of the above reports takes up to several minutes to complete.
+* Reports already processed will be skipped.
 
 
 [matrixStats]: http://cran.r-project.org/package=matrixStats
