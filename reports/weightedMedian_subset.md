@@ -55,8 +55,8 @@ This report benchmark the performance of weightedMedian() on subsetted computati
 > w_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used (Mb)
-Ncells  841702 45.0    1638415  87.6  1236262 66.1
-Vcells 1513010 11.6   13679750 104.4 12575063 96.0
+Ncells  841710 45.0    1638334  87.5  1236488 66.1
+Vcells 1513060 11.6   13679803 104.4 12575118 96.0
 > stats <- microbenchmark(weightedMedian_x_w_S = weightedMedian(x_S, w = w_S, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x, w, idxs)` = weightedMedian(x, w = w, idxs = idxs, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x[idxs], w[idxs])` = weightedMedian(x[idxs], w = w[idxs], ties = "mean", na.rm = FALSE), 
@@ -69,16 +69,16 @@ _Table: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and
 
 |   |expr                             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:--------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMedian_x_w_S             | 0.010695| 0.0131970| 0.0143608| 0.0141820| 0.0151275| 0.027499|
-|2  |weightedMedian(x, w, idxs)       | 0.022520| 0.0238835| 0.0254099| 0.0246195| 0.0257340| 0.081359|
-|3  |weightedMedian(x[idxs], w[idxs]) | 0.025358| 0.0264965| 0.0278317| 0.0274820| 0.0287610| 0.039644|
+|1  |weightedMedian_x_w_S             | 0.010452| 0.0131630| 0.0143620| 0.0143745| 0.0153365| 0.026911|
+|2  |weightedMedian(x, w, idxs)       | 0.022844| 0.0245245| 0.0259577| 0.0253020| 0.0262400| 0.075799|
+|3  |weightedMedian(x[idxs], w[idxs]) | 0.025736| 0.0270920| 0.0282457| 0.0279610| 0.0288600| 0.038383|
 
 
 |   |expr                             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |weightedMedian(x, w, idxs)       | 2.105657| 1.809767| 1.769390| 1.735968| 1.701140| 2.958617|
-|3  |weightedMedian(x[idxs], w[idxs]) | 2.371014| 2.007767| 1.938024| 1.937809| 1.901239| 1.441652|
+|2  |weightedMedian(x, w, idxs)       | 2.185610| 1.863139| 1.807390| 1.760200| 1.710951| 2.816655|
+|3  |weightedMedian(x[idxs], w[idxs]) | 2.462304| 2.058193| 1.966699| 1.945181| 1.881785| 1.426294|
 
 _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and weightedMedian(x[idxs], w[idxs])() on n = 1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 
@@ -94,8 +94,8 @@ _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() an
 > w_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1219776 65.2    2006098 107.2  2006098 107.2
-Vcells 1983724 15.2   10943800  83.5 12575063  96.0
+Ncells 1219767 65.2    2006000 107.2  2006000 107.2
+Vcells 1983793 15.2   10943843  83.5 12575118  96.0
 > stats <- microbenchmark(weightedMedian_x_w_S = weightedMedian(x_S, w = w_S, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x, w, idxs)` = weightedMedian(x, w = w, idxs = idxs, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x[idxs], w[idxs])` = weightedMedian(x[idxs], w = w[idxs], ties = "mean", na.rm = FALSE), 
@@ -106,20 +106,21 @@ _Table: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and
 
 
 
-|   |expr                             |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMedian_x_w_S             | 0.221760| 0.2250735| 0.2261524| 0.2260520| 0.2272255| 0.234000|
-|2  |weightedMedian(x, w, idxs)       | 0.385340| 0.3881620| 0.3905750| 0.3897785| 0.3920525| 0.401584|
-|3  |weightedMedian(x[idxs], w[idxs]) | 0.403392| 0.4316625| 0.4359693| 0.4370110| 0.4403725| 0.477071|
+|   |expr                             |      min|        lq|      mean|    median|       uq|      max|
+|:--|:--------------------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |weightedMedian_x_w_S             | 0.229127| 0.2313915| 0.2347219| 0.2323035| 0.233428| 0.308661|
+|2  |weightedMedian(x, w, idxs)       | 0.383430| 0.3858355| 0.3910682| 0.3876055| 0.389255| 0.573928|
+|3  |weightedMedian(x[idxs], w[idxs]) | 0.404228| 0.4313370| 0.4388238| 0.4357125| 0.439353| 0.609117|
 
 
 |   |expr                             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |weightedMedian(x, w, idxs)       | 1.737644| 1.724601| 1.727043| 1.724287| 1.725389| 1.716171|
-|3  |weightedMedian(x[idxs], w[idxs]) | 1.819048| 1.917874| 1.927768| 1.933232| 1.938042| 2.038765|
+|2  |weightedMedian(x, w, idxs)       | 1.673439| 1.667458| 1.666092| 1.668531| 1.667559| 1.859412|
+|3  |weightedMedian(x[idxs], w[idxs]) | 1.764209| 1.864100| 1.869548| 1.875617| 1.882178| 1.973417|
 
 _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and weightedMedian(x[idxs], w[idxs])() on n = 10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+
 ![](figures/weightedMedian_x_w_S,n=10000,benchmark.png)
 
 ### n = 100000 vector
@@ -132,8 +133,8 @@ _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() an
 > w_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1225879 65.5    2006098 107.2  2006098 107.2
-Vcells 2266835 17.3   10943800  83.5 12575063  96.0
+Ncells 1225878 65.5    2006000 107.2  2006000 107.2
+Vcells 2266904 17.3   10943843  83.5 12575118  96.0
 > stats <- microbenchmark(weightedMedian_x_w_S = weightedMedian(x_S, w = w_S, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x, w, idxs)` = weightedMedian(x, w = w, idxs = idxs, ties = "mean", na.rm = FALSE), 
 +     `weightedMedian(x[idxs], w[idxs])` = weightedMedian(x[idxs], w = w[idxs], ties = "mean", na.rm = FALSE), 
@@ -146,18 +147,19 @@ _Table: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and
 
 |   |expr                             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |weightedMedian_x_w_S             | 2.650551| 2.665281| 2.689596| 2.673175| 2.684382| 3.444472|
-|2  |weightedMedian(x, w, idxs)       | 4.847613| 4.867563| 4.921610| 4.902294| 4.949890| 5.411294|
-|3  |weightedMedian(x[idxs], w[idxs]) | 4.966649| 5.041672| 5.219163| 5.198003| 5.289238| 7.898102|
+|1  |weightedMedian_x_w_S             | 2.667874| 2.684242| 2.804695| 2.697543| 2.749004| 4.471507|
+|2  |weightedMedian(x, w, idxs)       | 4.780397| 4.820372| 5.245759| 4.916949| 5.444657| 8.627516|
+|3  |weightedMedian(x[idxs], w[idxs]) | 4.890305| 5.141521| 5.575687| 5.277559| 5.945073| 8.177105|
 
 
-|   |expr                             |      min|       lq|    mean|   median|       uq|      max|
-|:--|:--------------------------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|2  |weightedMedian(x, w, idxs)       | 1.828908| 1.826286| 1.82987| 1.833885| 1.843959| 1.571008|
-|3  |weightedMedian(x[idxs], w[idxs]) | 1.873818| 1.891611| 1.94050| 1.944505| 1.970375| 2.292979|
+|   |expr                             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |weightedMedian_x_w_S             | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |weightedMedian(x, w, idxs)       | 1.791838| 1.795804| 1.870349| 1.822751| 1.980593| 1.929443|
+|3  |weightedMedian(x[idxs], w[idxs]) | 1.833034| 1.915446| 1.987983| 1.956432| 2.162628| 1.828714|
 
 _Figure: Benchmarking of weightedMedian_x_w_S(), weightedMedian(x, w, idxs)() and weightedMedian(x[idxs], w[idxs])() on n = 100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
+
 ![](figures/weightedMedian_x_w_S,n=100000,benchmark.png)
 
 
@@ -202,7 +204,7 @@ loaded via a namespace (and not attached):
 [37] sandwich_2.5-1    lazyeval_0.2.2    munsell_0.5.0     crayon_1.3.4     
 [41] zoo_1.8-6        
 ```
-Total processing time was 10.81 secs.
+Total processing time was 10.78 secs.
 
 
 ### Reproducibility
@@ -219,7 +221,7 @@ html <- matrixStats:::benchmark('weightedMedian_subset')
 [StackOverflow:rowProds?]: https://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2019-09-10 20:18:49 (-0700 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2019-09-10 20:26:22 (-0700 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
