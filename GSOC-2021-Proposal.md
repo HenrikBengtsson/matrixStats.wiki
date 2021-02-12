@@ -12,7 +12,7 @@ _Last updated: 2021-02-11_
 
 The **[matrixStats]** package provides high-performing functions operating on rows and columns of matrices, e.g. `rowMedians()`, `colRanks()`, `colSds()`.  These functions are optimized to run as fast as possible while consuming as little memory as possible.  The performance gain comes from carefully designing and implementing the algorithms in native code (C) - all without relying on parallel processing.
 
-For example, the following numeric 20-by-500 matrix:
+For example, consider the following numeric 20-by-500 matrix:
 
 ```r
 X <- matrix(rnorm(20 * 500), nrow = 20, ncol = 500)
@@ -30,7 +30,7 @@ With **matrixStats**, we can do:
 mu <- matrixStats::colMedians(X)
 ```
 
-For this particular matrix, the **matrixStats** solution is 71 times faster and allocates 67 times less memory while performing the calculations.  Because less memory is allocated and less often, R's garbage collector does not have to run as frequently, which explains some of the improved performance.  We can see this as:
+For this particular matrix, the **matrixStats** solution is 71 times faster and allocates 67 times less memory while performing the calculations.  The performance comes from carefully written C code, which has less overhead compared to R code.  Another reason for the improved performance is that less memory is allocated and less often, which results in R's garbage collector not having to run as frequently. We can see this as:
 
 ```r
 bench::mark(
@@ -47,7 +47,7 @@ bench::mark(
 
 In pipelines where these calculations are performed over many matrices, say, 1,000 - 100,000s of matrices, the performance gain is significant when using the **matrixStats** package.  This means that pipelines run faster, results are obtained sooner.  If these pipelines are run in cloud services, the total cost will be lower because the overall CPU time will be lower.  The energy consumption and therefore also the CO2 footprint will also be lower when using **matrixStats**.
 
-For these and other reasons, the **matrixStats** package is used by a lot of R users and developers in their scripts and R packages.  As of February 2021, there are 159 package on CRAN and 158 package on Bioconductor, totaling 317 packages, that rely on **matrixStats** for matrix-based operations.  Moreover, the success of **matrixStats** has resulted in its API being implemented also for more complex matrix-like data types such as sparse matrices (**[Matrix]** and **[sparseMatrixStats]**) and Bioconductor-specific large matrix-like structures (**[DelayedArray]** and **[DelayedMatrixStats]**).  To conclude, there is a lot of interest in the **matrixStats** package and its current and future development.
+For these and other reasons, the **matrixStats** package is used by a lot of R users and developers in their scripts and R packages.  As of February 2021, there are 160 package on CRAN and 158 package on Bioconductor, totaling 318 packages, that rely on **matrixStats** for matrix-based operations.  Moreover, the success of **matrixStats** has resulted in its API being implemented also for more complex matrix-like data types such as sparse matrices (**[Matrix]** and **[sparseMatrixStats]**) and Bioconductor-specific large matrix-like structures (**[DelayedArray]** and **[DelayedMatrixStats]**).  To conclude, there is a lot of interest in the **matrixStats** package and its current and future development.
 
 
 ### Problem: Row and column names are handled inconsistently, if at all
@@ -84,7 +84,7 @@ matrixStats::colMedians(X)
 
 ## Goal of this project
 
-The goal of this GSOC project is to provide users and developers with an _option_ to preserve row- and column-name information when using the **matrixStats** functions.  For example, a user who wish to preserve the column-name information when calculating column medians, can use:
+The goal of this GSOC project is to provide users and developers with an _option_ to preserve row- and column-name information when using the **matrixStats** functions.  For example, a user who wishes to preserve the column-name information when calculating column medians can use:
 
 ```r
 matrixStats::colMedians(X, useNames = TRUE)
@@ -100,7 +100,7 @@ matrixStats::colMedians(X, useNames = FALSE)
 ```
 
 
-For backward compatible reasons, we will also support `useNames = NA`, which is explained further below.
+For backward compatible reasons, we will also support `useNames = NA` (see below).
 
 
 ## Outcome and impact
@@ -112,22 +112,22 @@ If successful, these improvements will be included in the **[matrixStats]** pack
 
 ## Tasks and challenges
 
-The overall objectives of this project and the **[matrixStats]** package is to provide individuals, the research community, and the industry with an awesome and reliable tool.  Equally important is that you will learn new things from this project and have fun along the way!
+The overall objectives of this project and the **[matrixStats]** package is to provide individuals, the research community, and the industry with an outstanding and reliable tool.  Equally important is that you will learn new things from this project and have fun along the way!
 
 Below is a sketched outline of tasks, challenges, and goals (some may be optional) this project covers.  Although we, the mentor, have a good understanding of what needs to be accomplished, we do not know all the details.  For example, just like with any other real-world project, there are knowns and unknowns, and some of the unknowns will force us to step back and reconsider the current design.  This makes projects challenging, fun, and how we learn from them.
 
 
 ### Tasks
 
-The **matrixStats** API is implemented as R functions which then call C functions for maximum performance.  For example, `colMedians()` calls C function `C_rowMedians()` internally.  We propose to first implement proof-of-concept support for `useNames` at the R level before considering doing it in C.  This will allow us to implement all of the needed unit tests as soon as possible.  Correctness is critical in this project and for the **matrixStats** package.
+The **matrixStats** API is implemented as R functions, which then call C functions for maximum performance.  For example, `colMedians()` calls C function `C_rowMedians()` internally.  We propose to first implement proof-of-concept support for `useNames` at the R level before considering doing it in C.  This will allow us to implement all the needed unit tests as soon as possible.  Correctness is critical in this project and for the **matrixStats** package.
 
-Here is a sketch of a possible outline for this project:
+Here is a sketch of an outline for this project:
 
-1. Update the R function with support for `useNames = TRUE/FALSE/NA` with `NA` being the backward-compatible default (explained further below)
+1. Update the R functions with support for `useNames = TRUE/FALSE/NA` with `NA` being the backward-compatible default (explained further below)
 
 2. Write package tests for each function updated that tests all cases of `useNames` as well with and without row and column names in the input data
 
-3. Run reverse-package dependency checks on all 300+ packages to make sure nothing breaks (we will be able help with compute resources, if needed)
+3. Run reverse-package dependency checks on all 300+ packages to make sure nothing breaks (we will be able to help with compute resources, if needed)
 
 4. Move implementation for `useNames` down to the C code to minimize the overhead of handling name attributes
 
@@ -174,11 +174,11 @@ matrixStats::colLogSumExps(X, useNames = NA)
 When **matrixStats** implements `useNames = NA` throughout and it has been published on CRAN, we can start contacting maintainers of packages whose code breaks if we would switch the default to `useNames = FALSE` or `useNames = TRUE`.  Such packages can be identify by running reverse-dependency checks.
 
 
-### In case ...
+### In case your fast
 
-If it turns out that support for `useNames = NA/FALSE/TRUE` can be added faster than we anticipate above, there are additional improvements that can be worked on after finishing the above that would be valuable to the **matrixStats** package and all of its users.  For ideas, see <https://github.com/HenrikBengtsson/matrixStats/issues>.  Some fun and interesting candidates are:
+If it turns out that support for `useNames = NA/FALSE/TRUE` can be added faster than we expect above, there are additional improvements that can be worked on after finishing the above that would be valuable to the **matrixStats** package and all of its users.  For ideas, see <https://github.com/HenrikBengtsson/matrixStats/issues>.  A interesting candidate is to:
 
-* Speed up code by skipping checking for `NA`:s when possible. Checking for `NA`:s is very expensive and if we happens to know that there are no `NA`:s in the input data, we can pass `na.rm = FALSE` to skip these checks.  Unfortunately, we rarely know whether or not there are missing values in the input data.  However, since R 3.5.0, R keeps track of this information internally in some cases and we can use the  new, powerful ALTREP framework to quickly check this information.  One way we can use this in **matrixStats** is to query ALTREP for this information if the user specified `na.rm = TRUE` and if ALTREP says there are no `NA`:s in the data, then we can change that to `na.rm = FALSE` automatically almost instantly.  See also <https://github.com/HenrikBengtsson/matrixStats/issues/191>.
+* Speed up code by skipping checking for `NA`:s when possible. Checking for `NA`:s is very expensive and if we knows that there are no `NA`:s in the input data, we can pass `na.rm = FALSE` to skip these checks.  Unfortunately, we rarely know whether or not there are missing values in the input data.  However, since R 3.5.0, R keeps track of this information internally in some cases and we can use the  new, powerful ALTREP framework to quickly check this information.  One way we can use this in **matrixStats** is to query ALTREP for this information if the user specified `na.rm = TRUE` and if ALTREP says there are no `NA`:s in the data, then we can automatically switch that to `na.rm = FALSE` before running our algorithm.  See also <https://github.com/HenrikBengtsson/matrixStats/issues/191>.
 
 
 
@@ -193,7 +193,7 @@ Here are a few areas that you will learn or learn more about when working on thi
 
 * Write reproducible tests, troubleshooting, and fixing bugs
 
-* How to introduce new features into a well established code base while minimizing the risk of breaking existing code that is mostly unknown to you
+* How to introduce new features into a well-established code base while minimizing the risk of breaking existing code that is mostly unknown to you
 
 * Interact with other package developers via their issue trackers
 
@@ -201,7 +201,7 @@ Here are a few areas that you will learn or learn more about when working on thi
 
 All the above are valuable skills and fundamental concepts in programming and software engineering.
 
-Don't be afraid to ask questions or propose alternative ideas/solutions - we all learn from asking questions and doing mistakes - and behind every great idea there is a large number of "failed" ideas.
+Don't be afraid to ask questions or propose alternative ideas/solutions - we all learn from asking questions and doing mistakes - and behind every great idea there are often many "failed" ideas.
 
 
 
