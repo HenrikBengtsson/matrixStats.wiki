@@ -174,7 +174,7 @@ matrixStats::colLogSumExps(X, useNames = NA)
 When **matrixStats** implements `useNames = NA` throughout and it has been published on CRAN, we can start contacting maintainers of packages whose code breaks if we would switch the default to `useNames = FALSE` or `useNames = TRUE`.  Such packages can be identify by running reverse-dependency checks.
 
 
-### In case your fast
+### In case you are fast
 
 If it turns out that support for `useNames = NA/FALSE/TRUE` can be added faster than we expect above, there are additional improvements that can be worked on after finishing the above that would be valuable to the **matrixStats** package and all of its users.  For ideas, see <https://github.com/HenrikBengtsson/matrixStats/issues>.  A interesting candidate is to:
 
