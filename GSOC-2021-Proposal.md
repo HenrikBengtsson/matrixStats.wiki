@@ -287,6 +287,7 @@ Students, please send us results (links) of the below tests. You are not require
 
 
 [CRAN]: https://cran.r-project.org/
+[future]: https://cran.r-project.org/package=future
 [matrixStats]: https://cran.r-project.org/package=matrixStats
 [revdepcheck]: https://github.com/r-lib/revdepcheck
 [Matrix]: https://cran.r-project.org/package=Matrix
