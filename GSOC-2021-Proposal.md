@@ -6,7 +6,7 @@ _This is a draft and may not be used. Please stay tuned._
 Below is a project proposal for the [R Project's participation in the Google Summer of Code 2021](https://github.com/rstats-gsoc/gsoc2021/wiki) on the **[matrixStats]** package. The application deadline for students is on [**April 13, 2021**](https://github.com/rstats-gsoc/gsoc2021/wiki), but please also note that there is a "soft" deadline to submit project tests on **April 6, 2021**.
 -->
 
-_Last updated: 2021-02-12_
+_Last updated: 2021-02-17_
 
 ## Background
 
