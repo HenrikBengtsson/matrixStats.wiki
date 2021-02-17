@@ -207,9 +207,10 @@ Don't be afraid to ask questions or propose alternative ideas/solutions - we all
 
 ## Mentors
 
-1. [Henrik Bengtsson](https://github.com/HenrikBengtsson/), Associate Professor, Department of Epidemiology and Biostatistics, University of California San Francisco (UCSF), <henrik.bengtsson@ucsf.edu>. Henrik is a member of the [R Foundation](https://www.r-project.org/foundation/members.html) and the [R Consortium Infrastructure Steering Committee](https://www.r-consortium.org/about/governance). He is the author of a large number of CRAN and Bioconductor packages including the **[future]** framework for parallel processing.  Henrik has been a GSOC mentor (['Subsetted and parallel computations in matrixStats'](https://github.com/rstats-gsoc/gsoc2015/wiki/matrixStats), GSOC 2015).
+1. ...
 
-2. ...
+2. [Henrik Bengtsson](https://github.com/HenrikBengtsson/), Associate Professor, Department of Epidemiology and Biostatistics, University of California San Francisco (UCSF), <henrik.bengtsson@ucsf.edu>. Henrik is a member of the [R Foundation](https://www.r-project.org/foundation/members.html) and the [R Consortium Infrastructure Steering Committee](https://www.r-consortium.org/about/governance). He is the author of a large number of CRAN and Bioconductor packages including the **[future]** framework for parallel processing.  Henrik has been a GSOC mentor (['Subsetted and parallel computations in matrixStats'](https://github.com/rstats-gsoc/gsoc2015/wiki/matrixStats), GSOC 2015).
+
 
 If you are interested in conducting this project, please see <https://github.com/rstats-gsoc/gsoc2021/wiki> for how to proceed.  If anything is unclear about this project, drop us a message.
 
