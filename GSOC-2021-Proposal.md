@@ -1,12 +1,10 @@
 # matrixStats: Consistent Support for Name Attributes
 
-_This is a draft and may not be used. Please stay tuned._
-
 <!--
 Below is a project proposal for the [R Project's participation in the Google Summer of Code 2021](https://github.com/rstats-gsoc/gsoc2021/wiki) on the **[matrixStats]** package. The application deadline for students is on [**April 13, 2021**](https://github.com/rstats-gsoc/gsoc2021/wiki), but please also note that there is a "soft" deadline to submit project tests on **April 6, 2021**.
 -->
 
-_Last updated: 2021-02-17_
+_Last updated: 2021-02-19_
 
 ## Background
 
@@ -84,23 +82,30 @@ matrixStats::colMedians(X)
 
 ## Goal of this project
 
-The goal of this GSOC project is to provide users and developers with an _option_ to preserve row- and column-name information when using the **matrixStats** functions.  For example, a user who wishes to preserve the column-name information when calculating column medians can use:
+The goal of this GSOC project is to make **matrixStats** function handle names in the same manner as the base R function. In particular, we will treat the behavor of `apply` as the definition of how the **matrixStats** functions should behave. Hence, we should have:
 
 ```r
-matrixStats::colMedians(X, useNames = TRUE)
+matrixStats::colMedians(X)
 #            A            B            C 
 # -0.008303701  0.254277475  0.005601136
 ```
 
-while a user who do not need this information, can use the more efficient:
+to be equivalent to
 
+```
+apply(X,2,median)
+#            A            B            C 
+# -0.008303701  0.254277475  0.005601136
+```
+
+However, we will at least temporarly have an option to turn this behavor off through an option:
 ```r
-matrixStats::colMedians(X, useNames = FALSE)
+options(matrixStatsUseNames = FALSE)
+matrixStats::colMedians(X)
 # [1] -0.008303701  0.254277475  0.005601136
 ```
 
-
-For backward compatible reasons, we will also support `useNames = NA` (see below).
+For backward compatible reasons, we will also support `matrixStatsUseNames = NA` (see below). This option can be made permanent and changed into an argument `useNames` later if it turns out that performance loss or backwards compatibility becomes an issue. Else, if no such problem arise or if checking the option contributes to a significant overhead, it should later on be removed.
 
 
 ## Outcome and impact
@@ -123,31 +128,33 @@ The **matrixStats** API is implemented as R functions, which then call C functio
 
 Here is a sketch of an outline for this project:
 
-1. Update the R functions with support for `useNames = TRUE/FALSE/NA` with `NA` being the backward-compatible default (explained further below)
+1. Catogarize the **matrixStats** according to the following criteria: Are the results of the function generated in C or R code? Does the function already support naming? Which datatypes (vector/matrices) does the function accept and return? Does it make sense for the function to support naming?
+2. Update the R functions to detect an option `matrixStatsUseNames = TRUE / FALSE / NA` with NA being the backward-compatible default (explained further below)
+3. Write package tests for each function updated that tests all cases of `useNames` as well with and without row and column names in the input data. Also, write benchmarks where you test out different input sizes, dimensions and combinations of named and unnamed dimensions.
 
-2. Write package tests for each function updated that tests all cases of `useNames` as well with and without row and column names in the input data
+4. Run reverse-package dependency checks on all 300+ packages to make sure nothing breaks (we will be able to help with compute resources, if needed)
 
-3. Run reverse-package dependency checks on all 300+ packages to make sure nothing breaks (we will be able to help with compute resources, if needed)
+5. Move implementation for naming down to the C code to minimize the overhead of handling name attributes. Here, you do not have from scratch, but you can use an [already created template](https://github.com/HenrikBengtsson/matrixStats/pull/197) where tests are already added.
 
-4. Move implementation for `useNames` down to the C code to minimize the overhead of handling name attributes
+6. Relying on the above package tests, validate the correctness of the updated C code
 
-5. Relying on the above package tests, validate the correctness of the updated C code
-
-6. If time allows, run reverse-package dependency checks with `useNames = FALSE` and `useNames = TRUE` being the default to identify which packages rely on the current in-consistent behavior
+7. If time allows, run reverse-package dependency checks with `matrixStatsUseNames = FALSE` and `matrixStatsUseNames = TRUE` being the default to identify which packages rely on the current in-consistent behavior. Finally, check whether checking `matrixStatsUseNames` has any measureable overhead by itself.
 
 
-It is hard to estimate how much time and efforts it will take to implement and validate the new `useNames` feature throughout the **matrixStats** API up front.  This will become more clear about half-way into Step 2 where we have a better sense on how much of the cases requires special care and much can rely on a generic solution.  Writing test cases helps identify this.
+It is hard to estimate how much time and efforts it will take to implement and validate the new naming features throughout the **matrixStats** API up front.  This will become more clear about half-way into Step 2 where we have a better sense on how much of the cases requires special care and much can rely on a generic solution.  Writing test cases helps identify this.
 
 
 ### Challenges
 
-Because the **matrixStats** package is used for it's performance, we cannot just go ahead and add name attributes to all results by default.  The extra overhead from handling names could have a significant negative impact on performance for downstream dependencies.  For this reassign, we will have to introduce support for row and column names as optional, e.g.
+Because the **matrixStats** package is used for it's performance, we cannot risk that handling names creates an overhead that could have a significant negative impact on performance for downstream dependencies.  For this reason, we will have to consider whether to introduce support for row and column names as optional, e.g.
 
 ```r
 matrixStats::colMedians(X, useNames = TRUE)
 #            A            B            C 
 # -0.008303701  0.254277475  0.005601136
 ```
+
+However, if benchmarking shows that this should not be necessary, be will be providing a temporary option `matrixStatsUseNames = FALSE` which can be later removed if there is no need for it.
 
 What complicates the matter further is that _some_ of the **matrixStats** functions do already preserve names, e.g.
 
@@ -159,24 +166,25 @@ matrixStats::colLogSumExps(X)
 
 Because of the popularity of **matrixStats**, it is likely that there are some scripts and packages out that rely on the current in-consistent behavior across functions.  We will be able to check existing packages using reverse-dependency checks (e.g. **[revdepcheck]**) and work with those package maintainers to update their code accordingly.  However, we can never be able to find the users out there with scripts that rely on this.  So, we need to move forward with great care here.
 
-If the reason for not making `useNames = TRUE` the new default was performance, the reason for not making `useNames = FALSE` is to not break existing code.  This leaves us with the conservative alternative of `useNames = NA`, which should leave the default behavior as-is for all functions, e.g.
+If the reason for not making `matrixStatsUseNames = TRUE` the new default was performance, the reason for not making `matrixStatsUseNames =  FALSE` is to not break existing code.  This leaves us with the conservative alternative of `matrixStatsUseNames = NA`, which should leave the default behavior as-is for all functions, e.g.
 
 ```r
-matrixStats::colMedians(X, useNames = NA)
+options(matrixStatsUseNames = NA)
+matrixStats::colMedians(X)
 # [1] -0.008303701  0.254277475  0.005601136
 
-matrixStats::colLogSumExps(X, useNames = NA)
+matrixStats::colLogSumExps(X)
 #        A        B        C 
 # 2.605958 2.576195 1.364362
 ```
 
 
-When **matrixStats** implements `useNames = NA` throughout and it has been published on CRAN, we can start contacting maintainers of packages whose code breaks if we would switch the default to `useNames = FALSE` or `useNames = TRUE`.  Such packages can be identify by running reverse-dependency checks.
+When **matrixStats** implements `matrixStatsUseNames = NA` throughout and it has been published on CRAN, we can start contacting maintainers of packages whose code breaks or runs slower if we would switch the default to `matrixStatsUseNames = FALSE` or `matrixStatsUseNames = TRUE`.  Such packages can be identify by running reverse-dependency checks. Also after release there might be a good idea to keep this option in case there are some special corner cases in scripts people run which may cause crashes or sluggerish performance due to the naming.
 
 
 ### In case you are fast
 
-If it turns out that support for `useNames = NA/FALSE/TRUE` can be added faster than we expect above, there are additional improvements that can be worked on after finishing the above that would be valuable to the **matrixStats** package and all of its users.  For ideas, see <https://github.com/HenrikBengtsson/matrixStats/issues>.  A interesting candidate is to:
+If it turns out that support for naming can be added faster than we expect above, there are additional improvements that can be worked on after finishing the above that would be valuable to the **matrixStats** package and all of its users.  For ideas, see <https://github.com/HenrikBengtsson/matrixStats/issues>.  A interesting candidate is to:
 
 * Speed up code by skipping checking for `NA`:s when possible. Checking for `NA`:s is very expensive and if we knows that there are no `NA`:s in the input data, we can pass `na.rm = FALSE` to skip these checks.  Unfortunately, we rarely know whether or not there are missing values in the input data.  However, since R 3.5.0, R keeps track of this information internally in some cases and we can use the  new, powerful ALTREP framework to quickly check this information.  One way we can use this in **matrixStats** is to query ALTREP for this information if the user specified `na.rm = TRUE` and if ALTREP says there are no `NA`:s in the data, then we can automatically switch that to `na.rm = FALSE` before running our algorithm.  See also <https://github.com/HenrikBengtsson/matrixStats/issues/191>.
 
@@ -207,7 +215,7 @@ Don't be afraid to ask questions or propose alternative ideas/solutions - we all
 
 ## Mentors
 
-1. ...
+1. [Jakob Peder Pettersen](https://github.com/yaccos), PhD Student, Department of Biotechnology and Food Science, Norwegian University of Science and Technology (NTNU), <jakob.p.pettersen@ntnu.no>. Jakob is a part of [Almaaslab](https://almaaslab.nt.ntnu.no/) and does reseach on genome-scale metabolic modelling and behavor of microbial communities.
 
 2. [Henrik Bengtsson](https://github.com/HenrikBengtsson/), Associate Professor, Department of Epidemiology and Biostatistics, University of California San Francisco (UCSF), <henrik.bengtsson@ucsf.edu>. Henrik is a member of the [R Foundation](https://www.r-project.org/foundation/members.html) and the [R Consortium Infrastructure Steering Committee](https://www.r-consortium.org/about/governance). He is the author of a large number of CRAN and Bioconductor packages including the **[future]** framework for parallel processing.  Henrik has been a GSOC mentor (['Subsetted and parallel computations in matrixStats'](https://github.com/rstats-gsoc/gsoc2015/wiki/matrixStats), GSOC 2015).
 
@@ -223,6 +231,8 @@ In order to succeed with this project, the following skills are required or a hi
 * R package development, e.g. building, testing and testing and testing
 
 * Installing an R package with C node
+
+* Understanding basic lower-level programming constructs such as pointers
 
 * Some basic C programming, which can be learned
 
@@ -255,29 +265,29 @@ Students, please send us results (links) of the below tests. You are not require
 
    - Remember to add new argument to the [Roxygen-based help](https://github.com/HenrikBengtsson/matrixStats/blob/6765f4069c88d73cd9b4f259d338b5df54042754/R/rowMedians.R#L1-L40) and regenerated.
    
-   - Write a package test that asserts that `useNames = NA` works and `useNames = TRUE` (or `FALSE`) gives the expected error.
+   - Write a package test that asserts that `matrixStatsUseNames = NA` works and `matrixStatsUseNames = TRUE` (or `FALSE`) gives the expected error.
    
    - Try to make the package passes `R CMD check` will all OKs
 
 3. Medium: _Simple support for name attributes_
 
-   - Add support for argument `useNames = FALSE` and `useNames = TRUE` to `colMedians()`.
+   - Add handling of `matrixStatsUseNames` to `colMedians()`.
    
-   - Write package tests that assert that also `useNames = FALSE` and `useNames = TRUE` works as expected.
+   - Write package tests that assert that also `matrixStatsUseNames` = FALSE` and `matrixStatsUseNames = TRUE` works as expected.
    
    - Make the package passes `R CMD check` will all OKs
 
 
 4. Medium: _A related, slightly different case_
 
-   - Add support for `useNames = NA/FALSE/TRUE` to [`colLogSumExps()`](https://github.com/HenrikBengtsson/matrixStats/blob/6765f4069c88d73cd9b4f259d338b5df54042754/R/rowLogSumExps.R#L61-L79)
+   - Add support naming support to [`colLogSumExps()`](https://github.com/HenrikBengtsson/matrixStats/blob/6765f4069c88d73cd9b4f259d338b5df54042754/R/rowLogSumExps.R#L61-L79)
 
    - Write package tests and check with `R CMD check`.
 
 
 5. Medium/Hard: _Implement in C code_
 
-   - Implement `useNames = NA/FALSE/TRUE` for `colLogSumExps()` in C code.
+   - Implement naming support for `colLogSumExps()` in C code (remember the [template](https://github.com/HenrikBengtsson/matrixStats/pull/197).
 
    - Validate correctness with `R CMD check`.
 
