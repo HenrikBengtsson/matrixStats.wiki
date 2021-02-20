@@ -285,7 +285,7 @@ Students, please send us results (links) of the below tests. You are not require
 
 5. Medium/Hard: _Implement in C code_
 
-   - Implement naming support for `colLogSumExps()` in C code (remember the [template](https://github.com/HenrikBengtsson/matrixStats/pull/197).
+   - Implement naming support for `colLogSumExps()` in C code (remember the [template](https://github.com/HenrikBengtsson/matrixStats/pull/197)).
 
    - Validate correctness with `R CMD check`.
 
