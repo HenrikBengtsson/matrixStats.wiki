@@ -93,7 +93,7 @@ matrixStats::colMedians(X)
 to be equivalent to
 
 ```
-apply(X,2,median)
+apply(X, MARGIN = 2, FUN = median)
 #            A            B            C 
 # -0.008303701  0.254277475  0.005601136
 ```
@@ -154,7 +154,7 @@ matrixStats::colMedians(X, useNames = TRUE)
 # -0.008303701  0.254277475  0.005601136
 ```
 
-However, if benchmarking shows that this should not be necessary, be will be providing a temporary option `matrixStats.useNames = FALSE` which can be later removed if there is no need for it.
+However, if benchmarking shows that this should not be necessary, we will be providing a temporary option `matrixStats.useNames = FALSE` which can be later removed if there is no need for it.
 
 What complicates the matter further is that _some_ of the **matrixStats** functions do already preserve names, e.g.
 
