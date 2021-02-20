@@ -100,12 +100,12 @@ apply(X,2,median)
 
 However, we will at least temporarly have an option to turn this behavor off through an option:
 ```r
-options(matrixStatsUseNames = FALSE)
+options(matrixStats.useNames = FALSE)
 matrixStats::colMedians(X)
 # [1] -0.008303701  0.254277475  0.005601136
 ```
 
-For backward compatible reasons, we will also support `matrixStatsUseNames = NA` (see below). This option can be made permanent and changed into an argument `useNames` later if it turns out that performance loss or backwards compatibility becomes an issue. Else, if no such problem arise or if checking the option contributes to a significant overhead, it should later on be removed.
+For backward compatible reasons, we will also support `matrixStats.useNames = NA` (see below). This option can be made permanent and changed into an argument `useNames` later if it turns out that performance loss or backwards compatibility becomes an issue. Else, if no such problem arise or if checking the option contributes to a significant overhead, it should later on be removed.
 
 
 ## Outcome and impact
@@ -129,7 +129,7 @@ The **matrixStats** API is implemented as R functions, which then call C functio
 Here is a sketch of an outline for this project:
 
 1. Catogarize the **matrixStats** according to the following criteria: Are the results of the function generated in C or R code? Does the function already support naming? Which datatypes (vector/matrices) does the function accept and return? Does it make sense for the function to support naming?
-2. Update the R functions to detect an option `matrixStatsUseNames = TRUE / FALSE / NA` with NA being the backward-compatible default (explained further below)
+2. Update the R functions to detect an option `matrixStats.useNames = TRUE / FALSE / NA` with NA being the backward-compatible default (explained further below)
 3. Write package tests for each function updated that tests all cases of `useNames` as well with and without row and column names in the input data. Also, write benchmarks where you test out different input sizes, dimensions and combinations of named and unnamed dimensions.
 
 4. Run reverse-package dependency checks on all 300+ packages to make sure nothing breaks (we will be able to help with compute resources, if needed)
@@ -138,7 +138,7 @@ Here is a sketch of an outline for this project:
 
 6. Relying on the above package tests, validate the correctness of the updated C code
 
-7. If time allows, run reverse-package dependency checks with `matrixStatsUseNames = FALSE` and `matrixStatsUseNames = TRUE` being the default to identify which packages rely on the current in-consistent behavior. Finally, check whether checking `matrixStatsUseNames` has any measureable overhead by itself.
+7. If time allows, run reverse-package dependency checks with `matrixStats.useNames = FALSE` and `matrixStats.useNames = TRUE` being the default to identify which packages rely on the current in-consistent behavior. Finally, check whether checking `matrixStats.useNames` has any measureable overhead by itself.
 
 
 It is hard to estimate how much time and efforts it will take to implement and validate the new naming features throughout the **matrixStats** API up front.  This will become more clear about half-way into Step 2 where we have a better sense on how much of the cases requires special care and much can rely on a generic solution.  Writing test cases helps identify this.
@@ -154,7 +154,7 @@ matrixStats::colMedians(X, useNames = TRUE)
 # -0.008303701  0.254277475  0.005601136
 ```
 
-However, if benchmarking shows that this should not be necessary, be will be providing a temporary option `matrixStatsUseNames = FALSE` which can be later removed if there is no need for it.
+However, if benchmarking shows that this should not be necessary, be will be providing a temporary option `matrixStats.useNames = FALSE` which can be later removed if there is no need for it.
 
 What complicates the matter further is that _some_ of the **matrixStats** functions do already preserve names, e.g.
 
@@ -166,10 +166,10 @@ matrixStats::colLogSumExps(X)
 
 Because of the popularity of **matrixStats**, it is likely that there are some scripts and packages out that rely on the current in-consistent behavior across functions.  We will be able to check existing packages using reverse-dependency checks (e.g. **[revdepcheck]**) and work with those package maintainers to update their code accordingly.  However, we can never be able to find the users out there with scripts that rely on this.  So, we need to move forward with great care here.
 
-If the reason for not making `matrixStatsUseNames = TRUE` the new default was performance, the reason for not making `matrixStatsUseNames =  FALSE` is to not break existing code.  This leaves us with the conservative alternative of `matrixStatsUseNames = NA`, which should leave the default behavior as-is for all functions, e.g.
+If the reason for not making `matrixStats.useNames = TRUE` the new default was performance, the reason for not making `matrixStats.useNames =  FALSE` is to not break existing code.  This leaves us with the conservative alternative of `matrixStats.useNames = NA`, which should leave the default behavior as-is for all functions, e.g.
 
 ```r
-options(matrixStatsUseNames = NA)
+options(matrixStats.useNames = NA)
 matrixStats::colMedians(X)
 # [1] -0.008303701  0.254277475  0.005601136
 
@@ -179,7 +179,7 @@ matrixStats::colLogSumExps(X)
 ```
 
 
-When **matrixStats** implements `matrixStatsUseNames = NA` throughout and it has been published on CRAN, we can start contacting maintainers of packages whose code breaks or runs slower if we would switch the default to `matrixStatsUseNames = FALSE` or `matrixStatsUseNames = TRUE`.  Such packages can be identify by running reverse-dependency checks. Also after release there might be a good idea to keep this option in case there are some special corner cases in scripts people run which may cause crashes or sluggerish performance due to the naming.
+When **matrixStats** implements `matrixStats.useNames = NA` throughout and it has been published on CRAN, we can start contacting maintainers of packages whose code breaks or runs slower if we would switch the default to `matrixStats.useNames = FALSE` or `matrixStats.useNames = TRUE`.  Such packages can be identify by running reverse-dependency checks. Also after release there might be a good idea to keep this option in case there are some special corner cases in scripts people run which may cause crashes or sluggerish performance due to the naming.
 
 
 ### In case you are fast
@@ -265,15 +265,15 @@ Students, please send us results (links) of the below tests. You are not require
 
    - Remember to add new argument to the [Roxygen-based help](https://github.com/HenrikBengtsson/matrixStats/blob/6765f4069c88d73cd9b4f259d338b5df54042754/R/rowMedians.R#L1-L40) and regenerated.
    
-   - Write a package test that asserts that `matrixStatsUseNames = NA` works and `matrixStatsUseNames = TRUE` (or `FALSE`) gives the expected error.
+   - Write a package test that asserts that `matrixStats.useNames = NA` works and `matrixStats.useNames = TRUE` (or `FALSE`) gives the expected error.
    
    - Try to make the package passes `R CMD check` will all OKs
 
 3. Medium: _Simple support for name attributes_
 
-   - Add handling of `matrixStatsUseNames` to `colMedians()`.
+   - Add handling of `matrixStats.useNames` to `colMedians()`.
    
-   - Write package tests that assert that also `matrixStatsUseNames` = FALSE` and `matrixStatsUseNames = TRUE` works as expected.
+   - Write package tests that assert that also `matrixStats.useNames` = FALSE` and `matrixStats.useNames = TRUE` works as expected.
    
    - Make the package passes `R CMD check` will all OKs
 
