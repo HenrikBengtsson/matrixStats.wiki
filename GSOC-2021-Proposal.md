@@ -43,7 +43,7 @@ bench::mark(
 
 In pipelines where these calculations are performed over many matrices, say, 1,000 - 100,000s of matrices, the performance gain is significant when using the **matrixStats** package.  This means that pipelines run faster, results are obtained sooner.  If these pipelines are run in cloud services, the total cost will be lower because the overall CPU time will be lower.  The energy consumption and therefore also the CO2 footprint will also be lower when using **matrixStats**.
 
-For these and other reasons, the **matrixStats** package is used by a lot of R users and developers in their scripts and R packages.  As of February 2021, there are 160 package on CRAN and 158 package on Bioconductor, totaling 318 packages, that rely on **matrixStats** for matrix-based operations.  Moreover, the success of **matrixStats** has resulted in its API being implemented also for more complex matrix-like data types such as sparse matrices (**[Matrix]** and **[sparseMatrixStats]**) and Bioconductor-specific large matrix-like structures (**[DelayedArray]** and **[DelayedMatrixStats]**).  To conclude, there is a lot of interest in the **matrixStats** package and its current and future development.
+For these and other reasons, the **matrixStats** package is used by a lot of R users and developers in their scripts and R packages.  As of February 2021, there are 162 package on CRAN and 158 package on Bioconductor, totaling 320 packages, that rely on **matrixStats** for matrix-based operations.  Moreover, the success of **matrixStats** has resulted in its API being implemented also for more complex matrix-like data types such as sparse matrices (**[Matrix]** and **[sparseMatrixStats]**) and Bioconductor-specific large matrix-like structures (**[DelayedArray]** and **[DelayedMatrixStats]**).  To conclude, there is a lot of interest in the **matrixStats** package and its current and future development.
 
 
 ### Problem: Row and column names are handled inconsistently, if at all
@@ -127,7 +127,7 @@ The **matrixStats** API is implemented as R functions, which then call C functio
 Here is a sketch of an outline for this project:
 
 1. Catogarize the **matrixStats** according to the following criteria: Are the results of the function generated in C or R code? Does the function already support naming? Which datatypes (vector/matrices) does the function accept and return? Does it make sense for the function to support naming?
-2. Update the R functions to detect an option `matrixStats.useNames = TRUE / FALSE / NA` with NA being the backward-compatible default (explained further below)
+2. Update the R functions to detect an option `matrixStats.useNames = TRUE / FALSE / NA` with `NA` being the backward-compatible default (explained further below)
 3. Write package tests for each function updated that tests all cases of `useNames` as well with and without row and column names in the input data. Also, write benchmarks where you test out different input sizes, dimensions and combinations of named and unnamed dimensions.
 
 4. Run reverse-package dependency checks on all 300+ packages to make sure nothing breaks (we will be able to help with compute resources, if needed)
@@ -271,7 +271,7 @@ Students, please send us results (links) of the below tests. You are not require
 
    - Add handling of `matrixStats.useNames` to `colMedians()`.
    
-   - Write package tests that assert that also `matrixStats.useNames` = FALSE` and `matrixStats.useNames = TRUE` works as expected.
+   - Write package tests that assert that also `matrixStats.useNames = FALSE` and `matrixStats.useNames = TRUE` works as expected.
    
    - Make the package passes `R CMD check` will all OKs
 
